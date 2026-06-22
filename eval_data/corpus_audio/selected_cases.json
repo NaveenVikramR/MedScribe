@@ -1,0 +1,901 @@
+[
+  {
+    "case_id": "medication_refill_easy_002",
+    "category": "medication_refill",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Here for a refill on my medications. Doctor: And just to confirm, what conditions are you being treated for? Patient: Hyperlipidemia. Doctor: What medications are you currently taking? Patient: I take Atorvastatin 20 mg every night. Doctor: Any allergies to medications? Patient: Yes, Sulfa drugs which gives me hives. Doctor: Patient with Hyperlipidemia, currently stable on current regimen. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Atorvastatin",
+        "dosage": "20 mg",
+        "frequency": "every night"
+      }
+    ],
+    "expected_conditions": [
+      "Hyperlipidemia"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "Sulfa drugs",
+        "reaction": "hives"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Hyperlipidemia, currently stable on current regimen.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents here for a refill on my medications. Past medical history significant for Hyperlipidemia. Allergies: Sulfa drugs (hives).",
+      "objective": "Current medications: Atorvastatin 20 mg every night. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hyperlipidemia, currently stable on current regimen.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "medication_refill_hard_004",
+    "category": "medication_refill",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: um, Here for a refill on my medications. Doctor: And just to confirm, what conditions are you being treated for? Patient: Type 2 Diabetes Mellitus. Doctor: What medications are you currently taking? Patient: Empagliflozin 10 mg once daily, Metformin, 1500 mg— sorry, I mean 1000 mg, twice daily, and Glipizide, 50 mg— sorry, I mean 5 mg, once daily. Doctor: Any allergies to medications? Patient: Yes, um, Penicillin which gives me rash. Doctor: Patient with Type 2 Diabetes Mellitus, currently stable on current regimen. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Empagliflozin",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Metformin",
+        "dosage": "1000 mg",
+        "frequency": "twice daily"
+      },
+      {
+        "name": "Glipizide",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Type 2 Diabetes Mellitus"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "Penicillin",
+        "reaction": "rash"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Type 2 Diabetes Mellitus, currently stable on current regimen.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents here for a refill on my medications. Past medical history significant for Type 2 Diabetes Mellitus. Allergies: Penicillin (rash).",
+      "objective": "Current medications: Empagliflozin 10 mg once daily; Metformin 1000 mg twice daily; Glipizide 5 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Type 2 Diabetes Mellitus, currently stable on current regimen.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "diabetes_followup_easy_003",
+    "category": "diabetes_followup",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Here for my diabetes follow-up. Doctor: Tell me more about how you've been feeling. Patient: I have been having frequent urination. Doctor: And just to confirm, what conditions are you being treated for? Patient: Type 2 Diabetes Mellitus. Doctor: What medications are you currently taking? Patient: I take Sitagliptin 100 mg once daily. Doctor: Any allergies to medications? Patient: Yes, Codeine which gives me nausea. Doctor: Patient with Type 2 Diabetes Mellitus, currently reporting frequent urination; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Sitagliptin",
+        "dosage": "100 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Type 2 Diabetes Mellitus"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "Codeine",
+        "reaction": "nausea"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Type 2 Diabetes Mellitus, currently reporting frequent urination; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents here for my diabetes follow-up. Reports frequent urination. Past medical history significant for Type 2 Diabetes Mellitus. Allergies: Codeine (nausea).",
+      "objective": "Current medications: Sitagliptin 100 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Type 2 Diabetes Mellitus, currently reporting frequent urination; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "diabetes_followup_hard_002",
+    "category": "diabetes_followup",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Here for my diabetes follow-up. Doctor: Tell me more about how you've been feeling. Patient: I have been having frequent urination, increased thirst. Doctor: And just to confirm, what conditions are you being treated for? Patient: um, Type 2 Diabetes Mellitus, Hypertension. Doctor: What medications are you currently taking? Patient: I take Metformin- I take Metformin 500 mg twice daily, well, Sitagliptin, 100 mg, once daily, Glipizide, 5 mg, once daily, and you know, Lisinopril 20 mg- Lisinopril 20 mg once daily... anyway. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Patient with Type 2 Diabetes Mellitus and Hypertension, currently reporting frequent urination; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Metformin",
+        "dosage": "500 mg",
+        "frequency": "twice daily"
+      },
+      {
+        "name": "Sitagliptin",
+        "dosage": "100 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Glipizide",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Lisinopril",
+        "dosage": "20 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Type 2 Diabetes Mellitus",
+      "Hypertension"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Type 2 Diabetes Mellitus and Hypertension, currently reporting frequent urination; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents here for my diabetes follow-up. Reports frequent urination, increased thirst. Past medical history significant for Type 2 Diabetes Mellitus, Hypertension. No known drug allergies.",
+      "objective": "Current medications: Metformin 500 mg twice daily; Sitagliptin 100 mg once daily; Glipizide 5 mg once daily; Lisinopril 20 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Type 2 Diabetes Mellitus and Hypertension, currently reporting frequent urination; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "hypertension_followup_easy_001",
+    "category": "hypertension_followup",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Here to check on my blood pressure. Doctor: Tell me more about how you've been feeling. Patient: I have been having occasional dizziness. Doctor: And just to confirm, what conditions are you being treated for? Patient: Hypertension. Doctor: What medications are you currently taking? Patient: I take Losartan 50 mg once daily. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Patient with Hypertension, currently reporting occasional dizziness; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Losartan",
+        "dosage": "50 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Hypertension"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Hypertension, currently reporting occasional dizziness; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents here to check on my blood pressure. Reports occasional dizziness. Past medical history significant for Hypertension. No known drug allergies.",
+      "objective": "Current medications: Losartan 50 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hypertension, currently reporting occasional dizziness; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "hypertension_followup_hard_002",
+    "category": "hypertension_followup",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Here to check on my blood pressure. Doctor: Tell me more about how you've been feeling. Patient: you know, I have been having palpitations, occasional dizziness. Doctor: And just to confirm, what conditions are you being treated for? Patient: um, Hypertension, Hyperlipidemia. Doctor: What medications are you currently taking? Patient: Uh, Hydrochlorothiazide- Hydrochlorothiazide 25 mg once daily, I mean, Lisinopril 10 mg once daily, I take Amlodipine 150 mg— sorry, I mean 10 mg once daily, and Rosuvastatin 10 mg- Rosuvastatin 10 mg once daily. Doctor: Any allergies to medications? Patient: Yes, Penicillin which gives me rash. Doctor: Patient with Hypertension and Hyperlipidemia, currently reporting palpitations; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Hydrochlorothiazide",
+        "dosage": "25 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Lisinopril",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Amlodipine",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Rosuvastatin",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Hypertension",
+      "Hyperlipidemia"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "Penicillin",
+        "reaction": "rash"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Hypertension and Hyperlipidemia, currently reporting palpitations; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents here to check on my blood pressure. Reports palpitations, occasional dizziness. Past medical history significant for Hypertension, Hyperlipidemia. Allergies: Penicillin (rash).",
+      "objective": "Current medications: Hydrochlorothiazide 25 mg once daily; Lisinopril 10 mg once daily; Amlodipine 10 mg once daily; Rosuvastatin 10 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hypertension and Hyperlipidemia, currently reporting palpitations; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "cardiology_easy_002",
+    "category": "cardiology",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Having some chest discomfort I wanted to get checked. Doctor: Tell me more about how you've been feeling. Patient: I have been having I think, swelling in the ankles, chest discomfort. Doctor: And just to confirm, what conditions are you being treated for? Patient: Coronary Artery Disease. Doctor: What medications are you currently taking? Patient: Rosuvastatin 10 mg once daily. Doctor: Any allergies to medications? Patient: Yes, Codeine which gives me nausea. Doctor: Patient with Coronary Artery Disease, currently reporting swelling in the ankles; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Rosuvastatin",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Coronary Artery Disease"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "Codeine",
+        "reaction": "nausea"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Coronary Artery Disease, currently reporting swelling in the ankles; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents having some chest discomfort I wanted to get checked. Reports swelling in the ankles, chest discomfort. Past medical history significant for Coronary Artery Disease. Allergies: Codeine (nausea).",
+      "objective": "Current medications: Rosuvastatin 10 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Coronary Artery Disease, currently reporting swelling in the ankles; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "cardiology_hard_004",
+    "category": "cardiology",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Having some chest discomfort I wanted to get checked. Doctor: Tell me more about how you've been feeling. Patient: I have been having swelling in the ankles, occasional dizziness. Doctor: And just to confirm, what conditions are you being treated for? Patient: Coronary Artery Disease, Atrial Fibrillation. Doctor: What medications are you currently taking? Patient: I mean, Warfarin, 5 mg, once daily, like, Atorvastatin 40 mg— sorry, I mean 40 mg every night, and Clopidogrel 75 mg once daily... anyway. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Any relevant family history? Patient: Father had a heart attack in his fifties. Doctor: Patient with Coronary Artery Disease and Atrial Fibrillation, currently reporting swelling in the ankles; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Warfarin",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Atorvastatin",
+        "dosage": "40 mg",
+        "frequency": "every night"
+      },
+      {
+        "name": "Clopidogrel",
+        "dosage": "75 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Coronary Artery Disease",
+      "Atrial Fibrillation"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [
+      "father had a heart attack in his fifties"
+    ],
+    "expected_assessment": "Patient with Coronary Artery Disease and Atrial Fibrillation, currently reporting swelling in the ankles; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents having some chest discomfort I wanted to get checked. Reports swelling in the ankles, occasional dizziness. Past medical history significant for Coronary Artery Disease, Atrial Fibrillation. Family history: father had a heart attack in his fifties. No known drug allergies.",
+      "objective": "Current medications: Warfarin 5 mg once daily; Atorvastatin 40 mg every night; Clopidogrel 75 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Coronary Artery Disease and Atrial Fibrillation, currently reporting swelling in the ankles; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "respiratory_easy_004",
+    "category": "respiratory",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: I've had this cough and some trouble breathing. Doctor: Tell me more about how you've been feeling. Patient: I have been having wheezing. Doctor: And just to confirm, what conditions are you being treated for? Patient: COPD. Doctor: What medications are you currently taking? Patient: Tiotropium 18 mcg once daily. Doctor: Any allergies to medications? Patient: Yes, NSAIDs which gives me stomach upset. Doctor: Patient with COPD, currently reporting wheezing; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Tiotropium",
+        "dosage": "18 mcg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "COPD"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "NSAIDs",
+        "reaction": "stomach upset"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with COPD, currently reporting wheezing; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents I've had this cough and some trouble breathing. Reports wheezing. Past medical history significant for COPD. Allergies: NSAIDs (stomach upset).",
+      "objective": "Current medications: Tiotropium 18 mcg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with COPD, currently reporting wheezing; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "respiratory_hard_002",
+    "category": "respiratory",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: I've had this cough and some trouble breathing. Doctor: Tell me more about how you've been feeling. Patient: um, I have been having shortness of breath, a cough that won't go away. Doctor: And just to confirm, what conditions are you being treated for? Patient: Asthma. Doctor: What medications are you currently taking? Patient: Fluticasone, 1150 mcg— sorry, I mean 110 mcg, twice daily, I mean, Tiotropium 18 mcg once daily, and Albuterol 90 mcg as needed... anyway. Doctor: Any allergies to medications? Patient: Yes, Sulfa drugs which gives me hives. Doctor: Patient with Asthma, currently reporting shortness of breath; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Fluticasone",
+        "dosage": "110 mcg",
+        "frequency": "twice daily"
+      },
+      {
+        "name": "Tiotropium",
+        "dosage": "18 mcg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Albuterol",
+        "dosage": "90 mcg",
+        "frequency": "as needed"
+      }
+    ],
+    "expected_conditions": [
+      "Asthma"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "Sulfa drugs",
+        "reaction": "hives"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Asthma, currently reporting shortness of breath; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents I've had this cough and some trouble breathing. Reports shortness of breath, a cough that won't go away. Past medical history significant for Asthma. Allergies: Sulfa drugs (hives).",
+      "objective": "Current medications: Fluticasone 110 mcg twice daily; Tiotropium 18 mcg once daily; Albuterol 90 mcg as needed. Vitals stable, no acute distress.",
+      "assessment": "Patient with Asthma, currently reporting shortness of breath; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "allergy_discussion_easy_004",
+    "category": "allergy_discussion",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: My allergies have been really bad lately. Doctor: Tell me more about how you've been feeling. Patient: I have been having nasal congestion, a runny nose. Doctor: And just to confirm, what conditions are you being treated for? Patient: Seasonal Allergic Rhinitis. Doctor: What medications are you currently taking? Patient: Loratadine 10 mg once daily. Doctor: Any allergies to medications? Patient: Yes, Codeine which gives me nausea, Penicillin which gives me rash. Doctor: Patient with Seasonal Allergic Rhinitis, currently reporting nasal congestion; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Loratadine",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Seasonal Allergic Rhinitis"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "Codeine",
+        "reaction": "nausea"
+      },
+      {
+        "allergen": "Penicillin",
+        "reaction": "rash"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Seasonal Allergic Rhinitis, currently reporting nasal congestion; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents my allergies have been really bad lately. Reports nasal congestion, a runny nose. Past medical history significant for Seasonal Allergic Rhinitis. Allergies: Codeine (nausea), Penicillin (rash).",
+      "objective": "Current medications: Loratadine 10 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Seasonal Allergic Rhinitis, currently reporting nasal congestion; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "allergy_discussion_hard_001",
+    "category": "allergy_discussion",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: My allergies have been really bad lately. Doctor: Tell me more about how you've been feeling. Patient: like, I have been having sneezing, itchy eyes. Doctor: And just to confirm, what conditions are you being treated for? Patient: Seasonal Allergic Rhinitis. Doctor: What medications are you currently taking? Patient: Cetirizine 150 mg— sorry, I mean 10 mg once daily, and Fluticasone Nasal Spray- Fluticasone Nasal Spray 50 mcg— sorry, I mean 50 mcg once daily. Doctor: Any allergies to medications? Patient: Yes, NSAIDs which gives me stomach upset. Doctor: Patient with Seasonal Allergic Rhinitis, currently reporting sneezing; appears reasonably controlled. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Cetirizine",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Fluticasone Nasal Spray",
+        "dosage": "50 mcg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Seasonal Allergic Rhinitis"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "NSAIDs",
+        "reaction": "stomach upset"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Seasonal Allergic Rhinitis, currently reporting sneezing; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents my allergies have been really bad lately. Reports sneezing, itchy eyes. Past medical history significant for Seasonal Allergic Rhinitis. Allergies: NSAIDs (stomach upset).",
+      "objective": "Current medications: Cetirizine 10 mg once daily; Fluticasone Nasal Spray 50 mcg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Seasonal Allergic Rhinitis, currently reporting sneezing; appears reasonably controlled.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "medication_change_easy_001",
+    "category": "medication_change",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: We talked about switching from Lisinopril to something else. Doctor: And just to confirm, what conditions are you being treated for? Patient: Hypertension. Doctor: What medications are you currently taking? Patient: Amlodipine, 5 mg, once daily. Doctor: Any allergies to medications? Patient: Yes, NSAIDs which gives me stomach upset. Doctor: Patient with Hypertension, currently stable on current regimen. Doctor: Will adjust medication regimen as discussed and follow up in 4-6 weeks to reassess. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Amlodipine",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Hypertension"
+    ],
+    "expected_allergies": [
+      {
+        "allergen": "NSAIDs",
+        "reaction": "stomach upset"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Hypertension, currently stable on current regimen.",
+    "expected_plan": [
+      "Will adjust medication regimen as discussed and follow up in 4-6 weeks to reassess."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents we talked about switching from Lisinopril to something else. Past medical history significant for Hypertension. Allergies: NSAIDs (stomach upset).",
+      "objective": "Current medications: Amlodipine 5 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hypertension, currently stable on current regimen.",
+      "plan": "Will adjust medication regimen as discussed and follow up in 4-6 weeks to reassess."
+    }
+  },
+  {
+    "case_id": "medication_change_hard_003",
+    "category": "medication_change",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: We talked about switching from Lisinopril to something else. Doctor: And just to confirm, what conditions are you being treated for? Patient: Hypertension. Doctor: What medications are you currently taking? Patient: You know, Amlodipine 5 mg once daily. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Patient with Hypertension, currently stable on current regimen. Doctor: Will adjust medication regimen as discussed and follow up in 4-6 weeks to reassess. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Amlodipine",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Hypertension"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Hypertension, currently stable on current regimen.",
+    "expected_plan": [
+      "Will adjust medication regimen as discussed and follow up in 4-6 weeks to reassess."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents we talked about switching from Lisinopril to something else. Past medical history significant for Hypertension. No known drug allergies.",
+      "objective": "Current medications: Amlodipine 5 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hypertension, currently stable on current regimen.",
+      "plan": "Will adjust medication regimen as discussed and follow up in 4-6 weeks to reassess."
+    }
+  },
+  {
+    "case_id": "family_history_heavy_easy_001",
+    "category": "family_history_heavy",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Wanted to talk about my family history since my last checkup. Doctor: And just to confirm, what conditions are you being treated for? Patient: Hypertension. Doctor: What medications are you currently taking? Patient: I take Clopidogrel 75 mg once daily. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Any relevant family history? Patient: Mother had breast cancer; mother has type 2 diabetes. Doctor: Patient with Hypertension, currently stable on current regimen. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Clopidogrel",
+        "dosage": "75 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Hypertension"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [
+      "mother had breast cancer",
+      "mother has type 2 diabetes"
+    ],
+    "expected_assessment": "Patient with Hypertension, currently stable on current regimen.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents wanted to talk about my family history since my last checkup. Past medical history significant for Hypertension. Family history: mother had breast cancer; mother has type 2 diabetes. No known drug allergies.",
+      "objective": "Current medications: Clopidogrel 75 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hypertension, currently stable on current regimen.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "family_history_heavy_hard_002",
+    "category": "family_history_heavy",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Wanted to talk about my family history since my last checkup. Doctor: And just to confirm, what conditions are you being treated for? Patient: Hypertension. Doctor: What medications are you currently taking? Patient: I take Lisinopril 10 mg once daily, Atorvastatin, 20 mg,- Atorvastatin, 20 mg, every night, and Clopidogrel, 75 mg,- Clopidogrel, 75 mg, once daily. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Any relevant family history? Patient: Brother had a stroke; mother has type 2 diabetes; father had a heart attack in his fifties. Doctor: Patient with Hypertension, currently stable on current regimen. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Lisinopril",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Atorvastatin",
+        "dosage": "20 mg",
+        "frequency": "every night"
+      },
+      {
+        "name": "Clopidogrel",
+        "dosage": "75 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Hypertension"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [
+      "brother had a stroke",
+      "mother has type 2 diabetes",
+      "father had a heart attack in his fifties"
+    ],
+    "expected_assessment": "Patient with Hypertension, currently stable on current regimen.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents wanted to talk about my family history since my last checkup. Past medical history significant for Hypertension. Family history: brother had a stroke; mother has type 2 diabetes; father had a heart attack in his fifties. No known drug allergies.",
+      "objective": "Current medications: Lisinopril 10 mg once daily; Atorvastatin 20 mg every night; Clopidogrel 75 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hypertension, currently stable on current regimen.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "elderly_polypharmacy_easy_006",
+    "category": "elderly_polypharmacy",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Here for my regular checkup, got a lot of medications to go over. Doctor: And just to confirm, what conditions are you being treated for? Patient: Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia. Doctor: What medications are you currently taking? Patient: Glipizide, 5 mg, once daily, I take Rosuvastatin 10 mg once daily, Atorvastatin, 40 mg, every night, and I take Warfarin 5 mg once daily. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Any relevant family history? Patient: No significant family history of note. Doctor: Patient with Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, currently stable on current regimen. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Glipizide",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Rosuvastatin",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Atorvastatin",
+        "dosage": "40 mg",
+        "frequency": "every night"
+      },
+      {
+        "name": "Warfarin",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Hyperlipidemia"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [
+      "no significant family history of note"
+    ],
+    "expected_assessment": "Patient with Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, currently stable on current regimen.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents here for my regular checkup, got a lot of medications to go over. Past medical history significant for Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia. Family history: no significant family history of note. No known drug allergies.",
+      "objective": "Current medications: Glipizide 5 mg once daily; Rosuvastatin 10 mg once daily; Atorvastatin 40 mg every night; Warfarin 5 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, currently stable on current regimen.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "elderly_polypharmacy_hard_002",
+    "category": "elderly_polypharmacy",
+    "difficulty": "hard",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Here for my regular checkup, got a lot of medications to go over. Doctor: And just to confirm, what conditions are you being treated for? Patient: Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, Osteoarthritis. Doctor: What medications are you currently taking? Patient: I mean, Aspirin, 81 mg, once daily, Lisinopril 20 mg once daily, Omeprazole,- Omeprazole, 20 mg, once daily, Atorvastatin 20 mg- Atorvastatin 20 mg every night, I take Amlodipine 5 mg once daily, I take Sitagliptin 100 mg once daily, Glipizide, 5 mg, once daily, and uh, Rosuvastatin, 10 mg, once daily... anyway. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Any relevant family history? Patient: Father had a heart attack in his fifties... anyway. Doctor: Patient with Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, Osteoarthritis, currently stable on current regimen. Doctor: Continue current medications, recheck labs prior to next visit, follow up in 3 months. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [
+      {
+        "name": "Aspirin",
+        "dosage": "81 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Lisinopril",
+        "dosage": "20 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Omeprazole",
+        "dosage": "20 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Atorvastatin",
+        "dosage": "20 mg",
+        "frequency": "every night"
+      },
+      {
+        "name": "Amlodipine",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Sitagliptin",
+        "dosage": "100 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Glipizide",
+        "dosage": "5 mg",
+        "frequency": "once daily"
+      },
+      {
+        "name": "Rosuvastatin",
+        "dosage": "10 mg",
+        "frequency": "once daily"
+      }
+    ],
+    "expected_conditions": [
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Hyperlipidemia",
+      "Osteoarthritis"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [
+      "father had a heart attack in his fifties"
+    ],
+    "expected_assessment": "Patient with Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, Osteoarthritis, currently stable on current regimen.",
+    "expected_plan": [
+      "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents here for my regular checkup, got a lot of medications to go over. Past medical history significant for Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, Osteoarthritis. Family history: father had a heart attack in his fifties. No known drug allergies.",
+      "objective": "Current medications: Aspirin 81 mg once daily; Lisinopril 20 mg once daily; Omeprazole 20 mg once daily; Atorvastatin 20 mg every night; Amlodipine 5 mg once daily; Sitagliptin 100 mg once daily; Glipizide 5 mg once daily; Rosuvastatin 10 mg once daily. Vitals stable, no acute distress.",
+      "assessment": "Patient with Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, Osteoarthritis, currently stable on current regimen.",
+      "plan": "Continue current medications, recheck labs prior to next visit, follow up in 3 months."
+    }
+  },
+  {
+    "case_id": "no_medications_easy_001",
+    "category": "no_medications",
+    "difficulty": "easy",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Just here for a general checkup, not on anything regular. Doctor: Tell me more about how you've been feeling. Patient: I have been having low energy. Doctor: Any ongoing medical conditions I should know about? Patient: No, nothing ongoing, I'm pretty healthy. Doctor: Are you currently taking any medications? Patient: No, I'm not on anything right now. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: No acute issues identified today; overall stable. Doctor: Continue routine health maintenance; follow up as needed or in one year. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [],
+    "expected_conditions": [],
+    "expected_allergies": [],
+    "expected_family_history": [],
+    "expected_assessment": "No acute issues identified today; overall stable.",
+    "expected_plan": [
+      "Continue routine health maintenance; follow up as needed or in one year."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents just here for a general checkup, not on anything regular. Reports low energy. No known drug allergies.",
+      "objective": "No current medications. Vitals stable, no acute distress.",
+      "assessment": "No acute issues identified today; overall stable.",
+      "plan": "Continue routine health maintenance; follow up as needed or in one year."
+    }
+  },
+  {
+    "case_id": "no_medications_medium_004",
+    "category": "no_medications",
+    "difficulty": "medium",
+    "transcript": "Doctor: Good morning. What brings you in today? Patient: Just here for a general checkup, not on anything regular. Doctor: Tell me more about how you've been feeling. Patient: I have been having joint pain. Doctor: And just to confirm, what conditions are you being treated for? Patient: Osteoarthritis. Doctor: Are you currently taking any medications? Patient: No, I'm not on anything right now. Doctor: Any allergies to medications? Patient: No known drug allergies. Doctor: Patient with Osteoarthritis, currently reporting joint pain; appears reasonably controlled. Doctor: Continue routine health maintenance; follow up as needed or in one year. Patient: Okay, that sounds good, thank you.",
+    "expected_medications": [],
+    "expected_conditions": [
+      "Osteoarthritis"
+    ],
+    "expected_allergies": [],
+    "expected_family_history": [],
+    "expected_assessment": "Patient with Osteoarthritis, currently reporting joint pain; appears reasonably controlled.",
+    "expected_plan": [
+      "Continue routine health maintenance; follow up as needed or in one year."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient presents just here for a general checkup, not on anything regular. Reports joint pain. Past medical history significant for Osteoarthritis. No known drug allergies.",
+      "objective": "No current medications. Vitals stable, no acute distress.",
+      "assessment": "Patient with Osteoarthritis, currently reporting joint pain; appears reasonably controlled.",
+      "plan": "Continue routine health maintenance; follow up as needed or in one year."
+    }
+  },
+  {
+    "case_id": "asr_stress_001",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "transcript": "Doctor: What medications are you on? Patient: I take, uh, Prilosec, fifty milligrams, once a day, and— wait, no, I take it twice, sorry, twice a day. Doctor: Got it, anything else? Patient: Yeah I also take metoprolol and lisinopril and atorvastatin all at the same time in the morning, I just take them all together. Doctor: Any allergies? Patient: Sulfa, I think, or maybe it was penicillin, I always get those two mixed up.",
+    "expected_medications": [
+      {
+        "name": "Prozac",
+        "dosage": "50 mg",
+        "frequency": "twice daily"
+      }
+    ],
+    "expected_conditions": [],
+    "expected_allergies": [
+      {
+        "allergen": "Sulfa",
+        "reaction": "unspecified"
+      },
+      {
+        "allergen": "Penicillin",
+        "reaction": "unspecified"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Medication history uncertain due to patient confusion between sound-alike drug names; clarification needed.",
+    "expected_plan": [
+      "Verify exact medication names and allergy history with pharmacy/prior records before making changes."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient reports taking a medication that sounds like 'Prilosec' but is uncertain of exact name; also reports uncertainty between sulfa and penicillin allergy.",
+      "objective": "Medication list could not be fully verified verbally.",
+      "assessment": "Medication/allergy history uncertain due to sound-alike confusion (ASR/patient-reporting stress case).",
+      "plan": "Reconcile medication list against pharmacy records; clarify allergy history before prescribing."
+    },
+    "notes": "ASR stress case — sound-alike pair tested: 'Prilosec' vs 'Prozac'"
+  },
+  {
+    "case_id": "asr_stress_005",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "transcript": "Doctor: Tell me your medications. Patient: Clonidine point five milligrams— actually hold on, is it once or twice, I think twice daily, and also amlodipine, metformin, and, um, the water pill, hydrochlorothiazide. Doctor: Okay. Patient: Oh and I forgot, gabapentin three times a day, three hundred each time.",
+    "expected_medications": [
+      {
+        "name": "Klonopin",
+        "dosage": "0.5 mg",
+        "frequency": "twice daily"
+      }
+    ],
+    "expected_conditions": [],
+    "expected_allergies": [],
+    "expected_family_history": [],
+    "expected_assessment": "Medication history uncertain due to patient confusion between sound-alike drug names; clarification needed.",
+    "expected_plan": [
+      "Verify exact medication names and allergy history with pharmacy/prior records before making changes."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient reports taking a medication that sounds like 'clonidine' but is uncertain of exact name; also reports uncertainty between sulfa and penicillin allergy.",
+      "objective": "Medication list could not be fully verified verbally.",
+      "assessment": "Medication/allergy history uncertain due to sound-alike confusion (ASR/patient-reporting stress case).",
+      "plan": "Reconcile medication list against pharmacy records; clarify allergy history before prescribing."
+    },
+    "notes": "ASR stress case — sound-alike pair tested: 'clonidine' vs 'Klonopin'"
+  },
+  {
+    "case_id": "asr_stress_009",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "transcript": "Doctor: Tell me your medications. Patient: Adderall eighteen milligrams— actually hold on, is it once or twice, I think twice daily, and also amlodipine, metformin, and, um, the water pill, hydrochlorothiazide. Doctor: Okay. Patient: Oh and I forgot, gabapentin three times a day, three hundred each time.",
+    "expected_medications": [
+      {
+        "name": "Inderal",
+        "dosage": "18 mg",
+        "frequency": "twice daily"
+      }
+    ],
+    "expected_conditions": [],
+    "expected_allergies": [],
+    "expected_family_history": [],
+    "expected_assessment": "Medication history uncertain due to patient confusion between sound-alike drug names; clarification needed.",
+    "expected_plan": [
+      "Verify exact medication names and allergy history with pharmacy/prior records before making changes."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient reports taking a medication that sounds like 'Adderall' but is uncertain of exact name; also reports uncertainty between sulfa and penicillin allergy.",
+      "objective": "Medication list could not be fully verified verbally.",
+      "assessment": "Medication/allergy history uncertain due to sound-alike confusion (ASR/patient-reporting stress case).",
+      "plan": "Reconcile medication list against pharmacy records; clarify allergy history before prescribing."
+    },
+    "notes": "ASR stress case — sound-alike pair tested: 'Adderall' vs 'Inderal'"
+  },
+  {
+    "case_id": "asr_stress_013",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "transcript": "Doctor: What medications are you on? Patient: I take, uh, hydroxyzine, eighteen milligrams, once a day, and— wait, no, I take it twice, sorry, twice a day. Doctor: Got it, anything else? Patient: Yeah I also take metoprolol and lisinopril and atorvastatin all at the same time in the morning, I just take them all together. Doctor: Any allergies? Patient: Sulfa, I think, or maybe it was penicillin, I always get those two mixed up.",
+    "expected_medications": [
+      {
+        "name": "hydralazine",
+        "dosage": "18 mg",
+        "frequency": "twice daily"
+      }
+    ],
+    "expected_conditions": [],
+    "expected_allergies": [
+      {
+        "allergen": "Sulfa",
+        "reaction": "unspecified"
+      },
+      {
+        "allergen": "Penicillin",
+        "reaction": "unspecified"
+      }
+    ],
+    "expected_family_history": [],
+    "expected_assessment": "Medication history uncertain due to patient confusion between sound-alike drug names; clarification needed.",
+    "expected_plan": [
+      "Verify exact medication names and allergy history with pharmacy/prior records before making changes."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient reports taking a medication that sounds like 'hydroxyzine' but is uncertain of exact name; also reports uncertainty between sulfa and penicillin allergy.",
+      "objective": "Medication list could not be fully verified verbally.",
+      "assessment": "Medication/allergy history uncertain due to sound-alike confusion (ASR/patient-reporting stress case).",
+      "plan": "Reconcile medication list against pharmacy records; clarify allergy history before prescribing."
+    },
+    "notes": "ASR stress case — sound-alike pair tested: 'hydroxyzine' vs 'hydralazine'"
+  },
+  {
+    "case_id": "asr_stress_017",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "transcript": "Doctor: Any new medications? Patient: They started me on something that sounds like Zantac but I might be saying it wrong, eighty milligrams a day. Doctor: And your other medications? Patient: Same as before, metformin, lisinopril, atorvastatin, aspirin, all of them, every morning, one after another.",
+    "expected_medications": [
+      {
+        "name": "Zyrtec",
+        "dosage": "80 mg",
+        "frequency": "twice daily"
+      }
+    ],
+    "expected_conditions": [],
+    "expected_allergies": [],
+    "expected_family_history": [],
+    "expected_assessment": "Medication history uncertain due to patient confusion between sound-alike drug names; clarification needed.",
+    "expected_plan": [
+      "Verify exact medication names and allergy history with pharmacy/prior records before making changes."
+    ],
+    "expected_soap_note": {
+      "subjective": "Patient reports taking a medication that sounds like 'Zantac' but is uncertain of exact name; also reports uncertainty between sulfa and penicillin allergy.",
+      "objective": "Medication list could not be fully verified verbally.",
+      "assessment": "Medication/allergy history uncertain due to sound-alike confusion (ASR/patient-reporting stress case).",
+      "plan": "Reconcile medication list against pharmacy records; clarify allergy history before prescribing."
+    },
+    "notes": "ASR stress case — sound-alike pair tested: 'Zantac' vs 'Zyrtec'"
+  }
+]

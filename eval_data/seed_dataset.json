@@ -1,0 +1,125 @@
+{
+  "eval_set_version": "2026-06-19-v1",
+  "cases": [
+    {
+      "case_id": "case_0001_metformin_word_split",
+      "source": "synthetic_tts",
+      "whisper_transcript": "Patient is taking metform in five hundred milligrams twice daily.",
+      "ground_truth_transcript": "Patient is taking Metformin 500mg twice daily.",
+      "expected_terms": [
+        {
+          "raw_span": "metform in",
+          "expected_normalized": "metformin",
+          "expected_canonical_term": "Metformin",
+          "expected_canonical_id": "MED00556",
+          "category": "medication",
+          "should_correct": true,
+          "error_type": "word_split"
+        }
+      ],
+      "tags": ["salt_form_dilution", "word_split"],
+      "notes": "Validated this session: 0.64 (raw) -> 0.84 (Phase 1.1) -> 1.00 (alias system).",
+      "audio_path": null
+    },
+    {
+      "case_id": "case_0002_amlodipine_phonetic",
+      "source": "synthetic_tts",
+      "whisper_transcript": "Patient takes amlotyping ten milligrams once daily.",
+      "ground_truth_transcript": "Patient takes Amlodipine 10mg once daily.",
+      "expected_terms": [
+        {
+          "raw_span": "amlotyping",
+          "expected_normalized": "amlodipine",
+          "expected_canonical_term": "Amlodipine Besylate",
+          "expected_canonical_id": "MED00051",
+          "category": "medication",
+          "should_correct": true,
+          "error_type": "phonetic_substitution"
+        }
+      ],
+      "tags": ["salt_form_dilution", "phonetic_substitution"],
+      "notes": "Validated this session: 0.43 (raw) -> 0.82 (Phase 1.1) -> 1.00 (alias system).",
+      "audio_path": null
+    },
+    {
+      "case_id": "case_0003_atorvastatin_coverage_gap",
+      "source": "synthetic_tts",
+      "whisper_transcript": "Patient takes atorva statin twenty milligrams every night.",
+      "ground_truth_transcript": "Patient takes Atorvastatin 20mg every night.",
+      "expected_terms": [
+        {
+          "raw_span": "atorva statin",
+          "expected_normalized": "atorvastatin",
+          "expected_canonical_term": "Atorvastatin",
+          "expected_canonical_id": "MED01001",
+          "category": "medication",
+          "should_correct": true,
+          "error_type": "word_split"
+        }
+      ],
+      "tags": ["word_split", "previously_coverage_gap"],
+      "notes": "Was a true dictionary-coverage gap (0.55 similarity, no entry existed) until the drug-coverage audit added Atorvastatin as MED01001. Kept in the eval set as a regression guard.",
+      "audio_path": null
+    },
+    {
+      "case_id": "case_0004_hydrochlorothiazide_combo_ingredient",
+      "source": "synthetic_tts",
+      "whisper_transcript": "Patient was also prescribed hydrochlorothyazide last year.",
+      "ground_truth_transcript": "Patient was also prescribed Hydrochlorothiazide last year.",
+      "expected_terms": [
+        {
+          "raw_span": "hydrochlorothyazide",
+          "expected_normalized": "hydrochlorothiazide",
+          "expected_canonical_term": "Lisinopril and Hydrochlorothiazide",
+          "expected_canonical_id": "MED00513",
+          "category": "medication",
+          "should_correct": true,
+          "error_type": "combo_ingredient"
+        }
+      ],
+      "tags": ["combo_ingredient", "spelling_drift"],
+      "notes": "Validated this session: 0.71 (raw) -> 0.78 (Phase 1.1) -> 1.00 (ingredient alias). Note expected_canonical_term resolves to the combo entry, not a standalone Hydrochlorothiazide record.",
+      "audio_path": null
+    },
+    {
+      "case_id": "case_0005_true_negative_clean_transcript",
+      "source": "synthetic_tts",
+      "whisper_transcript": "Patient takes Metformin 500mg twice daily and reports no side effects.",
+      "ground_truth_transcript": "Patient takes Metformin 500mg twice daily and reports no side effects.",
+      "expected_terms": [],
+      "tags": ["true_negative"],
+      "notes": "Whisper transcribed correctly; nothing should be flagged or corrected. Tests false-positive rate.",
+      "audio_path": null
+    },
+    {
+      "case_id": "case_0006_true_negative_non_medical",
+      "source": "synthetic_tts",
+      "whisper_transcript": "The patient mentioned feeling tired after a long flight and some jet lag.",
+      "ground_truth_transcript": "The patient mentioned feeling tired after a long flight and some jet lag.",
+      "expected_terms": [],
+      "tags": ["true_negative", "non_medical"],
+      "notes": "No real medical terminology present; guards against over-eager extraction treating ordinary words as candidates.",
+      "audio_path": null
+    },
+    {
+      "case_id": "case_0007_deliberate_coverage_gap",
+      "source": "synthetic_tts",
+      "whisper_transcript": "Patient takes zzyxomab twice daily for an unspecified condition.",
+      "ground_truth_transcript": "Patient takes Zzyxomab twice daily for an unspecified condition.",
+      "expected_terms": [
+        {
+          "raw_span": "zzyxomab",
+          "expected_normalized": "zzyxomab",
+          "expected_canonical_term": "Zzyxomab",
+          "expected_canonical_id": null,
+          "category": "medication",
+          "should_correct": true,
+          "error_type": "coverage_gap"
+        }
+      ],
+      "tags": ["coverage_gap", "synthetic_negative_control"],
+      "notes": "Fabricated drug name that deliberately does not exist in the dictionary. Regression guard for the dictionary_coverage branch of the fault tree — expected_canonical_id is null by design.",
+      "audio_path": null
+    }
+  ]
+}

@@ -1,0 +1,2099 @@
+[
+  {
+    "case_id": "medication_refill_easy_002",
+    "category": "medication_refill",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? Here for a refill on my medications. And just to confirm, what conditions are you being treated for? Hyperlipidemia. What medications are you currently taking? I take a torvostat and 20 milligrams every night. Any allergies to medications? Yes, sulfa drugs which gives me hives. Patient with hyperlipidemia. Currently stable on current regimen. Continue current medications. Recheck labs prior to next visit. Follow up in three months. OK, that sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Here for a refill on my medications. And just to confirm, what conditions are you being treated for? Hyperlipidemia. What medications are you currently taking? I take a Atorvastatin and 20 milligrams every night. Any allergies to medications? Yes, sulfa drugs which gives me hives. Patient with hyperlipidemia. Currently stable on current regimen. Continue current medications. Recheck labs prior to next visit. Follow up in three months. OK, that sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Atorvastatin",
+          "dosage": "20 milligrams",
+          "frequency": "every night",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Hyperlipidemia",
+          "status": "active"
+        }
+      ],
+      "procedures": [
+        {
+          "name": "labs",
+          "timing": "prior to next visit",
+          "status": "ordered"
+        }
+      ],
+      "symptoms": [],
+      "allergies": [
+        {
+          "allergen": "sulfa drugs",
+          "reaction": "hives"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "Patient with hyperlipidemia. Currently stable on current regimen."
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        },
+        {
+          "text": "Follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "No subjective information was documented.",
+      "objective": "The patient is taking Atorvastatin 20 milligrams every night and has an allergy to sulfa drugs, which causes hives. The patient has active Hyperlipidemia.",
+      "assessment": "Patient with hyperlipidemia. Currently stable on current regimen.",
+      "plan": "Continue current medications, recheck labs prior to next visit, and follow up in three months.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Atorvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hyperlipidemia",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "Sulfa drugs",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "medication_refill_hard_004",
+    "category": "medication_refill",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? Um, here for a refill on my medications. And just to confirm, what conditions are you being treated for? Type 2 diabetes mellitus. What medications are you currently taking? Impeglyphlosin 10 milligrams once daily, metformin, 1500 MGA euro sorry, I mean 1000 milligrams, twice daily, and glipicide, 50 MGA euro sorry, I mean 5 milligrams, once daily. Any allergies to medications? Yes, um, penicillin which gives me rash. Patient with type 2 diabetes mellitus, currently stable on current regimen. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good, thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Um, here for a refill on my medications. And just to confirm, what conditions are you being treated for? Type 2 diabetes mellitus. What medications are you currently taking? Empagliflozin 10 milligrams once daily, metformin, 1500 MGA euro sorry, I mean 1000 milligrams, twice daily, and Glipizide, 50 MGA euro sorry, I mean 5 milligrams, once daily. Any allergies to medications? Yes, um, penicillin which gives me rash. Patient with type 2 diabetes mellitus, currently stable on current regimen. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good, thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Empagliflozin",
+          "dosage": "10 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "metformin",
+          "dosage": "1000 milligrams",
+          "frequency": "twice daily",
+          "route": null
+        },
+        {
+          "name": "Glipizide",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Type 2 diabetes mellitus",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [
+        {
+          "allergen": "penicillin",
+          "reaction": "rash"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate patient stability on current regimen"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "continue current medications"
+        },
+        {
+          "text": "recheck labs prior to next visit"
+        },
+        {
+          "text": "follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking Empagliflozin 10 milligrams once daily, metformin 1000 milligrams twice daily, and Glipizide 5 milligrams once daily. The patient has a known allergy to penicillin, which causes a rash. The patient has an active condition of Type 2 diabetes mellitus.",
+      "objective": "No procedures, symptoms, or vitals were documented for this patient.",
+      "assessment": "The assessment item is to evaluate patient stability on current regimen.",
+      "plan": "The plan is to continue current medications, recheck labs prior to next visit, and follow up in three months."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Empagliflozin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Metformin",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Glipizide",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Type 2 Diabetes Mellitus",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "Penicillin",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "diabetes_followup_easy_003",
+    "category": "diabetes_followup",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? Here for my diabetes follow up. Tell me more about how you've been feeling. I have been having frequent urination. And just to confirm, what conditions are you being treated for? Type 2 diabetes mellitus. What medications are you currently taking? I take sitagliptin 100 milligrams once daily. Any allergies to medications? Yes. Coding which gives me nausea. Patient with type 2 diabetes mellitus, currently reporting frequent urination, appears reasonably controlled. Any current medications? Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Here for my diabetes follow up. Tell me more about how you've been feeling. I have been having frequent urination. And just to confirm, what conditions are you being treated for? Type 2 diabetes mellitus. What medications are you currently taking? I take sitagliptin 100 milligrams once daily. Any allergies to medications? Yes. Coding which gives me nausea. Patient with type 2 diabetes mellitus, currently reporting frequent urination, appears reasonably controlled. Any current medications? Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "sitagliptin",
+          "dosage": "100 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Type 2 diabetes mellitus",
+          "status": "active"
+        }
+      ],
+      "procedures": [
+        {
+          "name": "labs",
+          "timing": "prior to next visit",
+          "status": "ordered"
+        }
+      ],
+      "symptoms": [
+        {
+          "name": "frequent urination",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [
+        {
+          "allergen": "codeine",
+          "reaction": "nausea"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate diabetes control"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Follow up in three months"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports frequent urination. The patient's medication regimen includes sitagliptin 100 milligrams once daily. The patient has a known allergy to codeine, which causes nausea.",
+      "objective": "The patient has been diagnosed with active Type 2 diabetes mellitus. Labs have been ordered prior to the next visit.",
+      "assessment": "The assessment includes evaluating diabetes control.",
+      "plan": "The plan includes following up in three months and rechecking labs prior to the next visit.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Sitagliptin",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Type 2 Diabetes Mellitus",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "Codeine",
+        "outcome": "corrected_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "diabetes_followup_hard_002",
+    "category": "diabetes_followup",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? Here for my diabetes follow up. Tell me more about how you've been feeling. I have been having frequent urination, increased thirst. And just to confirm, what conditions are you being treated for? Um, type two diabetes mellitus, hypertension. What medications are you currently taking? I take metformin, I take metformin 500 milligrams twice daily, well, citigliptin, 100 milligrams, once daily, glipicide, five milligrams, once daily, and you know, listen April 20 MG, listen April 20 milligrams once daily, anyway. Any allergies to medications? No, no drug allergies. Patient with type two diabetes mellitus and hypertension, currently reporting frequent urination, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Here for my diabetes follow up. Tell me more about how you've been feeling. I have been having frequent urination, increased thirst. And just to confirm, what conditions are you being treated for? Um, type two diabetes mellitus, hypertension. What medications are you currently taking? I take metformin, I take metformin 500 milligrams twice daily, well, Sitagliptin Metformin HCL, 100 milligrams, once daily, Glipizide, five milligrams, once daily, and you know, listen April 20 MG, listen April 20 milligrams once daily, anyway. Any allergies to medications? No, no drug allergies. Patient with type two diabetes mellitus and hypertension, currently reporting frequent urination, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Sitagliptin Metformin HCL",
+          "dosage": "100 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Glipizide",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Listen April",
+          "dosage": "20 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "metformin",
+          "dosage": "500 milligrams",
+          "frequency": "twice daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "type two diabetes mellitus",
+          "status": "active"
+        },
+        {
+          "name": "hypertension",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [
+        {
+          "name": "frequent urination",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "increased thirst",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate patient with type two diabetes mellitus and hypertension"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "recheck labs prior to next visit"
+        },
+        {
+          "text": "follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports symptoms of frequent urination and increased thirst. Additionally documented: Sitagliptin Metformin HCL, Glipizide, Listen April, metformin, type two diabetes mellitus, hypertension.",
+      "objective": "The patient's current medications include Sitagliptin Metformin HCL 100 milligrams once daily, Glipizide 5 milligrams once daily, Listen April 20 milligrams once daily, and metformin 500 milligrams twice daily. The patient has active conditions of type two diabetes mellitus and hypertension. No procedures were performed. No allergies were noted. No vitals were recorded.",
+      "assessment": "The assessment is to evaluate the patient with type two diabetes mellitus and hypertension. Additionally documented: evaluate patient with type two diabetes mellitus and hypertension.",
+      "plan": "The plan is to continue current medications, recheck labs prior to the next visit, and follow up in three months. Additionally documented: recheck labs prior to next visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Metformin",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Sitagliptin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Glipizide",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Lisinopril",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "conditions",
+        "name": "Type 2 Diabetes Mellitus",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "conditions",
+        "name": "Hypertension",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "hypertension_followup_easy_001",
+    "category": "hypertension_followup",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? Here to check on my blood pressure. Tell me more about how you've been feeling. I have been having occasional dizziness. And just to confirm, what conditions are you being treated for? High pretension. What medications are you currently taking? I take low-sardon 50 milligrams once daily. Any allergies to medications. No known drug allergies. Patient with hypertension, currently reporting occasional dizziness, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Here to check on my blood pressure. Tell me more about how you've been feeling. I have been having occasional dizziness. And just to confirm, what conditions are you being treated for? Hypertension. What medications are you currently taking? I take Losartan 50 milligrams once daily. Any allergies to medications. No known drug allergies. Patient with hypertension, currently reporting occasional dizziness, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Losartan",
+          "dosage": "50 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Hypertension",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [
+        {
+          "name": "dizziness",
+          "duration": "occasional",
+          "severity": null
+        }
+      ],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate for ischemic heart disease given risk factors"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "recheck labs prior to next visit"
+        },
+        {
+          "text": "follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports experiencing dizziness on an occasional basis.",
+      "objective": "The patient is currently taking Losartan 50 milligrams once daily for active Hypertension. No procedures, allergies, or vitals were documented.",
+      "assessment": "The patient's current condition and symptoms warrant evaluation for ischemic heart disease given risk factors.",
+      "plan": "The plan is to continue current medications, recheck labs prior to the next visit, and follow up in three months.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Losartan",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hypertension",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "hypertension_followup_hard_002",
+    "category": "hypertension_followup",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? Here to check on my blood pressure. Tell me more about how you've been feeling. You know, I have been having palpitations, occasional dizziness. And just to confirm, what conditions are you being treated for? Um, hypertension, hyperlipidemia. What medications are you currently taking? A hydrochloro thizide hydrochloro thizide 25 milligrams once daily. I mean, listen April 10 milligrams once daily. I take amlodoping 150 mg a euro, sorry. I mean 10 milligrams once daily. And rossuvastatin 10 mg rossuvastatin 10 milligrams once daily. Any allergies to medications? Yes, penicillin which gives me rash. Patient with hypertension and hyperlipidemia, currently reporting palpitations, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Here to check on my blood pressure. Tell me more about how you've been feeling. You know, I have been having Palpitations Overview, occasional dizziness. And just to confirm, what conditions are you being treated for? Um, hypertension, hyperlipidemia. What medications are you currently taking? A hydrochloro thizide hydrochloro thizide 25 milligrams once daily. I mean, listen April 10 milligrams once daily. I take Amlodipine Besylate 150 mg a euro, sorry. I mean 10 milligrams once daily. And Rosuvastatin 10 mg Rosuvastatin 10 milligrams once daily. Any allergies to medications? Yes, penicillin which gives me rash. Patient with hypertension and hyperlipidemia, currently reporting Palpitations Overview, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "error": "no SOAP audit entry found — structuring/generation failed before logging"
+  },
+  {
+    "case_id": "cardiology_easy_002",
+    "category": "cardiology",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? Having some chest discomfort I wanted to get checked. Tell me more about how you've been feeling. I have been having I think, swelling in the ankles, chest discomfort. And just to confirm, what conditions are you being treated for? Coronary artery disease. What medications are you currently taking? Ross you've a stat in 10 milligrams once daily. Any allergies to medications? Yes. Coding which gives me nausea. Patient with coronary artery disease. Currently reporting swelling in the ankles, appears reasonably controlled. Any current medications? Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Having some chest discomfort I wanted to get checked. Tell me more about how you've been feeling. I have been having I think, Edema, chest discomfort. And just to confirm, what conditions are you being treated for? Coronary artery disease. What medications are you currently taking? Ross you've a stat in 10 milligrams once daily. Any allergies to medications? Yes. Coding which gives me nausea. Patient with coronary artery disease. Currently reporting Edema, appears reasonably controlled. Any current medications? Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "statin",
+          "dosage": "10 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Coronary artery disease",
+          "status": "active"
+        }
+      ],
+      "procedures": [
+        {
+          "name": "labs",
+          "timing": "prior to next visit",
+          "status": "ordered"
+        }
+      ],
+      "symptoms": [
+        {
+          "name": "Edema",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "chest discomfort",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [
+        {
+          "allergen": "Codeine",
+          "reaction": "nausea"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate patient with coronary artery disease"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Follow up in three months"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient presents with symptoms of Edema and chest discomfort. The patient's medication regimen includes statin 10 milligrams once daily. The patient has a known allergy to Codeine, which causes a reaction of nausea. Additionally documented: Coronary artery disease.",
+      "objective": "The patient has been diagnosed with active Coronary artery disease. The patient's current medication list includes statin 10 milligrams once daily. The patient has a known allergy to Codeine, which causes a reaction of nausea. No vitals were documented during this visit. Labs were ordered to be completed prior to the next visit.",
+      "assessment": "The assessment includes evaluating the patient with coronary artery disease. Additionally documented: evaluate patient with coronary artery disease.",
+      "plan": "The plan includes following up in three months and rechecking labs prior to the next visit. Additionally documented: Follow up in three months, Recheck labs prior to next visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Rosuvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Coronary Artery Disease",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "Codeine",
+        "outcome": "corrected_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "cardiology_hard_004",
+    "category": "cardiology",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? Having some chest discomfort I wanted to get checked. Tell me more about how you've been feeling. I have been having swelling in the ankles, occasional dizziness. And just to confirm, what conditions are you being treated for? Coronary artery disease, atrial fibrillation. What medications are you currently taking? I mean, Warpheron, 5 milligrams, once daily, like, a torvostat and 40 MGA Euro sorry, I mean 40 milligrams every night, and Clopidogrel 75 milligrams once daily, anyway. Any allergies to medications? No, no drug allergies. Any relevant family history? Father had a heart attack in his 50s. Patient with coronary artery disease and atrial fibrillation, currently reporting swelling in the ankles, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Having some chest discomfort I wanted to get checked. Tell me more about how you've been feeling. I have been having Edema, occasional dizziness. And just to confirm, what conditions are you being treated for? Coronary artery disease, atrial fibrillation. What medications are you currently taking? I mean, Warfarin, 5 milligrams, once daily, like, a Atorvastatin and 40 MGA Euro sorry, I mean 40 milligrams every night, and Clopidogrel 75 milligrams once daily, anyway. Any allergies to medications? No, no drug allergies. Any relevant family history? Father had a heart attack in his 50s. Patient with coronary artery disease and atrial fibrillation, currently reporting Edema, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Warfarin",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Atorvastatin",
+          "dosage": "40 milligrams",
+          "frequency": "every night",
+          "route": null
+        },
+        {
+          "name": "Clopidogrel",
+          "dosage": "75 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Coronary artery disease",
+          "status": "active"
+        },
+        {
+          "name": "Atrial fibrillation",
+          "status": "active"
+        },
+        {
+          "name": "Heart attack",
+          "status": "family_history"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [
+        {
+          "name": "Chest discomfort",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "Edema",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "Dizziness",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate for ischemic heart disease given risk factors"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        },
+        {
+          "text": "Follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports symptoms of chest discomfort, edema, and dizziness.",
+      "objective": "Nothing was documented for medications, conditions, procedures, allergies, or vitals in this section. The patient is taking Warfarin 5 milligrams once daily, Atorvastatin 40 milligrams every night, and Clopidogrel 75 milligrams once daily. The patient has active coronary artery disease and atrial fibrillation, with a family history of heart attack.",
+      "assessment": "The assessment includes evaluating for ischemic heart disease given risk factors.",
+      "plan": "The plan is to continue current medications, recheck labs prior to the next visit, and follow up in three months.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Warfarin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Atorvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Clopidogrel",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Coronary Artery Disease",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Atrial Fibrillation",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "respiratory_easy_004",
+    "category": "respiratory",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? I've had this cough and some trouble breathing. Tell me more about how you've been feeling. I have been having weezing. And just to confirm, what conditions are you being treated for? COPD. What medications are you currently taking? Chiotropium 18-microgram once daily. Any allergies to medications? Yes, NSA IDS which gives me stomach upset. Patient with COPD, currently reporting weezing, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. OK. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? I've had this cough and some trouble breathing. Tell me more about how you've been feeling. I have been having weezing. And just to confirm, what conditions are you being treated for? COPD. What medications are you currently taking? Tiotropium 18-microgram once daily. Any allergies to medications? Yes, NSA IDS which gives me stomach upset. Patient with COPD, currently reporting weezing, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. OK. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Tiotropium",
+          "dosage": "18-microgram",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "COPD",
+          "status": "active"
+        }
+      ],
+      "procedures": [
+        {
+          "name": "labs",
+          "timing": "prior to next visit",
+          "status": "ordered"
+        }
+      ],
+      "symptoms": [
+        {
+          "name": "cough",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "trouble breathing",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "weezing",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [
+        {
+          "allergen": "NSA IDS",
+          "reaction": "stomach upset"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "Patient with COPD, currently reporting weezing, appears reasonably controlled"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "recheck labs prior to next visit"
+        },
+        {
+          "text": "follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports symptoms of cough, trouble breathing, and weezing. The patient has a known allergy to NSA IDS, which causes stomach upset. The patient is currently taking Tiotropium 18-microgram once daily. Additionally documented: COPD.",
+      "objective": "The patient has a condition of COPD, which is currently active. Labs have been ordered prior to the next visit. No vitals were documented during this visit.",
+      "assessment": "The patient with COPD, currently reporting weezing, appears reasonably controlled.",
+      "plan": "The plan is to continue current medications, recheck labs prior to the next visit, and follow up in three months. Additionally documented: recheck labs prior to next visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Tiotropium",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "COPD",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "NSAIDs",
+        "outcome": "correction_failed"
+      }
+    ]
+  },
+  {
+    "case_id": "respiratory_hard_002",
+    "category": "respiratory",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? I've had this cough and some trouble breathing. Tell me more about how you've been feeling. Um, I have been having shortness of breath, a cough that won't go away. And just to confirm, what conditions are you being treated for? Asma. What medications are you currently taking? Fluticusone, 1,150 euros sorry, I mean 110 microgram, twice daily, I mean, chiotropium 18 microgram once daily, and albuterol 90 microgram as needed, anyway. Any allergies to medications? Yes, sulfa drugs which gives me hives. Patient with asthma, currently reporting shortness of breath, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good, thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? I've had this cough and some trouble breathing. Tell me more about how you've been feeling. Um, I have been having shortness of breath, a cough that won't go away. And just to confirm, what conditions are you being treated for? Asma. What medications are you currently taking? Fluticasone Propionate, 1,150 euros sorry, I mean 110 microgram, twice daily, I mean, Tiotropium 18 microgram once daily, and albuterol 90 microgram as needed, anyway. Any allergies to medications? Yes, sulfa drugs which gives me hives. Patient with asthma, currently reporting shortness of breath, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good, thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Fluticasone Propionate",
+          "dosage": "110 microgram",
+          "frequency": "twice daily",
+          "route": null
+        },
+        {
+          "name": "Tiotropium",
+          "dosage": "18 microgram",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "albuterol",
+          "dosage": "90 microgram",
+          "frequency": "as needed",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Asthma",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [
+        {
+          "name": "cough",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "trouble breathing",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "shortness of breath",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [
+        {
+          "allergen": "sulfa drugs",
+          "reaction": "hives"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "Patient with asthma, currently reporting shortness of breath, appears reasonably controlled"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        },
+        {
+          "text": "Follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports symptoms of cough, trouble breathing, and shortness of breath. The patient is allergic to sulfa drugs, which causes a reaction of hives. Additionally documented: Fluticasone Propionate, Tiotropium, albuterol, Asthma.",
+      "objective": "The patient is currently taking Fluticasone Propionate 110 microgram twice daily, Tiotropium 18 microgram once daily, and albuterol 90 microgram as needed. The patient has a medical condition of active Asthma. No procedures were performed. No vitals were documented.",
+      "assessment": "The patient with asthma, currently reporting shortness of breath, appears reasonably controlled.",
+      "plan": "The plan is to continue current medications, recheck labs prior to the next visit, and follow up in three months. Additionally documented: Recheck labs prior to next visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Fluticasone",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Tiotropium",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Albuterol",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Asthma",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "Sulfa drugs",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "allergy_discussion_easy_004",
+    "category": "allergy_discussion",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? My allergies have been really bad lately. Tell me more about how you've been feeling. I have been having nasal congestion, a runny nose. And just to confirm, what conditions are you being treated for? Seasonal allergic rhinitis. What medications are you currently taking? Oradidine 10mg once daily. Any allergies to medications? Yes. Coding which gives me nausea. Penicillin which gives me rash. Patient with seasonal allergic rhinitis, currently reporting nasal congestion, appears reasonably controlled. Any new current medications? Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? My allergies have been really bad lately. Tell me more about how you've been feeling. I have been having nasal congestion, a runny nose. And just to confirm, what conditions are you being treated for? Allergic Rhinitis. What medications are you currently taking? Loratadine 10mg once daily. Any allergies to medications? Yes. Coding which gives me nausea. Penicillin which gives me rash. Patient with Allergic Rhinitis, currently reporting nasal congestion, appears reasonably controlled. Any new current medications? Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Loratadine",
+          "dosage": "10mg",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Allergic Rhinitis",
+          "status": "active"
+        }
+      ],
+      "procedures": [
+        {
+          "name": "labs",
+          "timing": "prior to next visit",
+          "status": "ordered"
+        }
+      ],
+      "symptoms": [
+        {
+          "name": "nasal congestion",
+          "duration": null,
+          "severity": null
+        },
+        {
+          "name": "runny nose",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [
+        {
+          "allergen": "Coding",
+          "reaction": "nausea"
+        },
+        {
+          "allergen": "Penicillin",
+          "reaction": "rash"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "Patient with Allergic Rhinitis, currently reporting nasal congestion, appears reasonably controlled"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Recheck labs prior to next visit"
+        },
+        {
+          "text": "Follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports symptoms of nasal congestion and runny nose. The patient has allergies to Coding, which causes nausea, and Penicillin, which causes a rash. Additionally documented: Loratadine, Allergic Rhinitis.",
+      "objective": "The patient is currently taking Loratadine 10mg once daily. The patient has been ordered to have labs prior to the next visit. No vitals were documented.",
+      "assessment": "The patient has Allergic Rhinitis, which is currently active. The assessment is that the patient with Allergic Rhinitis, currently reporting nasal congestion, appears reasonably controlled.",
+      "plan": "The plan is to recheck labs prior to the next visit and to follow up in three months. Additionally documented: Recheck labs prior to next visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Loratadine",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Seasonal Allergic Rhinitis",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "Codeine",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "allergies",
+        "name": "Penicillin",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "allergy_discussion_hard_001",
+    "category": "allergy_discussion",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? My allergies have been really bad lately. Tell me more about how you've been feeling. Like, I have been having sneezing, itchy eyes. And just to confirm, what conditions are you being treated for? Seasonal allergic rhinitis. What medications are you currently taking? Keterize in 150 mg a euro sorry, I mean 10 milligrams once daily, and flu to cassone nasal spray flu to cassone nasal spray 15 to euro sorry, I mean 50 microgram once daily. Any allergies to medications? Yes, NSA IDS which gives me stomach upset. Patient with seasonal allergic rhinitis, currently reporting sneezing, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? My allergies have been really bad lately. Tell me more about how you've been feeling. Like, I have been having sneezing, itchy eyes. And just to confirm, what conditions are you being treated for? Allergic Rhinitis. What medications are you currently taking? Keterize in 150 mg a euro sorry, I mean 10 milligrams once daily, and Fluticasone Propionate nasal spray Fluticasone Propionate nasal spray 15 to euro sorry, I mean 50 microgram once daily. Any allergies to medications? Yes, NSA IDS which gives me stomach upset. Patient with Allergic Rhinitis, currently reporting sneezing, appears reasonably controlled. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Keterize",
+          "dosage": "10",
+          "frequency": "once daily",
+          "route": "null"
+        },
+        {
+          "name": "Fluticasone Propionate nasal spray",
+          "dosage": "50",
+          "frequency": "once daily",
+          "route": "nasal"
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Allergic Rhinitis",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [
+        {
+          "name": "sneezing",
+          "duration": "null",
+          "severity": "null"
+        },
+        {
+          "name": "itchy eyes",
+          "duration": "null",
+          "severity": "null"
+        }
+      ],
+      "allergies": [
+        {
+          "allergen": "NSAIDS",
+          "reaction": "stomach upset"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "Patient with Allergic Rhinitis, currently reporting sneezing, appears reasonably controlled"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        },
+        {
+          "text": "Follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently experiencing sneezing and itchy eyes. The patient has a known allergy to NSAIDS, which causes stomach upset. The patient's current medications include Keterize 10, taken once daily, and Fluticasone Propionate nasal spray 50, taken once daily via nasal route. Additionally documented: Allergic Rhinitis.",
+      "objective": "Nothing was documented for vital signs. The patient has no procedures documented.",
+      "assessment": "The patient has Allergic Rhinitis, which is currently active. The assessment is that the patient with Allergic Rhinitis, currently reporting sneezing, appears reasonably controlled.",
+      "plan": "The plan is to continue current medications, recheck labs prior to the next visit, and follow up in three months. Additionally documented: Recheck labs prior to next visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Cetirizine",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "medications",
+        "name": "Fluticasone Nasal Spray",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "conditions",
+        "name": "Seasonal Allergic Rhinitis",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "NSAIDs",
+        "outcome": "corrected_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "medication_change_easy_001",
+    "category": "medication_change",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? We talked about switching from listen-april to something else. And just to confirm, what conditions are you being treated for? High-pertention. What medications are you currently taking? Amlotapine. Five milligrams. Once daily. Any allergies to medications? Yes. NSA IDS which gives me stomach upset. Patient with hypertension. Currently stable on current regimen. Will adjust medication regimen as discussed and follow up in four to six weeks to reassess? Okay. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? We talked about switching from Lisinopril and Hydrochlorothiazide to something else. And just to confirm, what conditions are you being treated for? Hypertension. What medications are you currently taking? Amlotapine. Five milligrams. Once daily. Any allergies to medications? Yes. NSA IDS which gives me stomach upset. Patient with hypertension. Currently stable on current regimen. Will adjust medication regimen as discussed and follow up in four to six weeks to reassess? Okay. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Lisinopril",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "Hydrochlorothiazide",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "Amlotapine",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Hypertension",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [
+        {
+          "allergen": "NSA IDS",
+          "reaction": "stomach upset"
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate patient stability on current regimen"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "adjust medication regimen"
+        },
+        {
+          "text": "follow up in four to six weeks to reassess"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking Lisinopril, Hydrochlorothiazide, and Amlotapine 5 milligrams once daily. The patient has an allergy to NSA IDS, which causes stomach upset. The patient has an active condition of Hypertension.",
+      "objective": "No procedures, symptoms, or vitals were documented for this patient.",
+      "assessment": "The assessment items include evaluating patient stability on the current regimen. Additionally documented: evaluate patient stability on current regimen.",
+      "plan": "The plan items include adjusting the medication regimen and following up in four to six weeks to reassess. Additionally documented: adjust medication regimen, follow up in four to six weeks to reassess."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Amlodipine",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "conditions",
+        "name": "Hypertension",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "NSAIDs",
+        "outcome": "correction_failed"
+      }
+    ]
+  },
+  {
+    "case_id": "medication_change_hard_003",
+    "category": "medication_change",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? We talked about switching from listen apparel to something else. And just to confirm, what conditions are you being treated for? High pretension. What medications are you currently taking? You know, amlotyping five milligrams once daily. Any allergies to medications. No known drug allergies. Patient with hypertension, currently stable on current regimen. We'll adjust medication regimen as discussed and follow up in four to six weeks to reassess. Okay, that sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? We talked about switching from Lisinopril and Hydrochlorothiazide to something else. And just to confirm, what conditions are you being treated for? Hypertension. What medications are you currently taking? You know, Amlodipine Besylate five milligrams once daily. Any allergies to medications. No known drug allergies. Patient with hypertension, currently stable on current regimen. We'll adjust medication regimen as discussed and follow up in four to six weeks to reassess. Okay, that sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Lisinopril",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "Hydrochlorothiazide",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "Amlodipine Besylate",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Hypertension",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate patient stability on current regimen"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "adjust medication regimen"
+        },
+        {
+          "text": "follow up in four to six weeks to reassess"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking Lisinopril, Hydrochlorothiazide, and Amlodipine Besylate 5 milligrams once daily. The patient has an active condition of Hypertension.",
+      "objective": "Nothing was documented for objective findings.",
+      "assessment": "The assessment is to evaluate patient stability on current regimen.",
+      "plan": "The plan is to adjust medication regimen and follow up in four to six weeks to reassess.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Amlodipine",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hypertension",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "family_history_heavy_easy_001",
+    "category": "family_history_heavy",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? Wanted to talk about my family history since my last check-up. And just to confirm, what conditions are you being treated for? High pretension. What medications are you currently taking? I take clopidogrel 75 milligrams once daily. Any allergies to medications? No known drug allergies. Any relevant family history? Motherhead breast cancer. Mother has type 2 diabetes. Patient with hypertension. Currently stable on current regimen. Continue current medications. Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Wanted to talk about my family history since my last check-up. And just to confirm, what conditions are you being treated for? Hypertension. What medications are you currently taking? I take clopidogrel 75 milligrams once daily. Any allergies to medications? No known drug allergies. Any relevant family history? Breast Cancer. Mother has type 2 diabetes. Patient with hypertension. Currently stable on current regimen. Continue current medications. Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "clopidogrel",
+          "dosage": "75 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "hypertension",
+          "status": "active"
+        },
+        {
+          "name": "breast cancer",
+          "status": "family_history"
+        },
+        {
+          "name": "type 2 diabetes",
+          "status": "family_history"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        },
+        {
+          "text": "Follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking clopidogrel 75 milligrams once daily. The patient has a history of hypertension, which is currently active. The patient also has a family history of breast cancer and type 2 diabetes. No symptoms or allergies were documented.",
+      "objective": "No procedures, vitals, or assessment items were documented.",
+      "assessment": "No assessment items were documented.",
+      "plan": "The plan is to continue current medications, recheck labs prior to the next visit, and follow up in three months. Additionally documented: Recheck labs prior to next visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Clopidogrel",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hypertension",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "family_history_heavy_hard_002",
+    "category": "family_history_heavy",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? Wanted to talk about my family history since my last check-up. And just to confirm, what conditions are you being treated for? High pretension. What medications are you currently taking? I take list in April 10 milligrams once daily, a torvastatin, 20 MG a torvastatin, 20 milligrams, every night, and clopidogrel, 75 MG clopidogrel, 75 milligrams, once daily. Any allergies to medications? No, no drug allergies. Any relevant family history? Brother had a stroke, mother has type 2 diabetes, father had a heart attack in his 50s. Patient with hypertension, currently stable on current regimen. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good, thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Wanted to talk about my family history since my last check-up. And just to confirm, what conditions are you being treated for? Hypertension. What medications are you currently taking? I take Lisinopril and Hydrochlorothiazide in April 10 milligrams once daily, Atorvastatin, 20 MG Atorvastatin, 20 milligrams, every night, and clopidogrel, 75 MG clopidogrel, 75 milligrams, once daily. Any allergies to medications? No, no drug allergies. Any relevant family history? Brother had a stroke, mother has type 2 diabetes, father had a heart attack in his 50s. Patient with hypertension, currently stable on current regimen. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good, thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Lisinopril",
+          "dosage": "10 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Hydrochlorothiazide",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "Atorvastatin",
+          "dosage": "20 milligrams",
+          "frequency": "every night",
+          "route": null
+        },
+        {
+          "name": "clopidogrel",
+          "dosage": "75 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Hypertension",
+          "status": "active"
+        },
+        {
+          "name": "stroke",
+          "status": "family_history"
+        },
+        {
+          "name": "type 2 diabetes",
+          "status": "family_history"
+        },
+        {
+          "name": "heart attack",
+          "status": "family_history"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "Patient with hypertension, currently stable on current regimen"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        },
+        {
+          "text": "Follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "Nothing was documented for this section.",
+      "objective": "The patient is currently taking the following medications: Lisinopril 10 milligrams once daily, Hydrochlorothiazide, Atorvastatin 20 milligrams every night, and clopidogrel 75 milligrams once daily. The patient has a history of the following conditions: active Hypertension, and a family history of stroke, type 2 diabetes, and heart attack.",
+      "assessment": "Patient with hypertension, currently stable on current regimen",
+      "plan": "The plan is to continue current medications, recheck labs prior to next visit, and follow up in three months.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Lisinopril",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Atorvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Clopidogrel",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hypertension",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "elderly_polypharmacy_easy_006",
+    "category": "elderly_polypharmacy",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? Here for my regular checkup, got a lot of medications to go over. And just to confirm, what conditions are you being treated for? Hypertension. Type 2 diabetes mellitus. Hyperlipidemia. What medications are you currently taking? Clipazide. 5 milligrams. Once daily. I take Rosuva statin 10 milligrams once daily. A Torvastatin. 40 milligrams. Every night. And I take Warpher in 5 milligrams once daily. Any allergies to medications? No known drug allergies. Any relevant family history? No significant family history of note. Patient with hypertension. Type 2 diabetes mellitus. Hyperlipidemia. Currently stable on current regimen. Continue current medications. Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Here for my regular checkup, got a lot of medications to go over. And just to confirm, what conditions are you being treated for? Hypertension. Type 2 diabetes mellitus. Hyperlipidemia. What medications are you currently taking? Glipizide. 5 milligrams. Once daily. I take Rosuvastatin 10 milligrams once daily. Atorvastatin. 40 milligrams. Every night. And I take Warfarin 5 milligrams once daily. Any allergies to medications? No known drug allergies. Any relevant family history? No significant family history of note. Patient with hypertension. Type 2 diabetes mellitus. Hyperlipidemia. Currently stable on current regimen. Continue current medications. Recheck labs prior to next visit. Follow up in three months. Okay. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Glipizide",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Rosuvastatin",
+          "dosage": "10 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Atorvastatin",
+          "dosage": "40 milligrams",
+          "frequency": "every night",
+          "route": null
+        },
+        {
+          "name": "Warfarin",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Hypertension",
+          "status": "active"
+        },
+        {
+          "name": "Type 2 diabetes mellitus",
+          "status": "active"
+        },
+        {
+          "name": "Hyperlipidemia",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "Patient with hypertension. Type 2 diabetes mellitus. Hyperlipidemia. Currently stable on current regimen."
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications."
+        },
+        {
+          "text": "Recheck labs prior to next visit."
+        },
+        {
+          "text": "Follow up in three months."
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "Nothing was documented for this section.",
+      "objective": "The patient is currently taking Glipizide 5 milligrams once daily, Rosuvastatin 10 milligrams once daily, Atorvastatin 40 milligrams every night, and Warfarin 5 milligrams once daily. The patient has active conditions of Hypertension, Type 2 diabetes mellitus, and Hyperlipidemia.",
+      "assessment": "Patient with hypertension. Type 2 diabetes mellitus. Hyperlipidemia. Currently stable on current regimen.",
+      "plan": "Continue current medications. Recheck labs prior to next visit. Follow up in three months.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Glipizide",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Rosuvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Atorvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Warfarin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hypertension",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Type 2 Diabetes Mellitus",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hyperlipidemia",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "elderly_polypharmacy_hard_002",
+    "category": "elderly_polypharmacy",
+    "difficulty": "hard",
+    "raw_transcript": "Good morning. What brings you in today? Here for my regular check-up, got a lot of medications to go over. And just to confirm, what conditions are you being treated for? Hypertension, type 2 diabetes mellitus, hyperlipidemia, osteoarthritis. What medications are you currently taking? I mean, aspirin, 81 milligrams, once daily, listen April 20 milligrams, once daily, omeprizol, omeprizol, 20 milligrams, once daily, a torvostatin, 20 mg, a torvostatin, 20 milligrams every night. I take amlota being 5 milligrams, once daily, I take citaclyptin, 100 milligrams, once daily, glipazide, 5 milligrams, once daily, anna, rossiovostatin, 10 milligrams, once daily, anyway. Any allergies to medications? No, no drug allergies. Any relevant family history. Father had a heart attack in his 50s, anyway. Patient with hypertension, type 2 diabetes mellitus, hyperlipidemia, osteoarthritis, currently stable on current regimen. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Here for my regular check-up, got a lot of medications to go over. And just to confirm, what conditions are you being treated for? Hypertension, type 2 diabetes mellitus, hyperlipidemia, osteoarthritis. What medications are you currently taking? I mean, aspirin, 81 milligrams, once daily, listen April 20 milligrams, once daily, Omeprazole, Omeprazole, 20 milligrams, once daily, Atorvastatin, 20 mg, Atorvastatin, 20 milligrams every night. I take Amlodipine Besylate 5 milligrams, once daily, I take citaclyptin, 100 milligrams, once daily, Glipizide, 5 milligrams, once daily, anna, Rosuvastatin, 10 milligrams, once daily, anyway. Any allergies to medications? No, no drug allergies. Any relevant family history. Father had a heart attack in his 50s, anyway. Patient with hypertension, type 2 diabetes mellitus, hyperlipidemia, osteoarthritis, currently stable on current regimen. Continue current medications, recheck labs prior to next visit, follow up in three months. Okay, that sounds good. Thank you.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Aspirin",
+          "dosage": "81 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Listen",
+          "dosage": "20 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Omeprazole",
+          "dosage": "20 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Atorvastatin",
+          "dosage": "20 milligrams",
+          "frequency": "every night",
+          "route": null
+        },
+        {
+          "name": "Amlodipine Besylate",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Citaclyptin",
+          "dosage": "100 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Glipizide",
+          "dosage": "5 milligrams",
+          "frequency": "once daily",
+          "route": null
+        },
+        {
+          "name": "Rosuvastatin",
+          "dosage": "10 milligrams",
+          "frequency": "once daily",
+          "route": null
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Hypertension",
+          "status": "active"
+        },
+        {
+          "name": "Type 2 diabetes mellitus",
+          "status": "active"
+        },
+        {
+          "name": "Hyperlipidemia",
+          "status": "active"
+        },
+        {
+          "name": "Osteoarthritis",
+          "status": "active"
+        },
+        {
+          "name": "Heart attack",
+          "status": "family_history"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "Patient with hypertension, type 2 diabetes mellitus, hyperlipidemia, osteoarthritis, currently stable on current regimen"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "Continue current medications"
+        },
+        {
+          "text": "Recheck labs prior to next visit"
+        },
+        {
+          "text": "Follow up in three months"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient presents with a history of active conditions including Hypertension, Type 2 diabetes mellitus, Hyperlipidemia, and Osteoarthritis. The patient also has a family history of Heart attack. The patient's current medication regimen includes Aspirin 81 milligrams once daily, Listen 20 milligrams once daily, Omeprazole 20 milligrams once daily, Atorvastatin 20 milligrams every night, Amlodipine Besylate 5 milligrams once daily, Citaclyptin 100 milligrams once daily, Glipizide 5 milligrams once daily, and Rosuvastatin 10 milligrams once daily.",
+      "objective": "No procedures, symptoms, allergies, or vitals were documented for this patient.",
+      "assessment": "The patient is currently stable on their current regimen, with active conditions including Hypertension, Type 2 diabetes mellitus, Hyperlipidemia, and Osteoarthritis. Additionally documented: Patient with hypertension, type 2 diabetes mellitus, hyperlipidemia, osteoarthritis, currently stable on current regimen.",
+      "plan": "The plan is to continue current medications, recheck labs prior to the next visit, and follow up in three months. Additionally documented: Recheck labs prior to next visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Aspirin",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Lisinopril",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "medications",
+        "name": "Omeprazole",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Atorvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Amlodipine",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Sitagliptin",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "medications",
+        "name": "Glipizide",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "medications",
+        "name": "Rosuvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hypertension",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Type 2 Diabetes Mellitus",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Hyperlipidemia",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "conditions",
+        "name": "Osteoarthritis",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "no_medications_easy_001",
+    "category": "no_medications",
+    "difficulty": "easy",
+    "raw_transcript": "Good morning. What brings you in today? Just here for a general checkup. Not on anything regular. Tell me more about how you've been feeling. I have been having low energy. Any ongoing medical conditions I should know about. No. Nothing ongoing. I'm pretty healthy. Are you currently taking any medications? No. I'm not on anything right now. Any allergies to medications? No known drug allergies. No acute issues identified today. Overall stable. Continue routine health maintenance. Follow up as needed or in one year. Okay. That sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Just here for a general checkup. Not on anything regular. Tell me more about how you've been feeling. I have been having low energy. Any ongoing medical conditions I should know about. No. Nothing ongoing. I'm pretty healthy. Are you currently taking any medications? No. I'm not on anything right now. Any allergies to medications? No known drug allergies. No acute issues identified today. Overall stable. Continue routine health maintenance. Follow up as needed or in one year. Okay. That sounds good. Thank you.",
+    "structured_output": {
+      "medications": [],
+      "conditions": [],
+      "procedures": [],
+      "symptoms": [
+        {
+          "name": "low energy",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate overall health"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "continue routine health maintenance"
+        },
+        {
+          "text": "follow up as needed or in one year"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports low energy.",
+      "objective": "Nothing was documented for this section.",
+      "assessment": "The assessment is to evaluate overall health.",
+      "plan": "The plan is to continue routine health maintenance and follow up as needed or in one year.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": []
+  },
+  {
+    "case_id": "no_medications_medium_004",
+    "category": "no_medications",
+    "difficulty": "medium",
+    "raw_transcript": "Good morning. What brings you in today? Just here for a general checkup, not on anything regular. Tell me more about how you've been feeling. I have been having joint pain. And just to confirm, what conditions are you being treated for? Osteoarthritis. Are you currently taking any medications? No, I'm not on anything right now. Any allergies to medications? No, no drug allergies. Patient with osteoarthritis, currently reporting joint pain, appears reasonably controlled. Continue routine health maintenance, follow up as needed or in one year. Okay, that sounds good. Thank you.",
+    "corrected_transcript": "Good morning. What brings you in today? Just here for a general checkup, not on anything regular. Tell me more about how you've been feeling. I have been having joint pain. And just to confirm, what conditions are you being treated for? Osteoarthritis. Are you currently taking any medications? No, I'm not on anything right now. Any allergies to medications? No, no drug allergies. Patient with osteoarthritis, currently reporting joint pain, appears reasonably controlled. Continue routine health maintenance, follow up as needed or in one year. Okay, that sounds good. Thank you.",
+    "structured_output": {
+      "medications": [],
+      "conditions": [
+        {
+          "name": "Osteoarthritis",
+          "status": "active"
+        }
+      ],
+      "procedures": [],
+      "symptoms": [
+        {
+          "name": "joint pain",
+          "duration": null,
+          "severity": null
+        }
+      ],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [
+        {
+          "text": "evaluate osteoarthritis control"
+        }
+      ],
+      "plan_items": [
+        {
+          "text": "continue routine health maintenance"
+        },
+        {
+          "text": "follow up as needed or in one year"
+        }
+      ],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient reports joint pain.",
+      "objective": "Nothing was documented for this section.",
+      "assessment": "The patient has active osteoarthritis and the goal is to evaluate osteoarthritis control.",
+      "plan": "The plan is to continue routine health maintenance and follow up as needed or in one year.",
+      "generator_model": "llama-3.3-70b-versatile"
+    },
+    "item_results": [
+      {
+        "section": "conditions",
+        "name": "Osteoarthritis",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_001",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "raw_transcript": "What medications are you on? I take a, prelysoc, 50 milligrams, once a day, and a euro weight, no, I take it twice, sorry, twice a day. Got it, anything else? Yeah I also take metaprolol and listenaprol and a torvostatinol at the same time in the morning, I just take them all together. Any allergies? Sulfa, I think, or maybe it was penicillin, I always get those two mixed up.",
+    "corrected_transcript": "What medications are you on? I take a, prelysoc, 50 milligrams, once a day, and a euro weight, no, I take it twice, sorry, twice a day. Got it, anything else? Yeah I also take metaprolol and Lisinopril and Hydrochlorothiazide and a Atorvastatin at the same time in the morning, I just take them all together. Any allergies? Sulfa, I think, or maybe it was penicillin, I always get those two mixed up.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "prelysoc",
+          "dosage": "50 milligrams",
+          "frequency": "twice a day",
+          "route": null
+        },
+        {
+          "name": "metaprolol",
+          "dosage": null,
+          "frequency": "once a day",
+          "route": null
+        },
+        {
+          "name": "Lisinopril",
+          "dosage": null,
+          "frequency": "once a day",
+          "route": null
+        },
+        {
+          "name": "Hydrochlorothiazide",
+          "dosage": null,
+          "frequency": "once a day",
+          "route": null
+        },
+        {
+          "name": "Atorvastatin",
+          "dosage": null,
+          "frequency": "once a day",
+          "route": null
+        },
+        {
+          "name": "euro weight",
+          "dosage": null,
+          "frequency": "twice a day",
+          "route": null
+        }
+      ],
+      "conditions": [],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [
+        {
+          "allergen": "Sulfa",
+          "reaction": null
+        },
+        {
+          "allergen": "penicillin",
+          "reaction": null
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [],
+      "plan_items": [],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking several medications, including prelysoc 50 milligrams twice a day, metaprolol once a day, Lisinopril once a day, Hydrochlorothiazide once a day, Atorvastatin once a day, and euro weight twice a day. The patient has allergies to Sulfa and penicillin.",
+      "objective": "Nothing was documented for objective findings, including vitals and procedures.",
+      "assessment": "Nothing was documented for assessment items.",
+      "plan": "Nothing was documented for plan items."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Prozac",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "allergies",
+        "name": "Sulfa",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "Penicillin",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_005",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "raw_transcript": "Tell me your medications. Clonating 0.5 mg a euro actually hold on, is at one sort twice, I think twice daily, and also am low to bean, metformin, and um, the water pill, hydrochlorothyazide. Okay. Oh and I forgot, gabapentin three times a day, 300 each time.",
+    "corrected_transcript": "Tell me your medications. Clonidine 0.5 mg a euro actually hold on, is at one sort twice, I think twice daily, and also Amlodipine Besylate, metformin, and um, the water pill, hydrochlorothyazide. Okay. Oh and I forgot, gabapentin three times a day, 300 each time.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Clonidine",
+          "dosage": "0.5 mg",
+          "frequency": "twice daily",
+          "route": null
+        },
+        {
+          "name": "Amlodipine Besylate",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "Metformin",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "Hydrochlorothiazide",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "Gabapentin",
+          "dosage": "300",
+          "frequency": "three times a day",
+          "route": null
+        }
+      ],
+      "conditions": [],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [],
+      "plan_items": [],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking the following medications: Clonidine 0.5 mg twice daily, Amlodipine Besylate, Metformin, Hydrochlorothiazide, and Gabapentin 300 three times a day. No symptoms, allergies, or conditions were documented.",
+      "objective": "No vital signs, procedures, or other objective findings were documented.",
+      "assessment": "No assessment items were documented.",
+      "plan": "No plan items were documented."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Klonopin",
+        "outcome": "correction_failed"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_009",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "raw_transcript": "Tell me your medications. Adderall 18 milligram say euro actually hold on, is at one sort twice, I think twice daily, and also amlotapene, metformin, and um, the water pill, hydrochlorothyazide. Okay. Oh and I forgot, gabapentin three times a day, 300 each time.",
+    "corrected_transcript": "Tell me your medications. Adderall 18 milligram say euro actually hold on, is at one sort twice, I think twice daily, and also Amlodipine Besylate, metformin, and um, the water pill, hydrochlorothyazide. Okay. Oh and I forgot, gabapentin three times a day, 300 each time.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Adderall",
+          "dosage": "18 milligram",
+          "frequency": "twice daily",
+          "route": null
+        },
+        {
+          "name": "Amlodipine Besylate",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "metformin",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "hydrochlorothyazide",
+          "dosage": null,
+          "frequency": null,
+          "route": null
+        },
+        {
+          "name": "gabapentin",
+          "dosage": "300",
+          "frequency": "three times a day",
+          "route": null
+        }
+      ],
+      "conditions": [],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [],
+      "plan_items": [],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking the following medications: Adderall 18 milligram twice daily, Amlodipine Besylate, metformin, hydrochlorothyazide, and gabapentin 300 three times a day. No symptoms or allergies were documented.",
+      "objective": "No vital signs, procedures, or objective findings were documented.",
+      "assessment": "No assessment items were documented.",
+      "plan": "No plan items were documented."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Inderal",
+        "outcome": "correction_failed"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_013",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "raw_transcript": "What medications are you on? I take a hydroxysine, 18 milligrams, once a day, and a euro weight, no, I take it twice, sorry, twice a day. Got it, anything else? Yeah I also take metaprolol and listenaprol and a torvostatinol at the same time in the morning, I just take them all together. Any allergies? Sulfa, I think, or maybe it was penicillin, I always get those two mixed up.",
+    "corrected_transcript": "What medications are you on? I take a Hydroxyzine, 18 milligrams, once a day, and a euro weight, no, I take it twice, sorry, twice a day. Got it, anything else? Yeah I also take metaprolol and listenaprol and a Atorvastatin at the same time in the morning, I just take them all together. Any allergies? Sulfa, I think, or maybe it was penicillin, I always get those two mixed up.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Hydroxyzine",
+          "dosage": "18 milligrams",
+          "frequency": "twice a day",
+          "route": null
+        },
+        {
+          "name": "Metaprolol",
+          "dosage": null,
+          "frequency": "once a day",
+          "route": null
+        },
+        {
+          "name": "Listenaprol",
+          "dosage": null,
+          "frequency": "once a day",
+          "route": null
+        },
+        {
+          "name": "Atorvastatin",
+          "dosage": null,
+          "frequency": "once a day",
+          "route": null
+        }
+      ],
+      "conditions": [],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [
+        {
+          "allergen": "Sulfa",
+          "reaction": null
+        },
+        {
+          "allergen": "Penicillin",
+          "reaction": null
+        }
+      ],
+      "vitals": [],
+      "assessment_items": [],
+      "plan_items": [],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking Hydroxyzine 18 milligrams twice a day, Metaprolol once a day, Listenaprol once a day, and Atorvastatin once a day. The patient has allergies to Sulfa and Penicillin.",
+      "objective": "No vital signs or procedures were documented during this visit.",
+      "assessment": "No assessment items were documented during this visit.",
+      "plan": "No plan items were documented during this visit."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "hydralazine",
+        "outcome": "correction_failed"
+      },
+      {
+        "section": "allergies",
+        "name": "Sulfa",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "section": "allergies",
+        "name": "Penicillin",
+        "outcome": "whisper_ok_then_soap_ok"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_017",
+    "category": "asr_stress",
+    "difficulty": "asr_stress",
+    "raw_transcript": "Any new medications? They started me on something that sounds like Xantac but I might be saying it wrong, 80 milligrams a day. And your other medications? Same as before, Metformin, Listenapril, Atorvastatin, Asperin, all of them, every morning, one after another.",
+    "corrected_transcript": "Any new medications? They started me on something that sounds like Xantac but I might be saying it wrong, 80 milligrams a day. And your other medications? Same as before, Metformin, Lisinopril and Hydrochlorothiazide, Atorvastatin, Aspirin, all of them, every morning, one after another.",
+    "structured_output": {
+      "medications": [
+        {
+          "name": "Xantac",
+          "dosage": "80 milligrams",
+          "frequency": "a day",
+          "route": null
+        },
+        {
+          "name": "Metformin",
+          "dosage": null,
+          "frequency": "every morning",
+          "route": null
+        },
+        {
+          "name": "Lisinopril",
+          "dosage": null,
+          "frequency": "every morning",
+          "route": null
+        },
+        {
+          "name": "Hydrochlorothiazide",
+          "dosage": null,
+          "frequency": "every morning",
+          "route": null
+        },
+        {
+          "name": "Atorvastatin",
+          "dosage": null,
+          "frequency": "every morning",
+          "route": null
+        },
+        {
+          "name": "Aspirin",
+          "dosage": null,
+          "frequency": "every morning",
+          "route": null
+        }
+      ],
+      "conditions": [],
+      "procedures": [],
+      "symptoms": [],
+      "allergies": [],
+      "vitals": [],
+      "assessment_items": [],
+      "plan_items": [],
+      "model": "llama-3.3-70b-versatile"
+    },
+    "soap_note": {
+      "subjective": "The patient is currently taking the following medications: Xantac 80 milligrams a day, Metformin every morning, Lisinopril every morning, Hydrochlorothiazide every morning, Atorvastatin every morning, and Aspirin every morning. No symptoms, conditions, or allergies were documented.",
+      "objective": "No vital signs, procedures, or other objective findings were documented.",
+      "assessment": "No assessment items were documented.",
+      "plan": "No plan items were documented."
+    },
+    "item_results": [
+      {
+        "section": "medications",
+        "name": "Zyrtec",
+        "outcome": "correction_failed"
+      }
+    ]
+  }
+]

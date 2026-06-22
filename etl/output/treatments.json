@@ -1,0 +1,4657 @@
+[
+  {
+    "id": "TRT00001",
+    "term": "Abdominoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00002",
+    "term": "Tummy Tuck",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00003",
+    "term": "Ablation Therapy for Arrhythmias",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00004",
+    "term": "Endometrial Ablation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00005",
+    "term": "Ablation, Endometrial",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00006",
+    "term": "Ablation, Uterus",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00007",
+    "term": "Uterus Ablation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00008",
+    "term": "Liver Blood Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00009",
+    "term": "Abnormal Liver Enzymes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00010",
+    "term": "Urinary Incontinence Products for Men",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00011",
+    "term": "Absorbent Products Incontinence",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00012",
+    "term": "Natural Methods of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00013",
+    "term": "Abstinence Method of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00014",
+    "term": "Acupuncture",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00015",
+    "term": "Adenoidectomy Surgical Instructions",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00016",
+    "term": "Exercise Stress Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00017",
+    "term": "Adenosine",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00018",
+    "term": "CAD",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00019",
+    "term": "Coronary Artery Disease Screening Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00020",
+    "term": "Adenosine Stress Test For Heart Disease",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00021",
+    "term": "Alpha-fetoprotein Blood Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00022",
+    "term": "AFP Blood Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00023",
+    "term": "Childbirth Class Options",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00024",
+    "term": "Alexander Technique for Childbirth",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00025",
+    "term": "ALK",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00026",
+    "term": "Keratoplasty Eye Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00027",
+    "term": "Allergy Shots",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00028",
+    "term": "Skin Test For Allergy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00029",
+    "term": "Allergy, Skin Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00030",
+    "term": "Skin Test Allergy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00031",
+    "term": "ALT Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00032",
+    "term": "Antimitochondrial Antibodies",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00033",
+    "term": "AMA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00034",
+    "term": "Homocysteine",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00035",
+    "term": "Amino Acid, Homocysteine",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00036",
+    "term": "Homocysteine Amino Acid",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00037",
+    "term": "Amniocentesis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00038",
+    "term": "Amniotic Fluid",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00039",
+    "term": "Antinuclear Antibody",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00040",
+    "term": "ANA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00041",
+    "term": "Urinalysis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00042",
+    "term": "Analysis of Urine",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00043",
+    "term": "Coronary Angiogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00044",
+    "term": "Angiogram Of Heart",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00045",
+    "term": "Coronary Angioplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00046",
+    "term": "Angioplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00047",
+    "term": "Heart Valve Disease Treatment",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00048",
+    "term": "Annulus Support",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00049",
+    "term": "Citrulline Antibody",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00050",
+    "term": "Anti-CCP",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00051",
+    "term": "Anti-citrulline Antibody",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00052",
+    "term": "Anti-cyclic Citrullinated Peptide Antibody",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00053",
+    "term": "Fundoplication",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00054",
+    "term": "Anti-Reflux Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00055",
+    "term": "Thyroid Peroxidase Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00056",
+    "term": "Antimicrosomal Antibody Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00057",
+    "term": "Antithyroid Microsomal Antibody Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00058",
+    "term": "Antro-duodenal Motility Study",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00059",
+    "term": "Aortic Heart Valve Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00060",
+    "term": "Apgar Score",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00061",
+    "term": "Appendectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00062",
+    "term": "Arrhythmia Treatment",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00063",
+    "term": "Arthritis Physical and Occupational Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00064",
+    "term": "Joint Aspiration",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00065",
+    "term": "Arthrocentesis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00066",
+    "term": "Joint Replacement Surgery Of The Hand",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00067",
+    "term": "Arthroplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00068",
+    "term": "Arthroscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00069",
+    "term": "Hemodialysis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00070",
+    "term": "Artificial Kidney",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00071",
+    "term": "Aspiration, Joint",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00072",
+    "term": "AST Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00073",
+    "term": "Astigmatic Keratotomy  Eye Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00074",
+    "term": "Newborn Infant Hearing Screening",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00075",
+    "term": "Auditory Brainstem Response",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00076",
+    "term": "Lip Augmentation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00077",
+    "term": "Augmentation, Lip",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00078",
+    "term": "Autism Screening and Diagnosis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00079",
+    "term": "Autopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00080",
+    "term": "Minimally Invasive Lumbar Spinal Fusion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00081",
+    "term": "Back Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00082",
+    "term": "Baclofen Pump Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00083",
+    "term": "Cholesterol Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00084",
+    "term": "Bad Cholesterol Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00085",
+    "term": "Balloon Angioplasty Of Heart",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00086",
+    "term": "Balloon Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00087",
+    "term": "Balloon Enteroscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00088",
+    "term": "Balloon Valvuloplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00089",
+    "term": "Barium Enema",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00090",
+    "term": "Upper GI Series",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00091",
+    "term": "Barium Swallow",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00092",
+    "term": "Barrier Methods of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00093",
+    "term": "Basal Body Temperature Method of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00094",
+    "term": "Electrolytes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00095",
+    "term": "Bicarbonate",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00096",
+    "term": "Duodenal Biliary Drainage",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00097",
+    "term": "Biliary Drainage",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00098",
+    "term": "Bioelectric Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00099",
+    "term": "Biological Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00100",
+    "term": "Biological Valve",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00101",
+    "term": "Colposcopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00102",
+    "term": "Biopsy Of Cervix",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00103",
+    "term": "Breast Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00104",
+    "term": "Biopsy, Breast",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00105",
+    "term": "Liver Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00106",
+    "term": "Biopsy, Liver",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00107",
+    "term": "Biotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00108",
+    "term": "Hormonal Methods of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00109",
+    "term": "Birth Control Patch",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00110",
+    "term": "Birth Control Pills",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00111",
+    "term": "Pregnancy: Birthing and Parenting Classes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00112",
+    "term": "Birthing Classes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00113",
+    "term": "Biventricular Pacemaker",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00114",
+    "term": "Eyelid Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00115",
+    "term": "Blepharoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00116",
+    "term": "Botox Treatment",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00117",
+    "term": "Blepharospasm Treatment, Botox",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00118",
+    "term": "Botox Blepharospasm Treatment",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00119",
+    "term": "Complete Blood Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00120",
+    "term": "Blood Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00121",
+    "term": "Blood Liver Enzymes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00122",
+    "term": "Ferritin Blood Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00123",
+    "term": "Blood Test, Ferritin",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00124",
+    "term": "Thyroid Blood Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00125",
+    "term": "Blood Test, Thyroid",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00126",
+    "term": "Thyroid Blood Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00127",
+    "term": "Blood Transfusion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00128",
+    "term": "Blood White Cell Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00129",
+    "term": "Blood, Bicarbonate",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00130",
+    "term": "Bicarbonate Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00131",
+    "term": "Blood, Chloride",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00132",
+    "term": "Chloride Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00133",
+    "term": "Blood, CO2",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00134",
+    "term": "CO2 Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00135",
+    "term": "Blood, Electrolytes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00136",
+    "term": "Electrolytes Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00137",
+    "term": "Blood, Hematocrit",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00138",
+    "term": "Hematocrit Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00139",
+    "term": "Blood, Hemoglobin",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00140",
+    "term": "Hemoglobin Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00141",
+    "term": "Blood, Platelet Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00142",
+    "term": "Platelet Count Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00143",
+    "term": "Blood, Potassium",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00144",
+    "term": "Potassium Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00145",
+    "term": "Blood, Red Cell Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00146",
+    "term": "Red Cell Count Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00147",
+    "term": "Blood, Sodium",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00148",
+    "term": "Sodium Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00149",
+    "term": "Photodynamic Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00150",
+    "term": "Blue Light Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00151",
+    "term": "Bone Density Scan",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00152",
+    "term": "Bone Marrow",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00153",
+    "term": "Peripheral Blood Stem Cell Transplant",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00154",
+    "term": "Bone Marrow Transplant",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00155",
+    "term": "Bone Marrow Transplantation for Breast Cancer",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00156",
+    "term": "Botox Injections",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00157",
+    "term": "MS",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00158",
+    "term": "Botox to Treat Multiple Sclerosis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00159",
+    "term": "Bowel Diversion Surgery Ileostomy, Colostomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00160",
+    "term": "Colostomy Bowel Diversion Surgery Ileostomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00161",
+    "term": "Brachytherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00162",
+    "term": "Bradley Method for Childbirth",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00163",
+    "term": "EEG - Electroencephalogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00164",
+    "term": "Brain Wave Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00165",
+    "term": "Breastfeeding",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00166",
+    "term": "Breast",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00167",
+    "term": "Breast Augmentation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00168",
+    "term": "Breast Cancer Follow-Up Self-Exam",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00169",
+    "term": "Genetic Testing for Breast Cancer",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00170",
+    "term": "Breast Cancer Genetic Testing",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00171",
+    "term": "Breast Implants",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00172",
+    "term": "Breast Reconstruction",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00173",
+    "term": "Breast Reconstruction Without Implants",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00174",
+    "term": "Breast Reduction",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00175",
+    "term": "Breast Self Exam",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00176",
+    "term": "Breastfeeding Classes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00177",
+    "term": "Hydrogen Breath Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00178",
+    "term": "Breath Test, Hydrogen",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00179",
+    "term": "Urea Breath Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00180",
+    "term": "Breath Test, Urea",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00181",
+    "term": "Endotracheal Intubation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00182",
+    "term": "Breathing Tube",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00183",
+    "term": "Bridges",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00184",
+    "term": "Bronchoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00185",
+    "term": "Brow Lift Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00186",
+    "term": "Coronary Artery Bypass Graft",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00187",
+    "term": "Bypass Surgery, Heart",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00188",
+    "term": "Heart Bypass Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00189",
+    "term": "Gastric Bypass Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00190",
+    "term": "Bypass, Stomach",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00191",
+    "term": "Stomach Bypass",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00192",
+    "term": "CRP",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00193",
+    "term": "C-Reactive Protein Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00194",
+    "term": "Cesarean Birth",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00195",
+    "term": "C-Section",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00196",
+    "term": "CA 125",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00197",
+    "term": "CABG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00198",
+    "term": "Calendar Rhythm Method of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00199",
+    "term": "Cancer Detection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00200",
+    "term": "Capsule Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00201",
+    "term": "Carcinoembryonic Antigen",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00202",
+    "term": "Cardiac Catheterization",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00203",
+    "term": "Cardiac Stress Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00204",
+    "term": "Pregnancy: Prenatal Care and Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00205",
+    "term": "Care, Prenatal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00206",
+    "term": "Prenatal Care",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00207",
+    "term": "Caring for a Continent Ileostomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00208",
+    "term": "Caring for Teeth With Braces or Retainers",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00209",
+    "term": "Caring for Your Dentures",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00210",
+    "term": "CAT Scan",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00211",
+    "term": "Cataract Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00212",
+    "term": "CBC",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00213",
+    "term": "CEA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00214",
+    "term": "Cervical Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00215",
+    "term": "Pap Smear",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00216",
+    "term": "Cervical Cancer Screening Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00217",
+    "term": "Cervista HPV Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00218",
+    "term": "Cervical Cancer Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00219",
+    "term": "Cervical Cap",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00220",
+    "term": "Chin, Cheek, and Jaw Implants",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00221",
+    "term": "Cheek Implant",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00222",
+    "term": "Chemical Peel",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00223",
+    "term": "Chemo Infusion and Chemoembolization of Liver",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00224",
+    "term": "Chemotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00225",
+    "term": "Chemotherapy Treatment for Breast Cancer",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00226",
+    "term": "Chest X-ray",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00227",
+    "term": "Childhood Vaccination Schedule",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00228",
+    "term": "childhood immunization schedule",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00229",
+    "term": "Chloride",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00230",
+    "term": "Cholecystectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00231",
+    "term": "Oral Cholecystogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00232",
+    "term": "Cholecystogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00233",
+    "term": "Cholescintigraphy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00234",
+    "term": "Choosing a Toothbrush",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00235",
+    "term": "Choosing a Toothpaste",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00236",
+    "term": "Chordae & Papillary Muscles Repair",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00237",
+    "term": "Chorionic Villus Sampling",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00238",
+    "term": "Circumcision The Medical Pros and Cons",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00239",
+    "term": "Circumcision The Surgical Procedure",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00240",
+    "term": "Classes, Childbirth",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00241",
+    "term": "Childbirth Classes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00242",
+    "term": "Clinical Trials",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00243",
+    "term": "CNB",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00244",
+    "term": "CO2",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00245",
+    "term": "Ulcerative Colitis Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00246",
+    "term": "Colitis Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00247",
+    "term": "Collagen and Injectable Fillers",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00248",
+    "term": "Colon Cancer Screening",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00249",
+    "term": "Colon Resection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00250",
+    "term": "Colonoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00251",
+    "term": "Virtual Colonoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00252",
+    "term": "Colonoscopy, Virtual",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00253",
+    "term": "Colostomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00254",
+    "term": "Colostomy: A Patient's Perspective",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00255",
+    "term": "Commissurotomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00256",
+    "term": "Dentures",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00257",
+    "term": "Complete Dentures",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00258",
+    "term": "Computerized Axial Tomography",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00259",
+    "term": "Condoms",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00260",
+    "term": "Conization, Cervix",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00261",
+    "term": "Cervix Conization",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00262",
+    "term": "Continent Ileostomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00263",
+    "term": "Contraceptive Measures After Unprotected Sex",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00264",
+    "term": "Contraceptive Sponge",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00265",
+    "term": "Core Needle Breast Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00266",
+    "term": "Coronary Artery Bypass",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00267",
+    "term": "Surgical Options for Epilepsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00268",
+    "term": "Corpus Callosotomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00269",
+    "term": "Cortisone Injection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00270",
+    "term": "Cortisone Shot",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00271",
+    "term": "Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00272",
+    "term": "Plastic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00273",
+    "term": "Ultrasonic Assisted",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00274",
+    "term": "Lipoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00275",
+    "term": "Cosmetic Surgery - Lipoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00276",
+    "term": "Sclerotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00277",
+    "term": "Cosmetic Surgery for Varicose and Spider Veins",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00278",
+    "term": "Cosmetic Surgery, Chemical Peel",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00279",
+    "term": "Chemical Peel Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00280",
+    "term": "Cosmetic Surgery, Collagen Injections",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00281",
+    "term": "Collagen Injections Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00282",
+    "term": "Dermabrasion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00283",
+    "term": "Cosmetic Surgery, Dermabrasion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00284",
+    "term": "Dermabrasion Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00285",
+    "term": "Cosmetic Surgery, Lip Augmentation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00286",
+    "term": "Lip Augmentation Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00287",
+    "term": "Liposuction",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00288",
+    "term": "Cosmetic Surgery, Liposuction",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00289",
+    "term": "Liposuction Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00290",
+    "term": "Neck Lift Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00291",
+    "term": "Cosmetic Surgery, Neck Lift",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00292",
+    "term": "Costs, Prenatal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00293",
+    "term": "Prenatal Costs",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00294",
+    "term": "Creatinine Blood Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00295",
+    "term": "Cryotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00296",
+    "term": "CT Colonosopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00297",
+    "term": "CT Coronary Angiogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00298",
+    "term": "CT Scan",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00299",
+    "term": "CT Scan vs MRI",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00300",
+    "term": "Electron Beam Computerized Tomography",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00301",
+    "term": "CT, Ultrafast",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00302",
+    "term": "Ultrafast CT",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00303",
+    "term": "CVS",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00304",
+    "term": "Sweat Chloride Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00305",
+    "term": "Cystic Fibrosis Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00306",
+    "term": "Cystoscopy and Ureteroscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00307",
+    "term": "Dilation and Curettage",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00308",
+    "term": "D & C",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00309",
+    "term": "Decalcification",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00310",
+    "term": "Deep Brain Stimulation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00311",
+    "term": "Implantable Cardiac Defibrillator",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00312",
+    "term": "Defibrillator",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00313",
+    "term": "Labor and Delivery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00314",
+    "term": "Delivery of a Baby",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00315",
+    "term": "Fillings",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00316",
+    "term": "Dental",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00317",
+    "term": "Dental Bonding",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00318",
+    "term": "Dental Bridges",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00319",
+    "term": "Teeth and Gum Care",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00320",
+    "term": "Dental Care",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00321",
+    "term": "Dental Care for Babies",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00322",
+    "term": "Dental Crowns",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00323",
+    "term": "Dental Implants",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00324",
+    "term": "Lasers in Dental Care",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00325",
+    "term": "Dental Lasers",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00326",
+    "term": "Dental Sealants",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00327",
+    "term": "Oral Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00328",
+    "term": "Dental Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00329",
+    "term": "Dental Veneers",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00330",
+    "term": "Dental X-Rays",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00331",
+    "term": "Dental X-Rays: When to Get Them",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00332",
+    "term": "Micropigmentation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00333",
+    "term": "Permanent Makeup",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00334",
+    "term": "Dermagraphics",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00335",
+    "term": "Detecting Hearing Loss in Children",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00336",
+    "term": "Developmental Screening",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00337",
+    "term": "DEXA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00338",
+    "term": "Urine Tests for Diabetes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00339",
+    "term": "Diabetes Urine Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00340",
+    "term": "Dialysis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00341",
+    "term": "Diaphragm, Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00342",
+    "term": "Birth Control Diaphragm",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00343",
+    "term": "Discogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00344",
+    "term": "Diversion Surgery, Bowel",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00345",
+    "term": "Bowel Diversion Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00346",
+    "term": "Dobutamine",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00347",
+    "term": "Dobutamine Stress Test For Heart Disease",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00348",
+    "term": "Double Balloon Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00349",
+    "term": "Douching",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00350",
+    "term": "Vaginal Douche",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00351",
+    "term": "Douche, Vaginal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00352",
+    "term": "Douching and Urniation Method of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00353",
+    "term": "Drainage Bags for Incontinence",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00354",
+    "term": "IV Drug Infusion FAQs",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00355",
+    "term": "Drug Infusion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00356",
+    "term": "Dual X-ray Absorptometry",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00357",
+    "term": "Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00358",
+    "term": "Duodenoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00359",
+    "term": "DXA Scan",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00360",
+    "term": "EA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00361",
+    "term": "Ear Tubes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00362",
+    "term": "Otoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00363",
+    "term": "Ear, Cosmetic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00364",
+    "term": "Cosmetic Surgery Ear",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00365",
+    "term": "ECG or EKG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00366",
+    "term": "Electrocardiogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00367",
+    "term": "ECG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00368",
+    "term": "Echocardiogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00369",
+    "term": "Echo",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00370",
+    "term": "Ultrasound",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00371",
+    "term": "Echogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00372",
+    "term": "Electroconvulsive Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00373",
+    "term": "ECT",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00374",
+    "term": "EGD",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00375",
+    "term": "Electrogastrogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00376",
+    "term": "EGG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00377",
+    "term": "EKG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00378",
+    "term": "Electroencephalogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00379",
+    "term": "Electrolysis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00380",
+    "term": "Electromyogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00381",
+    "term": "Electrophysiology Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00382",
+    "term": "Electroretinography",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00383",
+    "term": "Transcutaneous Electrical Nerve Stimulation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00384",
+    "term": "Electrothermal Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00385",
+    "term": "Elevated Homocysteine",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00386",
+    "term": "ELISA Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00387",
+    "term": "EMG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00388",
+    "term": "Gastric Emptying Study",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00389",
+    "term": "Empyting Study, Gastric",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00390",
+    "term": "Gastric Empyting Study",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00391",
+    "term": "Endometrial Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00392",
+    "term": "ERCP",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00393",
+    "term": "Endoscopic Retrograde Cholangio-Pancreatography",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00394",
+    "term": "Endoscopic Ultrasound",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00395",
+    "term": "Endoscopy, Balloon",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00396",
+    "term": "Endoscopy, Capsule",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00397",
+    "term": "Endoscopy, Upper Gastrointestinal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00398",
+    "term": "Upper Gastrointestinal Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00399",
+    "term": "Enema, Barium",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00400",
+    "term": "Enhancement, Lip",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00401",
+    "term": "Lip Enhancement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00402",
+    "term": "Enteroscopy, Balloon",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00403",
+    "term": "Epidural Steroid Injection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00404",
+    "term": "Epilepsy Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00405",
+    "term": "Pediatric Epilepsy Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00406",
+    "term": "Epilepsy Surgery, Children",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00407",
+    "term": "Children Epilepsy Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00408",
+    "term": "Multiple Subpial Transection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00409",
+    "term": "Epilepsy Surgery, Multiple Subpial Transection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00410",
+    "term": "Multiple Subpial Transection Epilepsy Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00411",
+    "term": "Epilepsy Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00412",
+    "term": "Epilepsy Treatment",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00413",
+    "term": "Episiotomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00414",
+    "term": "Erythropoietin",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00415",
+    "term": "EPO",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00416",
+    "term": "Testosterone Therapy to Treat ED",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00417",
+    "term": "Erectile Dysfunction, Testosterone",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00418",
+    "term": "Testosterone Erectile Dysfunction",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00419",
+    "term": "ERG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00420",
+    "term": "Sedimentation Rate",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00421",
+    "term": "Erythrocyte Sedimentation Rate",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00422",
+    "term": "Hemapheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00423",
+    "term": "Erythropheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00424",
+    "term": "Esophageal Manometry",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00425",
+    "term": "Esophageal Motility Study",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00426",
+    "term": "Esophageal pH Monitoring",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00427",
+    "term": "Esophageal pH Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00428",
+    "term": "Esophagogastroduodenoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00429",
+    "term": "Esophagoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00430",
+    "term": "ESR",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00431",
+    "term": "Hormone Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00432",
+    "term": "Estrogen Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00433",
+    "term": "Estrogen Replacement Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00434",
+    "term": "ET",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00435",
+    "term": "EUS",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00436",
+    "term": "Exam, Breast",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00437",
+    "term": "Breast Exam",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00438",
+    "term": "Pelvic Exam",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00439",
+    "term": "Exam, Pelvic",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00440",
+    "term": "Excision Breast Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00441",
+    "term": "Exercise Cardiac Stress Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00442",
+    "term": "External Catheters for Incontinence",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00443",
+    "term": "Extratemporal Cortical Resection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00444",
+    "term": "Tonometry",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00445",
+    "term": "Eye Pressure Measurement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00446",
+    "term": "Eyebrow Lift",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00447",
+    "term": "Face Lift",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00448",
+    "term": "Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00449",
+    "term": "Fallopian Tube Removal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00450",
+    "term": "FANA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00451",
+    "term": "Fecal Occult Blood Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00452",
+    "term": "Female Condom",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00453",
+    "term": "Fine Needle Aspiration Breast Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00454",
+    "term": "Fine-Needle Aspiration Biopsy of the Thyroid",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00455",
+    "term": "First Aid for Seizures",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00456",
+    "term": "Flexible Sigmoidoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00457",
+    "term": "Pregnancy Flu Shot Side Effects and Safety",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00458",
+    "term": "Flu Shot Pregnancy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00459",
+    "term": "Flu Shot Pregnancy Side Effects",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00460",
+    "term": "Flu Vaccination",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00461",
+    "term": "Fluorescent Antinuclear Antibody",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00462",
+    "term": "FNAB",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00463",
+    "term": "Formula Feeding",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00464",
+    "term": "Freeze Nerves",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00465",
+    "term": "Functional Hemispherectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00466",
+    "term": "Fusion, Lumbar",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00467",
+    "term": "Lumbar Fusion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00468",
+    "term": "Gallbladder Scan",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00469",
+    "term": "Gallbladder x-ray",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00470",
+    "term": "Gardasil HPV Vaccine",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00471",
+    "term": "Rapid Strep Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00472",
+    "term": "GAS Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00473",
+    "term": "Gastric Banding",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00474",
+    "term": "Lap Band Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00475",
+    "term": "Gastric Banding Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00476",
+    "term": "Gastroesophageal Reflux Disease Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00477",
+    "term": "Gastroscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00478",
+    "term": "GERD Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00479",
+    "term": "GERD Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00480",
+    "term": "Glucose Tolerance Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00481",
+    "term": "Good Cholesterol Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00482",
+    "term": "GTT",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00483",
+    "term": "Hematocrit",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00484",
+    "term": "H&H",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00485",
+    "term": "Hair Removal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00486",
+    "term": "Hand Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00487",
+    "term": "Hemoglobin",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00488",
+    "term": "Hb",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00489",
+    "term": "Hct",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00490",
+    "term": "Polymerase Chain Reaction",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00491",
+    "term": "PCR",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00492",
+    "term": "HCV",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00493",
+    "term": "HCV PCR",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00494",
+    "term": "HDL Cholesterol Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00495",
+    "term": "Hearing Testing of Newborns",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00496",
+    "term": "Heart Bypass",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00497",
+    "term": "Heart Disease, Testing For",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00498",
+    "term": "Testing For Heart Disease",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00499",
+    "term": "Heart Lead Extraction",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00500",
+    "term": "Heart Transplant",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00501",
+    "term": "Helicobacter Pylori Breath Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00502",
+    "term": "Hemoglobin A1c Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00503",
+    "term": "Stapled Hemorrhoidectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00504",
+    "term": "Hemorrhoidectomy, Stapled",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00505",
+    "term": "Hgb",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00506",
+    "term": "HIDA Scan",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00507",
+    "term": "Triglyceride Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00508",
+    "term": "High Triglycerides",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00509",
+    "term": "Total Hip Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00510",
+    "term": "Hip Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00511",
+    "term": "HIV Testing",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00512",
+    "term": "Pregnancy Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00513",
+    "term": "Home Pregnancy Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00514",
+    "term": "Homocystinuria",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00515",
+    "term": "Homograft Valve",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00516",
+    "term": "Hormone Replacement Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00517",
+    "term": "HRT",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00518",
+    "term": "Human Papillomavirus Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00519",
+    "term": "HypnoBirthing for Childbirth",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00520",
+    "term": "Laparoscopically Assisted Vaginal Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00521",
+    "term": "Hysterectomy, Vaginal Assisted",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00522",
+    "term": "Vaginal Assisted Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00523",
+    "term": "Surgical Sterilization",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00524",
+    "term": "Hysteroscopic Sterilization",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00525",
+    "term": "Hysteroscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00526",
+    "term": "ICD",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00527",
+    "term": "Ileoanal Reservoir",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00528",
+    "term": "Ileostomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00529",
+    "term": "Imaging Colonoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00530",
+    "term": "Immunization, Flu",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00531",
+    "term": "Flu Immunization",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00532",
+    "term": "Immunizations",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00533",
+    "term": "Immunotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00534",
+    "term": "Incontinence Products for Men",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00535",
+    "term": "Influenza Immunization",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00536",
+    "term": "Infusion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00537",
+    "term": "Injection of Soft Tissues and Joints",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00538",
+    "term": "Trigger Point Injection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00539",
+    "term": "Injection, Trigger Point",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00540",
+    "term": "Sinus Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00541",
+    "term": "Instructions for Sinus Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00542",
+    "term": "Insulin Pump For Diabetes Mellitus",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00543",
+    "term": "Intervenous Infusion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00544",
+    "term": "Intramuscular Electromyogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00545",
+    "term": "IUD",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00546",
+    "term": "Intrauterine Device",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00547",
+    "term": "Intravenous Cholangiogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00548",
+    "term": "Intubation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00549",
+    "term": "Islet Cell Transplantation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00550",
+    "term": "IVC",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00551",
+    "term": "Jaw Implant",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00552",
+    "term": "Joint Injection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00553",
+    "term": "Joint Replacement of Hip",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00554",
+    "term": "Total Knee Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00555",
+    "term": "Joint Replacement of Knee",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00556",
+    "term": "Joint Tap",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00557",
+    "term": "Kegel Exercises for Men",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00558",
+    "term": "Kegel Exercises for Women",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00559",
+    "term": "LASIK Eye Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00560",
+    "term": "Keratectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00561",
+    "term": "Photorefractive Keratectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00562",
+    "term": "Keratectomy, Photorefractive",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00563",
+    "term": "Kidney Dialysis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00564",
+    "term": "Kidney Failure Treatment",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00565",
+    "term": "Kidney Function",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00566",
+    "term": "Kinesio Tape",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00567",
+    "term": "Knee Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00568",
+    "term": "Lactation Infertility",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00569",
+    "term": "Lactose Tolerance Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00570",
+    "term": "Stool Acidity Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00571",
+    "term": "Lactose Tolerance Test for Infants",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00572",
+    "term": "Lamaz Technique for Childbirth",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00573",
+    "term": "Laparoscopic Liver Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00574",
+    "term": "Laparoscopic Supra Cervical Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00575",
+    "term": "Laparoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00576",
+    "term": "Laparoscopy-Assisted Vaginal Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00577",
+    "term": "LASEK Laser Eye Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00578",
+    "term": "Laser Resurfacing",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00579",
+    "term": "LTK Laser Eye Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00580",
+    "term": "Laser Thermokeratoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00581",
+    "term": "LASIK",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00582",
+    "term": "LAVH",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00583",
+    "term": "LDL Cholesterol Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00584",
+    "term": "Loop Electrosurgical Excision Procedure",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00585",
+    "term": "LEEP",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00586",
+    "term": "LVAD",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00587",
+    "term": "Left Ventricular Assist Device",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00588",
+    "term": "Lesionectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00589",
+    "term": "Leukapheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00590",
+    "term": "Leukopheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00591",
+    "term": "Lipid Panel",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00592",
+    "term": "Lipoprotein Panel",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00593",
+    "term": "Liposculpture",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00594",
+    "term": "Liver Enzymes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00595",
+    "term": "Liver Resection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00596",
+    "term": "Liver Transplant",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00597",
+    "term": "Liver-Related Procedures and Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00598",
+    "term": "Lobe Resection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00599",
+    "term": "Lower GI",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00600",
+    "term": "Lumbar Puncture",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00601",
+    "term": "LP",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00602",
+    "term": "Lumbar Spinal Fusion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00603",
+    "term": "Lumpectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00604",
+    "term": "Sentinel Lymph Node Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00605",
+    "term": "Lymph Node Biopsy, Sentinel",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00606",
+    "term": "Lymphapheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00607",
+    "term": "Lymphopheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00608",
+    "term": "M2 Antigen",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00609",
+    "term": "MRI Scan",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00610",
+    "term": "Magnetic Resonance Imaging",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00611",
+    "term": "Mammogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00612",
+    "term": "Mammography",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00613",
+    "term": "Manometry, Esophageal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00614",
+    "term": "Marrow",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00615",
+    "term": "Marrow Transplant",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00616",
+    "term": "MCH",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00617",
+    "term": "MCHC",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00618",
+    "term": "MCV",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00619",
+    "term": "Mean Cell Hemoglobin",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00620",
+    "term": "Mean Cell Hemoglobin Concentration",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00621",
+    "term": "Mean Cell Volume",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00622",
+    "term": "Mean Platelet Volume",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00623",
+    "term": "Mechanical Valve",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00624",
+    "term": "Medication Infusion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00625",
+    "term": "Microdermabrasion",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00626",
+    "term": "Milk Tolerance Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00627",
+    "term": "Mohs Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00628",
+    "term": "Monitoring, Esophageal pH Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00629",
+    "term": "Esophageal pH Test Monitoring",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00630",
+    "term": "Morning after Pill",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00631",
+    "term": "Motility Study, Antro-duodenal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00632",
+    "term": "Motility, Esophageal Study",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00633",
+    "term": "Esophageal Study Motility",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00634",
+    "term": "Mouth Guards",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00635",
+    "term": "MPV",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00636",
+    "term": "Mucus Inspection Method of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00637",
+    "term": "Myocardial Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00638",
+    "term": "Myogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00639",
+    "term": "Myringotomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00640",
+    "term": "Nasal Airway Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00641",
+    "term": "Nerve Conduction Velocity Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00642",
+    "term": "NCV",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00643",
+    "term": "Nebulizer for Asthma",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00644",
+    "term": "Necropsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00645",
+    "term": "Nerve Blocks",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00646",
+    "term": "Nerve Freezing",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00647",
+    "term": "Newborn Score",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00648",
+    "term": "Normal Labor and Delivery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00649",
+    "term": "Nursing",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00650",
+    "term": "Occult Fecal Blood Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00651",
+    "term": "Occupational Therapy for Arthritis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00652",
+    "term": "OCPs",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00653",
+    "term": "OGTT",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00654",
+    "term": "Oophorectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00655",
+    "term": "Oral Care",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00656",
+    "term": "Oral Glucose Tolerance Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00657",
+    "term": "OT for Arthritis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00658",
+    "term": "Otoacoustic Emission",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00659",
+    "term": "Ovary Removal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00660",
+    "term": "Ovulation Indicator Testing Kits",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00661",
+    "term": "Oximetry",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00662",
+    "term": "Pacemaker",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00663",
+    "term": "Pads for Urinary Incontinence",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00664",
+    "term": "Pap Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00665",
+    "term": "Papillomavirus, Human Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00666",
+    "term": "Human Test Papillomavirus",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00667",
+    "term": "Parathyroidectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00668",
+    "term": "Parenting Classes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00669",
+    "term": "Partial Dentures",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00670",
+    "term": "Partial Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00671",
+    "term": "Patched Leaflets",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00672",
+    "term": "PCI",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00673",
+    "term": "Pneumococcal Vaccination",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00674",
+    "term": "PCV7",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00675",
+    "term": "PDC-E2 Antigen",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00676",
+    "term": "PDT",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00677",
+    "term": "Percutaneous Endoscopic Gastrostomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00678",
+    "term": "PEG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00679",
+    "term": "Penile Clamps for Incontinence",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00680",
+    "term": "Penile Implants",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00681",
+    "term": "Penis Prosthesis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00682",
+    "term": "Percutaneous Coronary Intervention",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00683",
+    "term": "Percutaneous Ethanol Injection of Liver",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00684",
+    "term": "Percutaneous Liver Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00685",
+    "term": "Percutaneous Transluminal Coronary Angioplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00686",
+    "term": "pH Monitoring, Esophageal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00687",
+    "term": "Phakic Intraocular Lenses",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00688",
+    "term": "Pharmacologic Stress Test For Heart Disease",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00689",
+    "term": "Pheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00690",
+    "term": "Physical Therapy for Arthritis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00691",
+    "term": "Pinworm Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00692",
+    "term": "Plan B Contraception",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00693",
+    "term": "Plasmapheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00694",
+    "term": "Plastic Surgery, Collagen Injections",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00695",
+    "term": "Collagen Injections Plastic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00696",
+    "term": "Plastic Surgery, Neck Lift",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00697",
+    "term": "Neck Lift Plastic Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00698",
+    "term": "Platelet Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00699",
+    "term": "Plateletcytapheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00700",
+    "term": "Plateletpheresis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00701",
+    "term": "Pneumococcal Immunization",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00702",
+    "term": "Post Mortem Examination",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00703",
+    "term": "Potassium",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00704",
+    "term": "PPD Skin Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00705",
+    "term": "Tuberculosis Skin Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00706",
+    "term": "Surgery Questions",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00707",
+    "term": "pre-op questions",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00708",
+    "term": "Pregnancy Flu Shot Risks",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00709",
+    "term": "Pregnancy Flu Shot Side Effects",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00710",
+    "term": "Prenatal Ultrasound",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00711",
+    "term": "Pregnancy Ultrasound",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00712",
+    "term": "Quad Marker Screen Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00713",
+    "term": "Pregnancy: Quad Marker Screening Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00714",
+    "term": "Prenatal Diagnosis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00715",
+    "term": "Prenatal Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00716",
+    "term": "preoperative questions",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00717",
+    "term": "Prevention of Flu During Pregnancy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00718",
+    "term": "Preventive Mastectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00719",
+    "term": "PRK",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00720",
+    "term": "Problems With Dental Fillings",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00721",
+    "term": "Products for Incontinence in Men",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00722",
+    "term": "Prophylactic Mastectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00723",
+    "term": "Prostate Cancer Screening",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00724",
+    "term": "Prostate Specific Antigen",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00725",
+    "term": "Proton Beam Therapy of Liver",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00726",
+    "term": "PSA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00727",
+    "term": "Psychotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00728",
+    "term": "PT for Arthritis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00729",
+    "term": "PTCA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00730",
+    "term": "Pulmonic Heart Valve Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00731",
+    "term": "Pulse Oximetry",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00732",
+    "term": "Pump for Insulin",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00733",
+    "term": "Push Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00734",
+    "term": "Photochemotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00735",
+    "term": "PUVA Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00736",
+    "term": "Rachiocentesis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00737",
+    "term": "Radiation Therapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00738",
+    "term": "Radiation Therapy for Breast Cancer",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00739",
+    "term": "Radical Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00740",
+    "term": "Radiofrequency Ablation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00741",
+    "term": "Radionuclide Stress Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00742",
+    "term": "Radiotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00743",
+    "term": "X-Rays",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00744",
+    "term": "Rays-X",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00745",
+    "term": "RBC",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00746",
+    "term": "RDW",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00747",
+    "term": "Red Cell Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00748",
+    "term": "Red Cell Distribution Width",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00749",
+    "term": "Research Trials",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00750",
+    "term": "Resection, Liver",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00751",
+    "term": "Resective Epilepsy Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00752",
+    "term": "Rheumatoid Factor",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00753",
+    "term": "RF",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00754",
+    "term": "RFA Therapy of Liver",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00755",
+    "term": "Root Canal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00756",
+    "term": "RT PCR",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00757",
+    "term": "RU-486 Pill",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00758",
+    "term": "Rubbers",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00759",
+    "term": "Salpingo-Oophorectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00760",
+    "term": "Thyroid Scan",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00761",
+    "term": "Scan, Thyroid",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00762",
+    "term": "Screening Cancer",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00763",
+    "term": "Screening For Colon Cancer",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00764",
+    "term": "Screening for Prostate Cancer",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00765",
+    "term": "Screening Test, Quad Marker",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00766",
+    "term": "Quad Marker Screening Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00767",
+    "term": "Sed Rate",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00768",
+    "term": "Seizure First Aid",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00769",
+    "term": "Seizure Surgery, Children",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00770",
+    "term": "Children Seizure Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00771",
+    "term": "Seizure Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00772",
+    "term": "Self Breast Exam",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00773",
+    "term": "Self Exam",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00774",
+    "term": "SEMG",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00775",
+    "term": "Septoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00776",
+    "term": "SGOT Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00777",
+    "term": "SGPT Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00778",
+    "term": "Sigmoidoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00779",
+    "term": "Silicone Joint Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00780",
+    "term": "Single Balloon Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00781",
+    "term": "Skin Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00782",
+    "term": "Skin, Laser Resurfacing",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00783",
+    "term": "Laser Resurfacing Skin",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00784",
+    "term": "Small Bowel Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00785",
+    "term": "Small Intestinal Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00786",
+    "term": "Small Intestine Resction",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00787",
+    "term": "Somnoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00788",
+    "term": "Snoring Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00789",
+    "term": "Sodium",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00790",
+    "term": "Sonogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00791",
+    "term": "Spermicides",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00792",
+    "term": "Spider Veins, Sclerotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00793",
+    "term": "Sclerotherapy Spider Veins",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00794",
+    "term": "Spinal Puncture",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00795",
+    "term": "Spinal Tap",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00796",
+    "term": "Stem Cell Transplant",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00797",
+    "term": "Stents",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00798",
+    "term": "Sterilization, Hysteroscopic",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00799",
+    "term": "Sterilization, Surgical",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00800",
+    "term": "Steroid Injection, Epidural",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00801",
+    "term": "Steroids to Treat Arthritis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00802",
+    "term": "Stitches",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00803",
+    "term": "Stool Blood Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00804",
+    "term": "Stool Test, Acid",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00805",
+    "term": "Acid Stool Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00806",
+    "term": "Strabismus Treatment, Botox",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00807",
+    "term": "Botox Strabismus Treatment",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00808",
+    "term": "Strep Throat Infection Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00809",
+    "term": "Streptococcus, Group A Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00810",
+    "term": "Group A Test Streptococcus",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00811",
+    "term": "Stress Tests For Heart Disease",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00812",
+    "term": "Stress Throat Test, Rapid",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00813",
+    "term": "Rapid Stress Throat Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00814",
+    "term": "Study, Gastric Emptying",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00815",
+    "term": "Subpial Transection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00816",
+    "term": "Suction Assisted Lipoplasty",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00817",
+    "term": "Sugar Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00818",
+    "term": "Supracervical Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00819",
+    "term": "Surface Echo",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00820",
+    "term": "Surface Electromyogram",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00821",
+    "term": "Surgery Breast Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00822",
+    "term": "Surgery for GERD",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00823",
+    "term": "Surgery, Bowel Resection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00824",
+    "term": "Bowel Resection Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00825",
+    "term": "Surgery, Gastric Banding",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00826",
+    "term": "Surgery, Lap Band",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00827",
+    "term": "Surgery, Sinus",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00828",
+    "term": "Surgery, Ulcerative Colitis",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00829",
+    "term": "Sutures",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00830",
+    "term": "Sweat Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00831",
+    "term": "Symptothermal Method of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00832",
+    "term": "Taking Dental Medications",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00833",
+    "term": "Tattoo Removal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00834",
+    "term": "Teeth Whitening",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00835",
+    "term": "Temporal Lobe Resection",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00836",
+    "term": "TENS",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00837",
+    "term": "Test for Lactose Intolerance",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00838",
+    "term": "Test, Cholesterol",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00839",
+    "term": "Test, Esophageal pH",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00840",
+    "term": "Test, Ferritin",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00841",
+    "term": "Ferritin Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00842",
+    "term": "Test, Gastroesophageal Reflux Disease",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00843",
+    "term": "Test, GERD",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00844",
+    "term": "Test, Homocysteine",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00845",
+    "term": "Homocysteine Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00846",
+    "term": "Test, HPV",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00847",
+    "term": "HPV Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00848",
+    "term": "Test, Pap",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00849",
+    "term": "Test, Quad Marker Screening",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00850",
+    "term": "Test, Triglycerides",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00851",
+    "term": "Triglycerides Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00852",
+    "term": "Third Trimester Tests During Pregnancy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00853",
+    "term": "Tests During Third Trimester of Pregnancy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00854",
+    "term": "Tests for Diabetes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00855",
+    "term": "Tests, Pregnancy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00856",
+    "term": "Pregnancy Tests",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00857",
+    "term": "Tests, Prenatal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00858",
+    "term": "The Minipill",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00859",
+    "term": "The Pill",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00860",
+    "term": "Thecal Puncture",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00861",
+    "term": "Thyroid Needle Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00862",
+    "term": "Thyroid Peroxidase Autoantibody Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00863",
+    "term": "Tilt-table Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00864",
+    "term": "Tine Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00865",
+    "term": "Transjugular Intrahepatic Portosystemic Shunt",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00866",
+    "term": "TIPS",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00867",
+    "term": "TNF",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00868",
+    "term": "Toilet Substitutes for Incontinence",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00869",
+    "term": "Tomography, Computerized Axial",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00870",
+    "term": "Tonsillectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00871",
+    "term": "Toothpastes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00872",
+    "term": "Total Abdominal Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00873",
+    "term": "Toxicology Autospy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00874",
+    "term": "TPO Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00875",
+    "term": "TPOAb Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00876",
+    "term": "Trach Tube",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00877",
+    "term": "Tracheostomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00878",
+    "term": "Transabdominal Ultrasound",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00879",
+    "term": "Transection, Multiple Subpial",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00880",
+    "term": "Transfusion, Blood",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00881",
+    "term": "TMR",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00882",
+    "term": "Transmyocardial Laser Revascularization",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00883",
+    "term": "Transplant, Heart",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00884",
+    "term": "Transvaginal Ultrasound",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00885",
+    "term": "Transvenous Liver Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00886",
+    "term": "Treadmill Stress Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00887",
+    "term": "Tricuspid Heart Valve Replacement",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00888",
+    "term": "Tubal Ligation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00889",
+    "term": "Tubes Tied",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00890",
+    "term": "Tumor Necrosis Factor",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00891",
+    "term": "Turbinectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00892",
+    "term": "Tympanoplasty Tubes",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00893",
+    "term": "UA",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00894",
+    "term": "Ultrasonography",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00895",
+    "term": "Ultrasound During Pregnancy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00896",
+    "term": "Ultrasound of the Heart",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00897",
+    "term": "Underpads for Incontinence",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00898",
+    "term": "Upper Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00899",
+    "term": "Urinals for Incontinence",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00900",
+    "term": "Urodynamic Testing",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00901",
+    "term": "Uterine Ablation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00902",
+    "term": "Uterus Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00903",
+    "term": "Vaccination FAQs",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00904",
+    "term": "Vaccination, Flu",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00905",
+    "term": "Vaccination, Pneumococcal",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00906",
+    "term": "Vaccinations",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00907",
+    "term": "Vacuum Assisted Breast Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00908",
+    "term": "Vacuum Constriction Devices",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00909",
+    "term": "Vaginal Birth after C-Section",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00910",
+    "term": "Vaginal Hysterectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00911",
+    "term": "VNS",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00912",
+    "term": "Vagus Nerve Stimulation",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00913",
+    "term": "Vagus Nerve Stimulator",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00914",
+    "term": "Valve, Replacement Heart",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00915",
+    "term": "Replacement Heart Valve",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00916",
+    "term": "Varicose Veins, Sclerotherapy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00917",
+    "term": "Sclerotherapy Varicose Veins",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00918",
+    "term": "Vasectomy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00919",
+    "term": "VBAC",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00920",
+    "term": "Ventilation Tube",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00921",
+    "term": "Visual Field Test",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00922",
+    "term": "WBC",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00923",
+    "term": "Weight Loss Surgery",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00924",
+    "term": "White Blood Cell Differential Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00925",
+    "term": "White Blood Count",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00926",
+    "term": "Wireless Capsule Endoscopy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00927",
+    "term": "Withdrawal Method of Birth Control",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00928",
+    "term": "Womb Biopsy",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00929",
+    "term": "Women's Wellness Exam",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00930",
+    "term": "Wound Closures",
+    "category": "Treatment"
+  },
+  {
+    "id": "TRT00931",
+    "term": "X-ray Esophagus, Stomach, Duodenum",
+    "category": "Treatment"
+  }
+]

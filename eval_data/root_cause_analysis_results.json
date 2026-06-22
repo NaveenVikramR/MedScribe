@@ -1,0 +1,222 @@
+{
+  "fault_tree_findings": [
+    {
+      "case_id": "diabetes_followup_hard_002",
+      "category": "diabetes_followup",
+      "section": "medications",
+      "name": "Sitagliptin",
+      "canonical_id_found": "MED00824",
+      "matched_audit_row": "citigliptin",
+      "fault_tree_category": "threshold"
+    },
+    {
+      "case_id": "diabetes_followup_hard_002",
+      "category": "diabetes_followup",
+      "section": "medications",
+      "name": "Lisinopril",
+      "canonical_id_found": "MED00513",
+      "matched_audit_row": "listen April 20 MG",
+      "fault_tree_category": "threshold"
+    },
+    {
+      "case_id": "diabetes_followup_hard_002",
+      "category": "diabetes_followup",
+      "section": "conditions",
+      "name": "Type 2 Diabetes Mellitus",
+      "canonical_id_found": "DIS01739",
+      "matched_audit_row": "type two diabetes mellitus",
+      "fault_tree_category": "threshold"
+    },
+    {
+      "case_id": "respiratory_easy_004",
+      "category": "respiratory",
+      "section": "allergies",
+      "name": "NSAIDs",
+      "canonical_id_found": "DIS03482",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "respiratory_hard_002",
+      "category": "respiratory",
+      "section": "medications",
+      "name": "Fluticasone",
+      "canonical_id_found": "MED00371",
+      "matched_audit_row": "Fluticusone",
+      "fault_tree_category": "threshold"
+    },
+    {
+      "case_id": "allergy_discussion_easy_004",
+      "category": "allergy_discussion",
+      "section": "allergies",
+      "name": "Codeine",
+      "canonical_id_found": "MED00195",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "allergy_discussion_hard_001",
+      "category": "allergy_discussion",
+      "section": "medications",
+      "name": "Cetirizine",
+      "canonical_id_found": "MED00159",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "medication_change_easy_001",
+      "category": "medication_change",
+      "section": "medications",
+      "name": "Amlodipine",
+      "canonical_id_found": "MED00051",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "medication_change_easy_001",
+      "category": "medication_change",
+      "section": "allergies",
+      "name": "NSAIDs",
+      "canonical_id_found": "DIS03482",
+      "matched_audit_row": "NSA IDS",
+      "fault_tree_category": "threshold"
+    },
+    {
+      "case_id": "elderly_polypharmacy_hard_002",
+      "category": "elderly_polypharmacy",
+      "section": "medications",
+      "name": "Lisinopril",
+      "canonical_id_found": "MED00513",
+      "matched_audit_row": "listen April",
+      "fault_tree_category": "threshold"
+    },
+    {
+      "case_id": "elderly_polypharmacy_hard_002",
+      "category": "elderly_polypharmacy",
+      "section": "medications",
+      "name": "Sitagliptin",
+      "canonical_id_found": "MED00824",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "asr_stress_001",
+      "category": "asr_stress",
+      "section": "medications",
+      "name": "Prozac",
+      "canonical_id_found": "MED00368",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "asr_stress_005",
+      "category": "asr_stress",
+      "section": "medications",
+      "name": "Klonopin",
+      "canonical_id_found": "MED00481",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "asr_stress_009",
+      "category": "asr_stress",
+      "section": "medications",
+      "name": "Inderal",
+      "canonical_id_found": "MED01066",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "asr_stress_013",
+      "category": "asr_stress",
+      "section": "medications",
+      "name": "hydralazine",
+      "canonical_id_found": "MED01068",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    },
+    {
+      "case_id": "asr_stress_017",
+      "category": "asr_stress",
+      "section": "medications",
+      "name": "Zyrtec",
+      "canonical_id_found": "MED00159",
+      "matched_audit_row": null,
+      "fault_tree_category": "extraction"
+    }
+  ],
+  "soap_fact_dropping_findings": [
+    {
+      "case_id": "medication_refill_hard_004",
+      "section": "conditions",
+      "name": "Type 2 Diabetes Mellitus",
+      "in_corrected_transcript": true,
+      "in_structure": true,
+      "in_soap": false,
+      "lost_at_stage": "generation"
+    },
+    {
+      "case_id": "cardiology_easy_002",
+      "section": "medications",
+      "name": "Rosuvastatin",
+      "in_corrected_transcript": true,
+      "in_structure": true,
+      "in_soap": false,
+      "lost_at_stage": "generation"
+    },
+    {
+      "case_id": "respiratory_hard_002",
+      "section": "medications",
+      "name": "Tiotropium",
+      "in_corrected_transcript": true,
+      "in_structure": true,
+      "in_soap": false,
+      "lost_at_stage": "generation"
+    },
+    {
+      "case_id": "respiratory_hard_002",
+      "section": "medications",
+      "name": "Albuterol",
+      "in_corrected_transcript": true,
+      "in_structure": true,
+      "in_soap": false,
+      "lost_at_stage": "generation"
+    },
+    {
+      "case_id": "respiratory_hard_002",
+      "section": "allergies",
+      "name": "Sulfa drugs",
+      "in_corrected_transcript": true,
+      "in_structure": true,
+      "in_soap": false,
+      "lost_at_stage": "generation"
+    },
+    {
+      "case_id": "allergy_discussion_easy_004",
+      "section": "conditions",
+      "name": "Seasonal Allergic Rhinitis",
+      "in_corrected_transcript": true,
+      "in_structure": true,
+      "in_soap": false,
+      "lost_at_stage": "generation"
+    },
+    {
+      "case_id": "allergy_discussion_hard_001",
+      "section": "conditions",
+      "name": "Seasonal Allergic Rhinitis",
+      "in_corrected_transcript": true,
+      "in_structure": true,
+      "in_soap": false,
+      "lost_at_stage": "generation"
+    },
+    {
+      "case_id": "family_history_heavy_easy_001",
+      "section": "conditions",
+      "name": "Hypertension",
+      "in_corrected_transcript": true,
+      "in_structure": true,
+      "in_soap": false,
+      "lost_at_stage": "generation"
+    }
+  ]
+}

@@ -1,0 +1,1542 @@
+[
+  {
+    "case_id": "medication_refill_easy_002",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Here for a refill on my medications.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hyperlipidemia.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I take Atorvastatin 20 mg every night.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, Sulfa drugs which gives me hives.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hyperlipidemia, currently stable on current regimen.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "medication_refill_hard_004",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "um, Here for a refill on my medications.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Type 2 Diabetes Mellitus.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Empagliflozin 10 mg once daily, Metformin, 1500 mg— sorry, I mean 1000 mg, twice daily, and Glipizide, 50 mg— sorry, I mean 5 mg, once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, um, Penicillin which gives me rash.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Type 2 Diabetes Mellitus, currently stable on current regimen.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "diabetes_followup_easy_003",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Here for my diabetes follow-up.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having frequent urination.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Type 2 Diabetes Mellitus.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I take Sitagliptin 100 mg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, Codeine which gives me nausea.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Type 2 Diabetes Mellitus, currently reporting frequent urination; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "diabetes_followup_hard_002",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Here for my diabetes follow-up.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having frequent urination, increased thirst.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "um, Type 2 Diabetes Mellitus, Hypertension.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I take Metformin- I take Metformin 500 mg twice daily, well, Sitagliptin, 100 mg, once daily, Glipizide, 5 mg, once daily, and you know, Lisinopril 20 mg- Lisinopril 20 mg once daily... anyway.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Type 2 Diabetes Mellitus and Hypertension, currently reporting frequent urination; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "hypertension_followup_easy_001",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Here to check on my blood pressure.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having occasional dizziness.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hypertension.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I take Losartan 50 mg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hypertension, currently reporting occasional dizziness; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "hypertension_followup_hard_002",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Here to check on my blood pressure.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "you know, I have been having palpitations, occasional dizziness.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "um, Hypertension, Hyperlipidemia.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Uh, Hydrochlorothiazide- Hydrochlorothiazide 25 mg once daily, I mean, Lisinopril 10 mg once daily, I take Amlodipine 150 mg— sorry, I mean 10 mg once daily, and Rosuvastatin 10 mg- Rosuvastatin 10 mg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, Penicillin which gives me rash.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hypertension and Hyperlipidemia, currently reporting palpitations; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "cardiology_easy_002",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Having some chest discomfort I wanted to get checked.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having I think, swelling in the ankles, chest discomfort.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Coronary Artery Disease.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Rosuvastatin 10 mg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, Codeine which gives me nausea.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Coronary Artery Disease, currently reporting swelling in the ankles; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "cardiology_hard_004",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Having some chest discomfort I wanted to get checked.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having swelling in the ankles, occasional dizziness.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Coronary Artery Disease, Atrial Fibrillation.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I mean, Warfarin, 5 mg, once daily, like, Atorvastatin 40 mg— sorry, I mean 40 mg every night, and Clopidogrel 75 mg once daily... anyway.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any relevant family history?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Father had a heart attack in his fifties.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Coronary Artery Disease and Atrial Fibrillation, currently reporting swelling in the ankles; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "respiratory_easy_004",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I've had this cough and some trouble breathing.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having wheezing.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "COPD.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Tiotropium 18 mcg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, NSAIDs which gives me stomach upset.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with COPD, currently reporting wheezing; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "respiratory_hard_002",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I've had this cough and some trouble breathing.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "um, I have been having shortness of breath, a cough that won't go away.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Asthma.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Fluticasone, 1150 mcg— sorry, I mean 110 mcg, twice daily, I mean, Tiotropium 18 mcg once daily, and Albuterol 90 mcg as needed... anyway.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, Sulfa drugs which gives me hives.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Asthma, currently reporting shortness of breath; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "allergy_discussion_easy_004",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "My allergies have been really bad lately.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having nasal congestion, a runny nose.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Seasonal Allergic Rhinitis.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Loratadine 10 mg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, Codeine which gives me nausea, Penicillin which gives me rash.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Seasonal Allergic Rhinitis, currently reporting nasal congestion; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "allergy_discussion_hard_001",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "My allergies have been really bad lately.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "like, I have been having sneezing, itchy eyes.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Seasonal Allergic Rhinitis.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Cetirizine 150 mg— sorry, I mean 10 mg once daily, and Fluticasone Nasal Spray- Fluticasone Nasal Spray 50 mcg— sorry, I mean 50 mcg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, NSAIDs which gives me stomach upset.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Seasonal Allergic Rhinitis, currently reporting sneezing; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "medication_change_easy_001",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "We talked about switching from Lisinopril to something else.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hypertension.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Amlodipine, 5 mg, once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yes, NSAIDs which gives me stomach upset.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hypertension, currently stable on current regimen.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Will adjust medication regimen as discussed and follow up in 4-6 weeks to reassess.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "medication_change_hard_003",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "We talked about switching from Lisinopril to something else.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hypertension.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "You know, Amlodipine 5 mg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hypertension, currently stable on current regimen.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Will adjust medication regimen as discussed and follow up in 4-6 weeks to reassess.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "family_history_heavy_easy_001",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Wanted to talk about my family history since my last checkup.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hypertension.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I take Clopidogrel 75 mg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any relevant family history?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Mother had breast cancer; mother has type 2 diabetes.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hypertension, currently stable on current regimen.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "family_history_heavy_hard_002",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Wanted to talk about my family history since my last checkup.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hypertension.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I take Lisinopril 10 mg once daily, Atorvastatin, 20 mg,- Atorvastatin, 20 mg, every night, and Clopidogrel, 75 mg,- Clopidogrel, 75 mg, once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any relevant family history?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Brother had a stroke; mother has type 2 diabetes; father had a heart attack in his fifties.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hypertension, currently stable on current regimen.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "elderly_polypharmacy_easy_006",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Here for my regular checkup, got a lot of medications to go over.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Glipizide, 5 mg, once daily, I take Rosuvastatin 10 mg once daily, Atorvastatin, 40 mg, every night, and I take Warfarin 5 mg once daily.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any relevant family history?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No significant family history of note.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, currently stable on current regimen.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "elderly_polypharmacy_hard_002",
+    "rate": 2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Here for my regular checkup, got a lot of medications to go over.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, Osteoarthritis.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you currently taking?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I mean, Aspirin, 81 mg, once daily, Lisinopril 20 mg once daily, Omeprazole,- Omeprazole, 20 mg, once daily, Atorvastatin 20 mg- Atorvastatin 20 mg every night, I take Amlodipine 5 mg once daily, I take Sitagliptin 100 mg once daily, Glipizide, 5 mg, once daily, and uh, Rosuvastatin, 10 mg, once daily... anyway.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any relevant family history?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Father had a heart attack in his fifties... anyway.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Hypertension, Type 2 Diabetes Mellitus, Hyperlipidemia, Osteoarthritis, currently stable on current regimen.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue current medications, recheck labs prior to next visit, follow up in 3 months.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "no_medications_easy_001",
+    "rate": -2,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Just here for a general checkup, not on anything regular.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having low energy.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any ongoing medical conditions I should know about?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No, nothing ongoing, I'm pretty healthy.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Are you currently taking any medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No, I'm not on anything right now.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "No acute issues identified today; overall stable.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue routine health maintenance; follow up as needed or in one year.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "no_medications_medium_004",
+    "rate": 0,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Good morning. What brings you in today?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Just here for a general checkup, not on anything regular.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Tell me more about how you've been feeling.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I have been having joint pain.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And just to confirm, what conditions are you being treated for?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Osteoarthritis.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Are you currently taking any medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No, I'm not on anything right now.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies to medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "No known drug allergies.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Patient with Osteoarthritis, currently reporting joint pain; appears reasonably controlled.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Continue routine health maintenance; follow up as needed or in one year.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Okay, that sounds good, thank you.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_001",
+    "rate": 3,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you on?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I take, uh, Prilosec, fifty milligrams, once a day, and— wait, no, I take it twice, sorry, twice a day.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Got it, anything else?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yeah I also take metoprolol and lisinopril and atorvastatin all at the same time in the morning, I just take them all together.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Sulfa, I think, or maybe it was penicillin, I always get those two mixed up.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_005",
+    "rate": 3,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Tell me your medications.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Clonidine point five milligrams— actually hold on, is it once or twice, I think twice daily, and also amlodipine, metformin, and, um, the water pill, hydrochlorothiazide.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Okay.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Oh and I forgot, gabapentin three times a day, three hundred each time.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_009",
+    "rate": 3,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Tell me your medications.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Adderall eighteen milligrams— actually hold on, is it once or twice, I think twice daily, and also amlodipine, metformin, and, um, the water pill, hydrochlorothiazide.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Okay.",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Oh and I forgot, gabapentin three times a day, three hundred each time.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_013",
+    "rate": 3,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "What medications are you on?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "I take, uh, hydroxyzine, eighteen milligrams, once a day, and— wait, no, I take it twice, sorry, twice a day.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Got it, anything else?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Yeah I also take metoprolol and lisinopril and atorvastatin all at the same time in the morning, I just take them all together.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "Any allergies?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Sulfa, I think, or maybe it was penicillin, I always get those two mixed up.",
+        "voice": "Zira"
+      }
+    ]
+  },
+  {
+    "case_id": "asr_stress_017",
+    "rate": 3,
+    "turns": [
+      {
+        "speaker": "Doctor",
+        "text": "Any new medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "They started me on something that sounds like Zantac but I might be saying it wrong, eighty milligrams a day.",
+        "voice": "Zira"
+      },
+      {
+        "speaker": "Doctor",
+        "text": "And your other medications?",
+        "voice": "David"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Same as before, metformin, lisinopril, atorvastatin, aspirin, all of them, every morning, one after another.",
+        "voice": "Zira"
+      }
+    ]
+  }
+]

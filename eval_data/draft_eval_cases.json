@@ -1,0 +1,135 @@
+[
+  {
+    "case_id": "draft_case_0004_hydrochlorothiazide_combo_ingredient",
+    "whisper_transcript": "Patient was also prescribed hydrochlorothyazide last year.",
+    "suggested_expected_terms": [
+      {
+        "raw_span": "hydrochlorothyazide",
+        "expected_normalized": "hydrochlorothiazide",
+        "expected_canonical_term": "Lisinopril and Hydrochlorothiazide",
+        "category": null,
+        "should_correct": true,
+        "error_type": "unknown",
+        "_system_action": "review_required",
+        "_system_score": 1.0
+      }
+    ],
+    "priority_reason": "contains a review_required candidate (ambiguous margin)",
+    "status": "needs_review",
+    "source": "production_audit_log"
+  },
+  {
+    "case_id": "draft_case_0007_deliberate_coverage_gap",
+    "whisper_transcript": "Patient takes zzyxomab twice daily for an unspecified condition.",
+    "suggested_expected_terms": [
+      {
+        "raw_span": "zzyxomab",
+        "expected_normalized": "zzyxomab",
+        "expected_canonical_term": "Zonalon",
+        "category": null,
+        "should_correct": false,
+        "error_type": "unknown",
+        "_system_action": "ignored",
+        "_system_score": 0.6089
+      }
+    ],
+    "priority_reason": "contains an ignored candidate (possible coverage gap)",
+    "status": "needs_review",
+    "source": "production_audit_log"
+  },
+  {
+    "case_id": "draft_case_0001_metformin_word_split",
+    "whisper_transcript": "Patient is taking metform in five hundred milligrams twice daily.",
+    "suggested_expected_terms": [
+      {
+        "raw_span": "metform",
+        "expected_normalized": "metformin",
+        "expected_canonical_term": "Metformin",
+        "category": null,
+        "should_correct": true,
+        "error_type": "unknown",
+        "_system_action": "corrected",
+        "_system_score": 1.0
+      }
+    ],
+    "priority_reason": "routine — low review priority",
+    "status": "needs_review",
+    "source": "production_audit_log"
+  },
+  {
+    "case_id": "draft_case_0002_amlodipine_phonetic",
+    "whisper_transcript": "Patient takes amlotyping ten milligrams once daily.",
+    "suggested_expected_terms": [
+      {
+        "raw_span": "amlotyping",
+        "expected_normalized": "amlodipine",
+        "expected_canonical_term": "Amlodipine Besylate",
+        "category": null,
+        "should_correct": true,
+        "error_type": "unknown",
+        "_system_action": "corrected",
+        "_system_score": 1.0
+      }
+    ],
+    "priority_reason": "routine — low review priority",
+    "status": "needs_review",
+    "source": "production_audit_log"
+  },
+  {
+    "case_id": "draft_case_0003_atorvastatin_coverage_gap",
+    "whisper_transcript": "Patient takes atorva statin twenty milligrams every night.",
+    "suggested_expected_terms": [
+      {
+        "raw_span": "atorva statin",
+        "expected_normalized": "atorvastatin",
+        "expected_canonical_term": "Atorvastatin",
+        "category": null,
+        "should_correct": true,
+        "error_type": "unknown",
+        "_system_action": "corrected",
+        "_system_score": 1.0
+      }
+    ],
+    "priority_reason": "routine — low review priority",
+    "status": "needs_review",
+    "source": "production_audit_log"
+  },
+  {
+    "case_id": "draft_case_0005_true_negative_clean_transcript",
+    "whisper_transcript": "Patient takes Metformin 500mg twice daily and reports no side effects.",
+    "suggested_expected_terms": [
+      {
+        "raw_span": "Metformin",
+        "expected_normalized": "metformin",
+        "expected_canonical_term": "Metformin",
+        "category": null,
+        "should_correct": false,
+        "error_type": "unknown",
+        "_system_action": "identity_protected",
+        "_system_score": 1.0
+      }
+    ],
+    "priority_reason": "routine — low review priority",
+    "status": "needs_review",
+    "source": "production_audit_log"
+  },
+  {
+    "case_id": "draft_case_0006_true_negative_non_medical",
+    "whisper_transcript": "The patient mentioned feeling tired after a long flight and some jet lag.",
+    "suggested_expected_terms": [
+      {
+        "raw_span": "jet lag",
+        "expected_normalized": "jet lag",
+        "expected_canonical_term": "Jet Lag",
+        "category": null,
+        "should_correct": false,
+        "error_type": "unknown",
+        "_system_action": "identity_protected",
+        "_system_score": 1.0
+      }
+    ],
+    "priority_reason": "routine — low review priority",
+    "status": "needs_review",
+    "source": "production_audit_log"
+  }
+]

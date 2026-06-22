@@ -1,0 +1,223 @@
+{
+  "case_id": "validation_case_cardiac",
+  "raw_transcript": "Dr. Good morning. What brings you in today? Patient. Good morning doctor. For the past three or four weeks I have been experiencing intermittent chest discomfort, especially when climbing stairs or walking uphill. I also get shortness of breath and occasional dizziness. Dr. Can you describe the chest discomfort? Patient. It is more of a pressure sensation in the center of my chest. Sometimes it radiates toward my left shoulder. It usually lasts about 5-10 minutes and improves when I rest. Dr. Do you have any known medical conditions? Patient. Yes. I was diagnosed with hypertension about 8 years ago and type 2 diabetes mellitus around 5 years ago. My blood sugar has been somewhat difficult to control recently. Dr. What medications are you currently taking? Patient. I take metform in 500 milligrams twice daily, amlotyping 10 milligrams once daily, and a torvostat in 20 milligrams every night. I was also prescribed hydrochlorothyazide last year. Dr. Have you missed any doses? Patient. I occasionally forget the evening dose of a torvostat in, maybe once or twice a week. Dr. Any history of heart disease in your family? Patient. Yes. My father had a myocardial infarction at the age of 54, and my older brother underwent coronary artery bypass grafting two years ago. Dr. Have you noticed any swelling in your legs, palpitations, or episodes of fainting? Patient. I have noticed mild swelling around my ankles during the evening and occasional palpitations but I have not fainted. Dr. Any allergies to medications? Patient. I am allergic to penicillin. I developed a rash and facial swelling when I took it years ago. Dr. Have you undergone any recent procedures or hospitalizations? Patient. About six months ago I had an electrocardiogram and an echocardiogram. The doctor mentioned possible left ventricular hypertrophy but said further evaluation was needed. Dr. I would like to order a complete blood count, a comprehensive metabolic panel, a lipid profile, hemoglobin A1c testing, and another electrocardiogram. Depending on the results, we may also schedule a stress test. Patient. That sounds fine. Dr. Based on your symptoms and history of hypertension, diabetes mellitus, hyperlipidemia, and family history of coronary artery disease, we need to evaluate possible ischemic heart disease. Patient. Dr. Dr. We will review the test results and adjust your treatment plan accordingly.",
+  "corrected_transcript": "Dr. Good morning. What brings you in today? Patient. Good morning doctor. For the past three or four weeks I have been experiencing intermittent chest discomfort, especially when climbing stairs or walking uphill. I also get shortness of breath and occasional dizziness. Dr. Can you describe the chest discomfort? Patient. It is more of a pressure sensation in the center of my chest. Sometimes it radiates toward my left shoulder. It usually lasts about 5-10 minutes and improves when I rest. Dr. Do you have any known medical conditions? Patient. Yes. I was diagnosed with hypertension about 8 years ago and type 2 diabetes mellitus around 5 years ago. My blood sugar has been somewhat difficult to control recently. Dr. What medications are you currently taking? Patient. I take Metformin in 500 milligrams twice daily, Amlodipine Besylate 10 milligrams once daily, and a Atorvastatin in 20 milligrams every night. I was also prescribed hydrochlorothyazide last year. Dr. Have you missed any doses? Patient. I occasionally forget the evening dose of a Atorvastatin in, maybe once or twice a week. Dr. Any history of heart disease in your family? Patient. Yes. My father had a myocardial infarction at the age of 54, and my older brother underwent Coronary Artery Bypass Graft two years ago. Dr. Have you noticed any swelling in your legs, palpitations, or episodes of fainting? Patient. I have noticed mild swelling around my ankles during the evening and occasional palpitations but I have not fainted. Dr. Any allergies to medications? Patient. I am allergic to penicillin. I developed a rash and facial swelling when I took it years ago. Dr. Have you undergone any recent procedures or hospitalizations? Patient. About six months ago I had an electrocardiogram and an echocardiogram. The doctor mentioned possible left ventricular hypertrophy but said further evaluation was needed. Dr. I would like to order a complete blood count, a comprehensive metabolic panel, a lipid profile, Hemoglobin A1c Test, and another electrocardiogram. Depending on the results, we may also schedule a stress test. Patient. That sounds fine. Dr. Based on your symptoms and history of hypertension, diabetes mellitus, hyperlipidemia, and family history of coronary artery disease, we need to evaluate possible ischemic heart disease. Patient. Dr. Dr. We will review the test results and adjust your treatment plan accordingly.",
+  "corrections": [
+    {
+      "original_term": "metform",
+      "corrected_term": "Metformin",
+      "similarity": 1.0
+    },
+    {
+      "original_term": "amlotyping",
+      "corrected_term": "Amlodipine Besylate",
+      "similarity": 1.0
+    },
+    {
+      "original_term": "torvostat",
+      "corrected_term": "Atorvastatin",
+      "similarity": 1.0
+    },
+    {
+      "original_term": "coronary artery bypass grafting",
+      "corrected_term": "Coronary Artery Bypass Graft",
+      "similarity": 0.9741
+    },
+    {
+      "original_term": "hemoglobin A1c testing",
+      "corrected_term": "Hemoglobin A1c Test",
+      "similarity": 0.9876
+    }
+  ],
+  "structured_output": {
+    "medications": [
+      {
+        "name": "Metformin",
+        "dosage": "500 milligrams",
+        "frequency": "twice daily",
+        "route": null
+      },
+      {
+        "name": "Amlodipine Besylate",
+        "dosage": "10 milligrams",
+        "frequency": "once daily",
+        "route": null
+      },
+      {
+        "name": "Atorvastatin",
+        "dosage": "20 milligrams",
+        "frequency": "every night",
+        "route": null
+      },
+      {
+        "name": "hydrochlorothyazide",
+        "dosage": null,
+        "frequency": null,
+        "route": null
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hypertension",
+        "status": "active"
+      },
+      {
+        "name": "type 2 diabetes mellitus",
+        "status": "active"
+      },
+      {
+        "name": "hyperlipidemia",
+        "status": "active"
+      },
+      {
+        "name": "coronary artery disease",
+        "status": "family_history"
+      },
+      {
+        "name": "myocardial infarction",
+        "status": "family_history"
+      }
+    ],
+    "procedures": [
+      {
+        "name": "electrocardiogram",
+        "timing": "six months ago",
+        "status": "completed"
+      },
+      {
+        "name": "echocardiogram",
+        "timing": "six months ago",
+        "status": "completed"
+      },
+      {
+        "name": "complete blood count",
+        "timing": null,
+        "status": "ordered"
+      },
+      {
+        "name": "comprehensive metabolic panel",
+        "timing": null,
+        "status": "ordered"
+      },
+      {
+        "name": "lipid profile",
+        "timing": null,
+        "status": "ordered"
+      },
+      {
+        "name": "Hemoglobin A1c Test",
+        "timing": null,
+        "status": "ordered"
+      },
+      {
+        "name": "electrocardiogram",
+        "timing": null,
+        "status": "ordered"
+      },
+      {
+        "name": "stress test",
+        "timing": null,
+        "status": "planned"
+      },
+      {
+        "name": "Coronary Artery Bypass Graft",
+        "timing": "two years ago",
+        "status": "completed"
+      }
+    ],
+    "symptoms": [
+      {
+        "name": "chest discomfort",
+        "duration": "3-4 weeks",
+        "severity": null
+      },
+      {
+        "name": "shortness of breath",
+        "duration": "3-4 weeks",
+        "severity": null
+      },
+      {
+        "name": "dizziness",
+        "duration": "3-4 weeks",
+        "severity": null
+      },
+      {
+        "name": "swelling in legs",
+        "duration": null,
+        "severity": "mild"
+      },
+      {
+        "name": "palpitations",
+        "duration": null,
+        "severity": null
+      }
+    ],
+    "allergies": [
+      {
+        "allergen": "penicillin",
+        "reaction": "rash and facial swelling"
+      }
+    ],
+    "vitals": [],
+    "assessment_items": [
+      {
+        "text": "evaluate possible ischemic heart disease given risk factors"
+      }
+    ],
+    "plan_items": [
+      {
+        "text": "review test results"
+      },
+      {
+        "text": "adjust treatment plan accordingly"
+      },
+      {
+        "text": "schedule a stress test depending on the results"
+      }
+    ]
+  },
+  "soap_note": {
+    "subjective": "The patient reports experiencing chest discomfort, shortness of breath, dizziness, swelling in legs, and palpitations. The chest discomfort, shortness of breath, and dizziness have been ongoing for 3-4 weeks. The swelling in legs is described as mild.",
+    "objective": "The patient's current medications include Metformin 500 milligrams twice daily, Amlodipine Besylate 10 milligrams once daily, Atorvastatin 20 milligrams every night, and hydrochlorothyazide with unknown dosage and frequency. The patient has a history of hypertension, type 2 diabetes mellitus, and hyperlipidemia. Family history includes coronary artery disease and myocardial infarction. Allergies include penicillin, which causes a rash and facial swelling. Recent procedures include an electrocardiogram and echocardiogram completed six months ago. A complete blood count, comprehensive metabolic panel, lipid profile, Hemoglobin A1c Test, and electrocardiogram have been ordered. A stress test is planned. A Coronary Artery Bypass Graft was completed two years ago. No vital signs were documented.",
+    "assessment": "The assessment includes evaluating possible ischemic heart disease given risk factors.",
+    "plan": "The plan includes reviewing test results, adjusting the treatment plan accordingly, and scheduling a stress test depending on the results."
+  },
+  "review_required_items": [
+    {
+      "raw_term": "type 2 diabetes mellitus",
+      "suggested_term": "Type 2 Diabetes",
+      "similarity": 0.9474,
+      "reason": "review_required"
+    },
+    {
+      "raw_term": "hydrochlorothyazide",
+      "suggested_term": "Lisinopril and Hydrochlorothiazide",
+      "similarity": 1.0,
+      "reason": "review_required"
+    },
+    {
+      "raw_term": "stress test",
+      "suggested_term": "Exercise Stress Test",
+      "similarity": 0.8507,
+      "reason": "flagged"
+    }
+  ],
+  "audit_summary": {
+    "total_candidates": 20,
+    "corrected_count": 5,
+    "flagged_count": 1,
+    "review_required_count": 2,
+    "identity_protected_count": 8,
+    "ignored_count": 4,
+    "alias_matched_count": 2
+  },
+  "priority_flags": [
+    "review_required",
+    "low_margin",
+    "flagged",
+    "multiple_corrections",
+    "identity_protection"
+  ],
+  "priority_score": 16,
+  "created_at": "2026-06-20T13:13:33.702868+00:00"
+}

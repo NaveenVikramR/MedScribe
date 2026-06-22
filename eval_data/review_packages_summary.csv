@@ -1,0 +1,3 @@
+case_id,num_corrections,num_review_required_items,total_candidates,corrected_count,flagged_count,review_required_count,identity_protected_count,ignored_count,alias_matched_count,priority_flags,priority_score,created_at
+validation_case_cardiac,5,3,20,5,1,2,8,4,2,review_required|low_margin|flagged|multiple_corrections|identity_protection,16,2026-06-20T13:13:33.702868+00:00
+validation_case_simple_visit,0,0,4,0,0,0,3,1,0,low_margin|identity_protection,5,2026-06-20T13:13:33.712556+00:00

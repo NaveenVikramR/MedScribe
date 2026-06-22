@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-06-20T13:58:20.300571+00:00",
+  "models": {
+    "extractor": "llama-3.3-70b-versatile",
+    "structurer": "llama-3.3-70b-versatile",
+    "generator": "llama-3.3-70b-versatile"
+  },
+  "correction": {
+    "extraction_recall": 1.0,
+    "extraction_precision": 0.7142857142857143,
+    "raw_term_fidelity_rate": NaN,
+    "normalization_accuracy": 1.0,
+    "retrieval_accuracy_at_1": 0.8,
+    "retrieval_recall_at_k": 0.8,
+    "alias_contribution_rate": 0.5,
+    "wrong_auto_correct_rate": 0.0
+  },
+  "soap": {
+    "section_completeness": 0.9285714285714286,
+    "medication_precision": 1.0,
+    "medication_recall": 1.0,
+    "condition_precision": 0.8333333333333334,
+    "condition_recall": 1.0,
+    "hallucination_rate": 0.05555555555555555,
+    "missing_information_rate": 0.04
+  }
+}

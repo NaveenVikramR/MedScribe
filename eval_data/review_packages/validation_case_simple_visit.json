@@ -1,0 +1,68 @@
+{
+  "case_id": "validation_case_simple_visit",
+  "raw_transcript": "Doctor: What brings you in today? Patient: I've had a sore throat and mild fever for two days. Doctor: Any cough or difficulty swallowing? Patient: A little cough, no trouble swallowing. Doctor: Are you allergic to any medications? Patient: No known allergies. Doctor: I'll prescribe Amoxicillin 500 milligrams three times daily for ten days. Rest and fluids are recommended. Patient: Okay, thank you.",
+  "corrected_transcript": "Doctor: What brings you in today? Patient: I've had a sore throat and mild fever for two days. Doctor: Any cough or difficulty swallowing? Patient: A little cough, no trouble swallowing. Doctor: Are you allergic to any medications? Patient: No known allergies. Doctor: I'll prescribe Amoxicillin 500 milligrams three times daily for ten days. Rest and fluids are recommended. Patient: Okay, thank you.",
+  "corrections": [],
+  "structured_output": {
+    "medications": [
+      {
+        "name": "Amoxicillin",
+        "dosage": "500 milligrams",
+        "frequency": "three times daily",
+        "route": null
+      }
+    ],
+    "conditions": [],
+    "procedures": [],
+    "symptoms": [
+      {
+        "name": "sore throat",
+        "duration": "two days",
+        "severity": null
+      },
+      {
+        "name": "mild fever",
+        "duration": "two days",
+        "severity": null
+      },
+      {
+        "name": "cough",
+        "duration": null,
+        "severity": "a little"
+      }
+    ],
+    "allergies": [],
+    "vitals": [],
+    "assessment_items": [],
+    "plan_items": [
+      {
+        "text": "prescribe Amoxicillin"
+      },
+      {
+        "text": "rest and fluids are recommended"
+      }
+    ]
+  },
+  "soap_note": {
+    "subjective": "The patient reports a sore throat for two days, a mild fever for two days, and a cough that is a little severe. The patient is currently taking Amoxicillin 500 milligrams three times daily.",
+    "objective": "Nothing was documented for this section.",
+    "assessment": "Nothing was documented for this section.",
+    "plan": "The plan is to prescribe Amoxicillin and recommend rest and fluids."
+  },
+  "review_required_items": [],
+  "audit_summary": {
+    "total_candidates": 4,
+    "corrected_count": 0,
+    "flagged_count": 0,
+    "review_required_count": 0,
+    "identity_protected_count": 3,
+    "ignored_count": 1,
+    "alias_matched_count": 0
+  },
+  "priority_flags": [
+    "low_margin",
+    "identity_protection"
+  ],
+  "priority_score": 5,
+  "created_at": "2026-06-20T13:13:33.712556+00:00"
+}

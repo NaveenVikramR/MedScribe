@@ -1,0 +1,5002 @@
+[
+  {
+    "id": "MED00001",
+    "term": "Abacavir Sulfate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00002",
+    "term": "Abatacept",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00003",
+    "term": "Abilify",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00004",
+    "term": "Acamprosate Calcium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00005",
+    "term": "Accretropin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00006",
+    "term": "Aceon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00007",
+    "term": "Aci-Jel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00008",
+    "term": "Acthrel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00009",
+    "term": "Actimmune",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00010",
+    "term": "Actisite",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00011",
+    "term": "Acular",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00012",
+    "term": "Acular LS",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00013",
+    "term": "Acuvail",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00014",
+    "term": "Adagen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00015",
+    "term": "Adapalene",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00016",
+    "term": "Adcirca",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00017",
+    "term": "Adefovir Dipivoxil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00018",
+    "term": "Adenoscan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00019",
+    "term": "Adenosine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00020",
+    "term": "Adipex-P",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00021",
+    "term": "AdreView",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00022",
+    "term": "Advair HFA",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00023",
+    "term": "Aerospan HFA",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00024",
+    "term": "Agalsidase Beta",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00025",
+    "term": "Aggrenox",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00026",
+    "term": "Akineton",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00027",
+    "term": "Alamast",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00028",
+    "term": "Albenza",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00029",
+    "term": "Aldactazide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00030",
+    "term": "Aldactone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00031",
+    "term": "Aldoril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00032",
+    "term": "Aldurazyme",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00033",
+    "term": "Alemtuzumab",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00034",
+    "term": "Alglucosidase Alfa",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00035",
+    "term": "Allegra-D",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00036",
+    "term": "Allegra D 24 Hour",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00037",
+    "term": "Alli",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00038",
+    "term": "Aloprim",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00039",
+    "term": "Alora",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00040",
+    "term": "Alphanate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00041",
+    "term": "Altace",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00042",
+    "term": "Altocor",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00043",
+    "term": "Altoprev",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00044",
+    "term": "Alupent",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00045",
+    "term": "Amantadine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00046",
+    "term": "Amerge",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00047",
+    "term": "Amifostine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00048",
+    "term": "Amiloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00049",
+    "term": "Aminosalicylic Acid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00050",
+    "term": "Aminosyn II 8.5%",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00051",
+    "term": "Amlodipine Besylate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00052",
+    "term": "Amoxapine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00053",
+    "term": "Amytal Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00054",
+    "term": "Anabolic steroids",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00055",
+    "term": "Anadrol-50",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00056",
+    "term": "Antithrombin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00057",
+    "term": "Antivenin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00058",
+    "term": "Antivert",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00059",
+    "term": "Aredia",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00060",
+    "term": "Aricept",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00061",
+    "term": "Armodafinil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00062",
+    "term": "Arranon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00063",
+    "term": "Artane",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00064",
+    "term": "Asclera",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00065",
+    "term": "Ascorbic Acid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00066",
+    "term": "Astemizole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00067",
+    "term": "Atacand",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00068",
+    "term": "Atacand HCT",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00069",
+    "term": "Atazanavir Sulfate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00070",
+    "term": "Atomoxetine HCl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00071",
+    "term": "Atridox",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00072",
+    "term": "Atripla",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00073",
+    "term": "Atropen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00074",
+    "term": "Augmentin XR",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00075",
+    "term": "Avage",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00076",
+    "term": "Avandia",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00077",
+    "term": "Avastin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00078",
+    "term": "Avinza",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00079",
+    "term": "Axid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00080",
+    "term": "Azasan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00081",
+    "term": "Azasite",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00082",
+    "term": "Azelaic Acid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00083",
+    "term": "Azelastine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00084",
+    "term": "Azilect",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00085",
+    "term": "Azmacort",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00086",
+    "term": "Balsalazide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00087",
+    "term": "Benazepril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00088",
+    "term": "Benzocaine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00089",
+    "term": "Benzoyl Peroxide Gel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00090",
+    "term": "Benzphetamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00091",
+    "term": "Benztropine Mesylate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00092",
+    "term": "Bepreve",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00093",
+    "term": "Betagan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00094",
+    "term": "Bethanechol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00095",
+    "term": "Betimol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00096",
+    "term": "Betoptic S",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00097",
+    "term": "Bevacizumab",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00098",
+    "term": "BiCNU",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00099",
+    "term": "Biperiden",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00100",
+    "term": "Bismuth Subcitrate Potassium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00101",
+    "term": "Bismuth Subsalicylate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00102",
+    "term": "Blocadren",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00103",
+    "term": "Boniva",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00104",
+    "term": "Bontril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00105",
+    "term": "Boostrix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00106",
+    "term": "Botulinum Toxin Type A",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00107",
+    "term": "Bravelle",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00108",
+    "term": "Brevibloc",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00109",
+    "term": "Bromocriptine Mesylate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00110",
+    "term": "Brovana",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00111",
+    "term": "Budesonide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00112",
+    "term": "Buprenorphine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00113",
+    "term": "Buspar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00114",
+    "term": "Buspirone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00115",
+    "term": "Busulfan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00116",
+    "term": "Busulfex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00117",
+    "term": "Cabergoline",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00118",
+    "term": "Caduet",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00119",
+    "term": "Calcitonin-Salmon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00120",
+    "term": "Calcium Chloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00121",
+    "term": "Calcium Disodium Versenate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00122",
+    "term": "Calcium Gluconate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00123",
+    "term": "Campral",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00124",
+    "term": "Canasa",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00125",
+    "term": "Cancidas",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00126",
+    "term": "Captopril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00127",
+    "term": "Carac",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00128",
+    "term": "Carbatrol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00129",
+    "term": "Cardiolite",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00130",
+    "term": "Carisoprodol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00131",
+    "term": "Carmustine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00132",
+    "term": "Carvedilol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00133",
+    "term": "Casodex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00134",
+    "term": "Caspofungin Acetate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00135",
+    "term": "Cataflam",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00136",
+    "term": "Catapres",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00137",
+    "term": "Catapres-TTS",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00138",
+    "term": "Caverject",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00139",
+    "term": "Cedax",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00140",
+    "term": "Cefditoren Pivoxil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00141",
+    "term": "Cefixime",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00142",
+    "term": "Cefizox",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00143",
+    "term": "Cefotetan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00144",
+    "term": "Ceftazidime",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00145",
+    "term": "Ceftibuten",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00146",
+    "term": "Ceftin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00147",
+    "term": "Cefzil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00148",
+    "term": "Celestone Soluspan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00149",
+    "term": "Celexa",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00150",
+    "term": "CellCept",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00151",
+    "term": "Cellulose",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00152",
+    "term": "Celontin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00153",
+    "term": "Cephalexin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00154",
+    "term": "Cerebyx",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00155",
+    "term": "Ceretec",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00156",
+    "term": "Cerubidine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00157",
+    "term": "Cerumenex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00158",
+    "term": "Cervidil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00159",
+    "term": "Cetirizine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00160",
+    "term": "Cetraxal",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00161",
+    "term": "Cetrotide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00162",
+    "term": "Cetuximab",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00163",
+    "term": "Chantix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00164",
+    "term": "Chibroxin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00165",
+    "term": "Chlorambucil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00166",
+    "term": "Chloramphenicol Sodium Succinate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00167",
+    "term": "Chloroprocaine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00168",
+    "term": "Chlorpheniramine Maleate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00169",
+    "term": "Chlorpromazine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00170",
+    "term": "Chlorpropamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00171",
+    "term": "Chlorthalidone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00172",
+    "term": "Cholera Vaccine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00173",
+    "term": "Chorionic Gonadotropin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00174",
+    "term": "Ciclopirox Gel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00175",
+    "term": "Cilostazol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00176",
+    "term": "Cinobac",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00177",
+    "term": "Cipro",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00178",
+    "term": "Cipro XR",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00179",
+    "term": "Cisapride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00180",
+    "term": "Clarinex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00181",
+    "term": "Clarithromycin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00182",
+    "term": "Claritin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00183",
+    "term": "Cleocin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00184",
+    "term": "Cleviprex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00185",
+    "term": "Climara Pro",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00186",
+    "term": "Clinoril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00187",
+    "term": "Clobetasol Propionate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00188",
+    "term": "Clocortolone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00189",
+    "term": "Clofarabine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00190",
+    "term": "Clonidine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00191",
+    "term": "Clorazepate Dipotassium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00192",
+    "term": "Clorpres",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00193",
+    "term": "Clotrimazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00194",
+    "term": "Cocaine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00195",
+    "term": "Codeine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00196",
+    "term": "Cognex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00197",
+    "term": "Colazal",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00198",
+    "term": "Colchicine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00199",
+    "term": "Colcrys",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00200",
+    "term": "Colesevelam Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00201",
+    "term": "Combivir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00202",
+    "term": "Conjugated Estrogens",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00203",
+    "term": "Copaxone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00204",
+    "term": "Corgard",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00205",
+    "term": "Cosmegen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00206",
+    "term": "Coumadin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00207",
+    "term": "Crolom",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00208",
+    "term": "Cromolyn Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00209",
+    "term": "Cubicin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00210",
+    "term": "Curosurf",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00211",
+    "term": "Cuvposa",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00212",
+    "term": "Cyanocobalamin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00213",
+    "term": "Cyclobenzaprine Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00214",
+    "term": "Cyclophosphamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00215",
+    "term": "Cyclosporine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00216",
+    "term": "Cylert",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00217",
+    "term": "Cymbalta",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00218",
+    "term": "Cyproheptadine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00219",
+    "term": "Cystadane",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00220",
+    "term": "Cytogam",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00221",
+    "term": "Cytomel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00222",
+    "term": "Dacarbazine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00223",
+    "term": "Daraprim",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00224",
+    "term": "Darvocet-N",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00225",
+    "term": "Darvon Compound",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00226",
+    "term": "Dasatinib",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00227",
+    "term": "Daunorubicin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00228",
+    "term": "Daypro",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00229",
+    "term": "Daypro Alta",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00230",
+    "term": "DDAVP Nasal Spray",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00231",
+    "term": "Demadex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00232",
+    "term": "Demeclocycline HCl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00233",
+    "term": "Demser",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00234",
+    "term": "Depacon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00235",
+    "term": "DepoDur",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00236",
+    "term": "Desferal",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00237",
+    "term": "Desogen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00238",
+    "term": "Desonate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00239",
+    "term": "DesOwen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00240",
+    "term": "Detrol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00241",
+    "term": "Detrol LA",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00242",
+    "term": "Dexlansoprazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00243",
+    "term": "Dexmethylphenidate Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00244",
+    "term": "Dexrazoxane",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00245",
+    "term": "Diamox Sequels",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00246",
+    "term": "Dicyclomine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00247",
+    "term": "Didanosine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00248",
+    "term": "Diethylpropion",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00249",
+    "term": "Differin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00250",
+    "term": "Diflucan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00251",
+    "term": "Digoxin Immune Fab",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00252",
+    "term": "Diovan HCT",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00253",
+    "term": "Diphenhydramine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00254",
+    "term": "Diphtheria-Tetanus Vaccine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00255",
+    "term": "Diprolene AF",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00256",
+    "term": "Dipyridamole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00257",
+    "term": "Ditropan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00258",
+    "term": "Dobutamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00259",
+    "term": "Dofetilide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00260",
+    "term": "Dolophine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00261",
+    "term": "Donepezil Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00262",
+    "term": "Dopamine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00263",
+    "term": "Dopar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00264",
+    "term": "Dopram",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00265",
+    "term": "Doral",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00266",
+    "term": "Doryx",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00267",
+    "term": "Dorzolamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00268",
+    "term": "Dovonex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00269",
+    "term": "Doxacurium Chloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00270",
+    "term": "Doxapram",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00271",
+    "term": "Doxazosin Mesylate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00272",
+    "term": "Doxepin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00273",
+    "term": "Doxercalciferol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00274",
+    "term": "Doxil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00275",
+    "term": "Doxycycline",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00276",
+    "term": "Doxycycline Hyclate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00277",
+    "term": "Drisdol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00278",
+    "term": "Dronabinol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00279",
+    "term": "Drospirenone and Estradiol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00280",
+    "term": "Duetact",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00281",
+    "term": "Duraclon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00282",
+    "term": "Dynacirc",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00283",
+    "term": "Dynacirc CR",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00284",
+    "term": "Dynapen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00285",
+    "term": "Dyphylline",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00286",
+    "term": "Econazole Nitrate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00287",
+    "term": "Edrophonium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00288",
+    "term": "Efavirenz",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00289",
+    "term": "Elaprase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00290",
+    "term": "Elavil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00291",
+    "term": "Eletriptan hydrobromide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00292",
+    "term": "Eligard",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00293",
+    "term": "Ellence",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00294",
+    "term": "Elmiron",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00295",
+    "term": "Elspar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00296",
+    "term": "Emadine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00297",
+    "term": "Emcyt",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00298",
+    "term": "Emedastine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00299",
+    "term": "Empirin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00300",
+    "term": "Emsam",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00301",
+    "term": "Emtricitabine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00302",
+    "term": "Emtriva",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00303",
+    "term": "Endocet",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00304",
+    "term": "Endometrin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00305",
+    "term": "Enflurane",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00306",
+    "term": "Engerix-B",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00307",
+    "term": "Entereg",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00308",
+    "term": "Eovist",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00309",
+    "term": "Epinephrine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00310",
+    "term": "Epipen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00311",
+    "term": "Epirubicin hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00312",
+    "term": "Epivir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00313",
+    "term": "Equetro",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00314",
+    "term": "Eraxis",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00315",
+    "term": "Erbitux",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00316",
+    "term": "Ergocalciferol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00317",
+    "term": "Erlotinib",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00318",
+    "term": "Erythrocin Stearate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00319",
+    "term": "Esomeprazole Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00320",
+    "term": "Essential Amino Acids",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00321",
+    "term": "Estrace",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00322",
+    "term": "Estradiol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00323",
+    "term": "Estradiol Acetate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00324",
+    "term": "Estradiol valerate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00325",
+    "term": "Estratest",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00326",
+    "term": "Estropipate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00327",
+    "term": "Eszopiclone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00328",
+    "term": "Etanercept",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00329",
+    "term": "Ethacrynic Acid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00330",
+    "term": "Ethambutol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00331",
+    "term": "Ethinyl Estradiol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00332",
+    "term": "Ethiodol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00333",
+    "term": "Ethosuximide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00334",
+    "term": "Etidocaine HCl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00335",
+    "term": "Etidronate Disodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00336",
+    "term": "Etopophos",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00337",
+    "term": "Etrafon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00338",
+    "term": "Eulexin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00339",
+    "term": "Evista",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00340",
+    "term": "Evoxac",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00341",
+    "term": "Exelderm",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00342",
+    "term": "Exjade",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00343",
+    "term": "Extavia",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00344",
+    "term": "Factor IX Complex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00345",
+    "term": "Factrel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00346",
+    "term": "Famciclovir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00347",
+    "term": "Famotidine Injection",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00348",
+    "term": "Famvir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00349",
+    "term": "Fansidar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00350",
+    "term": "Febuxostat",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00351",
+    "term": "Feridex I.V.",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00352",
+    "term": "Fesoterodine Fumarate Extended",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00353",
+    "term": "Finacea",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00354",
+    "term": "Flector",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00355",
+    "term": "Flonase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00356",
+    "term": "Florinef",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00357",
+    "term": "Floxuridine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00358",
+    "term": "Fluconazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00359",
+    "term": "Flucytosine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00360",
+    "term": "Fludara",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00361",
+    "term": "Fludarabine Phosphate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00362",
+    "term": "Fludrocortisone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00363",
+    "term": "Flumazenil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00364",
+    "term": "FluMist",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00365",
+    "term": "Fluocinolone Acetonide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00366",
+    "term": "Fluoroplex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00367",
+    "term": "Fluorouracil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00368",
+    "term": "Fluoxetine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00369",
+    "term": "Flurbiprofen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00370",
+    "term": "Fluress",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00371",
+    "term": "Fluticasone Propionate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00372",
+    "term": "Fluvirin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00373",
+    "term": "FML",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00374",
+    "term": "Folic Acid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00375",
+    "term": "Follitropin Alfa",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00376",
+    "term": "Follitropin Beta",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00377",
+    "term": "Fomepizole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00378",
+    "term": "Foradil Aerolizer",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00379",
+    "term": "Foradil Certihaler",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00380",
+    "term": "Forane",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00381",
+    "term": "Fosamax Plus D",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00382",
+    "term": "Fosamprenavir Calcium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00383",
+    "term": "Foscavir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00384",
+    "term": "Fosphenytoin Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00385",
+    "term": "Fragmin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00386",
+    "term": "Frovatriptan Succinate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00387",
+    "term": "Fulvestrant",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00388",
+    "term": "Fungizone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00389",
+    "term": "Furadantin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00390",
+    "term": "Furosemide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00391",
+    "term": "Furoxone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00392",
+    "term": "Fuzeon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00393",
+    "term": "Gabitril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00394",
+    "term": "Gadobenate Dimeglumine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00395",
+    "term": "Gadofosveset Trisodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00396",
+    "term": "Galsulfase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00397",
+    "term": "Gamunex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00398",
+    "term": "Geocillin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00399",
+    "term": "Geodon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00400",
+    "term": "Gleevec",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00401",
+    "term": "Glucophage XR",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00402",
+    "term": "Glucovance",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00403",
+    "term": "Glyburide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00404",
+    "term": "Glycopyrrolate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00405",
+    "term": "Glynase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00406",
+    "term": "Glyset",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00407",
+    "term": "Gold Sodium Thiomalate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00408",
+    "term": "Gonadorelin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00409",
+    "term": "Gonal-F",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00410",
+    "term": "Gonal-f RFF",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00411",
+    "term": "Grifulvin V",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00412",
+    "term": "Griseofulvin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00413",
+    "term": "Guanethidine Monosulfate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00414",
+    "term": "Gynazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00415",
+    "term": "Haemophilus b Conjugate Vaccine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00416",
+    "term": "Halcinonide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00417",
+    "term": "Haldol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00418",
+    "term": "Halobetasol Propionate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00419",
+    "term": "Haloperidol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00420",
+    "term": "Healon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00421",
+    "term": "HepaGam B",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00422",
+    "term": "Heparin Lock Flush",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00423",
+    "term": "HepatAmine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00424",
+    "term": "Hepatitis A Vaccine, Inactivated",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00425",
+    "term": "Hepatitis B Immune Globulin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00426",
+    "term": "Hepflush-10",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00427",
+    "term": "Herceptin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00428",
+    "term": "Hexachlorophene",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00429",
+    "term": "HibTITER",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00430",
+    "term": "Hivid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00431",
+    "term": "Human Secretin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00432",
+    "term": "Humira",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00433",
+    "term": "Humulin N",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00434",
+    "term": "Hyalgan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00435",
+    "term": "Hydrocodone Bitartrate and Acetaminophen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00436",
+    "term": "Hydroxyethyl Starch",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00437",
+    "term": "Hylenex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00438",
+    "term": "Hyoscyamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00439",
+    "term": "Hytrin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00440",
+    "term": "Ibuprofen Lysine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00441",
+    "term": "Idamycin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00442",
+    "term": "Idamycin PFS",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00443",
+    "term": "Ifosfamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00444",
+    "term": "Iloperidone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00445",
+    "term": "Imipramine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00446",
+    "term": "Imiquimod",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00447",
+    "term": "Imitrex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00448",
+    "term": "Immune Globulin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00449",
+    "term": "Immune Globulin Intravenous",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00450",
+    "term": "Implanon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00451",
+    "term": "Inderal LA",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00452",
+    "term": "Indigo Carmine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00453",
+    "term": "InnoPran XL",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00454",
+    "term": "Insulin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00455",
+    "term": "Insulin Aspart",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00456",
+    "term": "Intelence",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00457",
+    "term": "Intralipid 20%",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00458",
+    "term": "Intuniv",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00459",
+    "term": "Invanz",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00460",
+    "term": "Invega",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00461",
+    "term": "Inversine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00462",
+    "term": "Ionamin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00463",
+    "term": "Irinotecan Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00464",
+    "term": "Isentress",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00465",
+    "term": "Ismo",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00466",
+    "term": "Isocarboxazid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00467",
+    "term": "Isoptin SR",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00468",
+    "term": "Isopto Carpine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00469",
+    "term": "Isopto Hyoscine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00470",
+    "term": "Istalol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00471",
+    "term": "Isuprel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00472",
+    "term": "Ixempra",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00473",
+    "term": "Jalyn",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00474",
+    "term": "Janumet",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00475",
+    "term": "Je-Vax",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00476",
+    "term": "K-LOR",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00477",
+    "term": "Kaletra",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00478",
+    "term": "Kariva",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00479",
+    "term": "Kenalog",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00480",
+    "term": "Kinlytic",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00481",
+    "term": "Klonopin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00482",
+    "term": "Kuvan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00483",
+    "term": "Kytril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00484",
+    "term": "Labetalol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00485",
+    "term": "lacosamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00486",
+    "term": "Lamisil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00487",
+    "term": "Lamivudine / Zidovudine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00488",
+    "term": "Latanoprost",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00489",
+    "term": "Letairis",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00490",
+    "term": "Letrozole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00491",
+    "term": "Leuprolide Acetate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00492",
+    "term": "Leustatin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00493",
+    "term": "Levalbuterol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00494",
+    "term": "Levaquin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00495",
+    "term": "Levemir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00496",
+    "term": "Levo-T",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00497",
+    "term": "Levocabastine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00498",
+    "term": "Levofloxacin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00499",
+    "term": "Levonorgestrel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00500",
+    "term": "Levonorgestrel and Ethinyl Estradiol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00501",
+    "term": "Levonorgestrel Implants",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00502",
+    "term": "Levonorgestrel, Ethinyl Estradiol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00503",
+    "term": "Lexapro",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00504",
+    "term": "Lexiscan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00505",
+    "term": "Lexxel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00506",
+    "term": "Librium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00507",
+    "term": "Lidex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00508",
+    "term": "Lidoderm",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00509",
+    "term": "Linezolid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00510",
+    "term": "Lipofen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00511",
+    "term": "Liposyn II",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00512",
+    "term": "Liraglutide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00513",
+    "term": "Lisinopril and Hydrochlorothiazide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00514",
+    "term": "Locoid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00515",
+    "term": "Lodine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00516",
+    "term": "Loperamide Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00517",
+    "term": "Lopid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00518",
+    "term": "Loprox Gel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00519",
+    "term": "Loracarbef",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00520",
+    "term": "Lortab",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00521",
+    "term": "Lotemax",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00522",
+    "term": "Lotensin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00523",
+    "term": "Lotronex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00524",
+    "term": "Lovenox",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00525",
+    "term": "Loxapine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00526",
+    "term": "Loxitane",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00527",
+    "term": "Lucentis",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00528",
+    "term": "Luvox CR",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00529",
+    "term": "Lybrel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00530",
+    "term": "M-M-R",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00531",
+    "term": "Malarone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00532",
+    "term": "Malathion",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00533",
+    "term": "Mandol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00534",
+    "term": "Mangafodipir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00535",
+    "term": "Maraviroc",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00536",
+    "term": "Marinol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00537",
+    "term": "Maxitrol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00538",
+    "term": "Mecasermin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00539",
+    "term": "Meclofenamate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00540",
+    "term": "Mefloquine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00541",
+    "term": "Melphalan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00542",
+    "term": "Menactra",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00543",
+    "term": "Menest",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00544",
+    "term": "Menotropins",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00545",
+    "term": "Mephobarbital",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00546",
+    "term": "Mequinol and Tretinoin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00547",
+    "term": "Meropenem",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00548",
+    "term": "Merrem I.V.",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00549",
+    "term": "Mesalamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00550",
+    "term": "Mesna",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00551",
+    "term": "Mestinon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00552",
+    "term": "Metadate ER",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00553",
+    "term": "Metaglip",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00554",
+    "term": "Metaproterenol Sulfate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00555",
+    "term": "Metaxalone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00556",
+    "term": "Metformin Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00557",
+    "term": "Methadone Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00558",
+    "term": "Methadose Oral Concentrate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00559",
+    "term": "Methazolamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00560",
+    "term": "Methenamine Hippurate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00561",
+    "term": "Methergine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00562",
+    "term": "Methohexital Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00563",
+    "term": "Methyclothiazide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00564",
+    "term": "Methyldopa",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00565",
+    "term": "Methylene Blue",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00566",
+    "term": "Methylergonovine Maleate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00567",
+    "term": "Methylin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00568",
+    "term": "Methyltestosterone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00569",
+    "term": "Metipranolol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00570",
+    "term": "Metoclopramide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00571",
+    "term": "Metoprolol Tartrate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00572",
+    "term": "MetroLotion",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00573",
+    "term": "Metyrapone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00574",
+    "term": "Metyrosine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00575",
+    "term": "Miacalcin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00576",
+    "term": "Micro-K",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00577",
+    "term": "Micronase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00578",
+    "term": "Micronized Glyburide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00579",
+    "term": "Midazolam",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00580",
+    "term": "Midodrine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00581",
+    "term": "Milrinone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00582",
+    "term": "Minocin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00583",
+    "term": "Minocycline",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00584",
+    "term": "Minoxidil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00585",
+    "term": "Miochol-E",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00586",
+    "term": "Miostat",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00587",
+    "term": "Mitomycin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00588",
+    "term": "Mobic",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00589",
+    "term": "Modafinil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00590",
+    "term": "Monistat",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00591",
+    "term": "Monistat-Derm",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00592",
+    "term": "Morrhuate Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00593",
+    "term": "Motrin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00594",
+    "term": "Moxatag",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00595",
+    "term": "Mozobil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00596",
+    "term": "Multaq",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00597",
+    "term": "Multi Vitamin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00598",
+    "term": "Multihance",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00599",
+    "term": "Mustargen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00600",
+    "term": "Mutamycin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00601",
+    "term": "Myambutol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00602",
+    "term": "Mycamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00603",
+    "term": "Mycelex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00604",
+    "term": "Mycophenolic Acid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00605",
+    "term": "Myfortic",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00606",
+    "term": "Mykrox",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00607",
+    "term": "Myobloc",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00608",
+    "term": "Myochrysine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00609",
+    "term": "Nafcillin Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00610",
+    "term": "Naftifine Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00611",
+    "term": "Nalmefene Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00612",
+    "term": "Naltrexone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00613",
+    "term": "Naproxen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00614",
+    "term": "Nascobal",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00615",
+    "term": "Natazia",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00616",
+    "term": "Natrecor",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00617",
+    "term": "Navelbine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00618",
+    "term": "Nebcin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00619",
+    "term": "Nebivolol Tablets",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00620",
+    "term": "Nedocromil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00621",
+    "term": "Nelarabine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00622",
+    "term": "Nelfinavir Mesylate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00623",
+    "term": "NeoProfen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00624",
+    "term": "Neostigmine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00625",
+    "term": "Nephramine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00626",
+    "term": "Nesacaine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00627",
+    "term": "Neulasta",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00628",
+    "term": "Nexavar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00629",
+    "term": "Niaspan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00630",
+    "term": "Nicotrol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00631",
+    "term": "Nicotrol NS",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00632",
+    "term": "Nilandron",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00633",
+    "term": "Nilotinib Capsules",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00634",
+    "term": "Nimbex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00635",
+    "term": "Nimotop",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00636",
+    "term": "Nitroglycerin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00637",
+    "term": "NitroMist",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00638",
+    "term": "Nizatidine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00639",
+    "term": "Nizoral",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00640",
+    "term": "Noctec",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00641",
+    "term": "Nor-QD",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00642",
+    "term": "Norethindrone and Ethinyl Estradiol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00643",
+    "term": "Noritate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00644",
+    "term": "Nortriptyline Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00645",
+    "term": "Norvasc",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00646",
+    "term": "NovoLog Mix 70/30",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00647",
+    "term": "Novoseven",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00648",
+    "term": "Numorphan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00649",
+    "term": "Nutropin AQ",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00650",
+    "term": "Nutropin Depot",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00651",
+    "term": "Nydrazid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00652",
+    "term": "Omeprazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00653",
+    "term": "Omnaris",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00654",
+    "term": "Opana",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00655",
+    "term": "Opticrom",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00656",
+    "term": "OptiMARK",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00657",
+    "term": "Optipranolol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00658",
+    "term": "Oracea",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00659",
+    "term": "Oraqix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00660",
+    "term": "Orfadin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00661",
+    "term": "Orlaam",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00662",
+    "term": "Orlistat",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00663",
+    "term": "Orudis",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00664",
+    "term": "Ovcon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00665",
+    "term": "Ovide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00666",
+    "term": "Oxandrolone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00667",
+    "term": "Oxaprozin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00668",
+    "term": "Oxistat",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00669",
+    "term": "Oxsoralen-Ultra",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00670",
+    "term": "Oxycodone HCl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00671",
+    "term": "Oxycodone Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00672",
+    "term": "Oxycontin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00673",
+    "term": "Oxymetholone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00674",
+    "term": "Oxymorphone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00675",
+    "term": "Oxytetracycline",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00676",
+    "term": "Paclitaxel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00677",
+    "term": "Palifermin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00678",
+    "term": "Paliperidone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00679",
+    "term": "Palonosetron hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00680",
+    "term": "Panhematin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00681",
+    "term": "Pantoprazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00682",
+    "term": "Parafon Forte",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00683",
+    "term": "Parnate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00684",
+    "term": "Paser",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00685",
+    "term": "Pataday",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00686",
+    "term": "Pazopanib",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00687",
+    "term": "Pediapred",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00688",
+    "term": "PEG 3350",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00689",
+    "term": "Pegfilgrastim",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00690",
+    "term": "Pemirolast Potassium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00691",
+    "term": "Penciclovir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00692",
+    "term": "Penicillamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00693",
+    "term": "Penlac",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00694",
+    "term": "Pentetate Zinc Trisodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00695",
+    "term": "Pentobarbital",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00696",
+    "term": "Pentoxifylline",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00697",
+    "term": "Perflutren",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00698",
+    "term": "Perindopril Erbumine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00699",
+    "term": "Permax",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00700",
+    "term": "Persantine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00701",
+    "term": "Pfizerpen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00702",
+    "term": "Phenazopyridine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00703",
+    "term": "Phenelzine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00704",
+    "term": "Phenobarbital",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00705",
+    "term": "Phenoxybenzamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00706",
+    "term": "Phenylephrine HCl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00707",
+    "term": "Phenylephrine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00708",
+    "term": "Phenytoin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00709",
+    "term": "Phosphate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00710",
+    "term": "Photofrin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00711",
+    "term": "Pilocarpine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00712",
+    "term": "Pilopine HS",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00713",
+    "term": "Pindolol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00714",
+    "term": "Pipracil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00715",
+    "term": "Piroxicam",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00716",
+    "term": "Plaquenil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00717",
+    "term": "PlasmaLyte A",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00718",
+    "term": "Plavix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00719",
+    "term": "Plenaxis",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00720",
+    "term": "Pletal",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00721",
+    "term": "Pneumovax",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00722",
+    "term": "Podophyllin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00723",
+    "term": "Polidocanol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00724",
+    "term": "Polyethylene Glycol 3350",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00725",
+    "term": "Polythiazide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00726",
+    "term": "Pramipexole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00727",
+    "term": "Pred-G",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00728",
+    "term": "Prednicarbate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00729",
+    "term": "Prednisolone Acetate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00730",
+    "term": "Prednisone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00731",
+    "term": "Prefest",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00732",
+    "term": "Pregnyl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00733",
+    "term": "Premarin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00734",
+    "term": "Prepidil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00735",
+    "term": "Prevpac",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00736",
+    "term": "Priftin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00737",
+    "term": "Primacor",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00738",
+    "term": "Primaquine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00739",
+    "term": "Primidone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00740",
+    "term": "Prinivil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00741",
+    "term": "Prinzide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00742",
+    "term": "Pristiq",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00743",
+    "term": "Procainamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00744",
+    "term": "Procalamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00745",
+    "term": "Prochlorperazine Maleate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00746",
+    "term": "ProHance",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00747",
+    "term": "Proleukin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00748",
+    "term": "Prolixin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00749",
+    "term": "Promethazine HCl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00750",
+    "term": "Promethazine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00751",
+    "term": "Prometrium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00752",
+    "term": "Propecia",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00753",
+    "term": "Proquin XR",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00754",
+    "term": "Prostin VR Pediatric",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00755",
+    "term": "Protein C Concentrate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00756",
+    "term": "Protopic",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00757",
+    "term": "Protriptyline Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00758",
+    "term": "Proventil HFA",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00759",
+    "term": "Provisc",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00760",
+    "term": "Provocholine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00761",
+    "term": "Pulmicort Flexhaler",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00762",
+    "term": "Pylera",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00763",
+    "term": "Pyrazinamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00764",
+    "term": "Pyridium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00765",
+    "term": "Pyridostigmine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00766",
+    "term": "Qualaquin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00767",
+    "term": "Quazepam",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00768",
+    "term": "Quinidine Sulfate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00769",
+    "term": "Quixin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00770",
+    "term": "Rabies Vaccine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00771",
+    "term": "Raltegravir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00772",
+    "term": "Ranexa",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00773",
+    "term": "Ranitidine Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00774",
+    "term": "Rapamune",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00775",
+    "term": "Rasagiline",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00776",
+    "term": "Raxar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00777",
+    "term": "Rebetol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00778",
+    "term": "Remicade",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00779",
+    "term": "Remifentanil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00780",
+    "term": "Renese",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00781",
+    "term": "ReoPro",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00782",
+    "term": "Rescriptor",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00783",
+    "term": "Rescula",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00784",
+    "term": "Revatio",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00785",
+    "term": "Revex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00786",
+    "term": "Revia",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00787",
+    "term": "Reyataz",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00788",
+    "term": "Rezulin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00789",
+    "term": "Rhinocort Aqua",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00790",
+    "term": "Rhogam Ultra-Filtered Plus",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00791",
+    "term": "RiaSTAP",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00792",
+    "term": "Rifamate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00793",
+    "term": "Riomet",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00794",
+    "term": "Risperidone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00795",
+    "term": "Ritalin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00796",
+    "term": "Rituximab",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00797",
+    "term": "Rivastigmine Tartrate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00798",
+    "term": "Robinul",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00799",
+    "term": "Rosiglitazone Maleate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00800",
+    "term": "Rotarix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00801",
+    "term": "RotaTeq",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00802",
+    "term": "Roxicet",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00803",
+    "term": "Roxicodone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00804",
+    "term": "Ryzolt",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00805",
+    "term": "Sabril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00806",
+    "term": "Sacrosidase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00807",
+    "term": "Samsca",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00808",
+    "term": "Sanctura",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00809",
+    "term": "Santyl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00810",
+    "term": "Saphris",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00811",
+    "term": "Scopolamine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00812",
+    "term": "Seasonale",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00813",
+    "term": "Selegiline Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00814",
+    "term": "Selsun",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00815",
+    "term": "Septra",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00816",
+    "term": "Serax",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00817",
+    "term": "Sertraline Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00818",
+    "term": "Serzone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00819",
+    "term": "Sevoflurane",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00820",
+    "term": "Sibutramine Hydrochloride Monohydrate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00821",
+    "term": "Silenor",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00822",
+    "term": "Simponi",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00823",
+    "term": "Sirolimus",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00824",
+    "term": "Sitagliptin Metformin HCL",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00825",
+    "term": "Slow-K",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00826",
+    "term": "Sodium Bicarbonate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00827",
+    "term": "Sodium ferric gluconate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00828",
+    "term": "Sodium Iodide I 131",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00829",
+    "term": "Sodium Polystyrene Sulfonate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00830",
+    "term": "Sodium Sulfacetamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00831",
+    "term": "Soma Compound",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00832",
+    "term": "Somatrem",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00833",
+    "term": "Somatropin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00834",
+    "term": "Sonata",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00835",
+    "term": "Soriatane",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00836",
+    "term": "Sotradecol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00837",
+    "term": "Spiriva",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00838",
+    "term": "Sporanox",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00839",
+    "term": "Sprix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00840",
+    "term": "Sprycel",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00841",
+    "term": "Stalevo",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00842",
+    "term": "Starlix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00843",
+    "term": "Stavudine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00844",
+    "term": "Streptokinase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00845",
+    "term": "Strontium-89",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00846",
+    "term": "Suboxone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00847",
+    "term": "Succimer",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00848",
+    "term": "Succinylcholine Chloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00849",
+    "term": "Sucralfate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00850",
+    "term": "Sulfamylon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00851",
+    "term": "Sunitinib Malate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00852",
+    "term": "Sutent",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00853",
+    "term": "Synthroid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00854",
+    "term": "Synvisc",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00855",
+    "term": "Syprine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00856",
+    "term": "Tacrolimus",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00857",
+    "term": "Talacen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00858",
+    "term": "Talwin Nx",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00859",
+    "term": "Tamiflu",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00860",
+    "term": "Tamoxifen Citrate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00861",
+    "term": "Tapazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00862",
+    "term": "Targretin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00863",
+    "term": "Tasmar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00864",
+    "term": "Tegretol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00865",
+    "term": "Tekturna HCT",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00866",
+    "term": "Telavancin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00867",
+    "term": "Telbivudine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00868",
+    "term": "Telmisartan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00869",
+    "term": "Temovate Scalp",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00870",
+    "term": "Temozolomide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00871",
+    "term": "Temsirolimus",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00872",
+    "term": "Teniposide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00873",
+    "term": "Terazol 3, Terazol 7",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00874",
+    "term": "Tessalon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00875",
+    "term": "Testolactone",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00876",
+    "term": "Testred",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00877",
+    "term": "Teveten HCT",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00878",
+    "term": "Theracys",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00879",
+    "term": "Thiabendazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00880",
+    "term": "Thiethylperazine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00881",
+    "term": "Thiopental Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00882",
+    "term": "Thioridazine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00883",
+    "term": "Thiothixene Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00884",
+    "term": "Thrombin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00885",
+    "term": "Thyrolar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00886",
+    "term": "Thyrotropin Alfa",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00887",
+    "term": "Tiazac",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00888",
+    "term": "Ticarcillin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00889",
+    "term": "Tinzaparin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00890",
+    "term": "Tirosint",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00891",
+    "term": "Tizanidine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00892",
+    "term": "Tobrex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00893",
+    "term": "Tofranil-PM",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00894",
+    "term": "Tolazamide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00895",
+    "term": "Tolmetin Sodium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00896",
+    "term": "Tonocard",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00897",
+    "term": "Topicort",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00898",
+    "term": "Topiramate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00899",
+    "term": "Topotecan Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00900",
+    "term": "Toradol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00901",
+    "term": "Torsemide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00902",
+    "term": "Toviaz",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00903",
+    "term": "Tramadol Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00904",
+    "term": "Tranxene",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00905",
+    "term": "Trastuzumab",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00906",
+    "term": "Trasylol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00907",
+    "term": "Tretinoin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00908",
+    "term": "Trexall",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00909",
+    "term": "Tri-Sprintec",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00910",
+    "term": "Triamcinolone Acetonide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00911",
+    "term": "Triazolam",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00912",
+    "term": "Tribenzor",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00913",
+    "term": "Trientine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00914",
+    "term": "Trihexyphenidyl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00915",
+    "term": "Trilipix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00916",
+    "term": "Trilisate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00917",
+    "term": "Trimethadione",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00918",
+    "term": "Trimethoprim",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00919",
+    "term": "Trimethoprim and Sulfamethoxazole",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00920",
+    "term": "Trimetrexate Glucuronate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00921",
+    "term": "Trizivir",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00922",
+    "term": "Trovafloxacin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00923",
+    "term": "Trovan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00924",
+    "term": "Trusopt",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00925",
+    "term": "Trypan Blue",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00926",
+    "term": "Tussionex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00927",
+    "term": "Tysabri",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00928",
+    "term": "Tyvaso",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00929",
+    "term": "Uloric",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00930",
+    "term": "Ultiva",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00931",
+    "term": "Ultram",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00932",
+    "term": "Ultrase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00933",
+    "term": "Ultravate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00934",
+    "term": "Unasyn",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00935",
+    "term": "Urex",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00936",
+    "term": "Ursodiol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00937",
+    "term": "Vagistat-1",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00938",
+    "term": "Valacyclovir Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00939",
+    "term": "Valganciclovir Hcl",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00940",
+    "term": "Valium",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00941",
+    "term": "Valproic Acid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00942",
+    "term": "Valsartan and Hydrochlorothiazide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00943",
+    "term": "Vancomycin Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00944",
+    "term": "Vaprisol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00945",
+    "term": "Vasocidin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00946",
+    "term": "Vasotec",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00947",
+    "term": "Vasovist",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00948",
+    "term": "Vectibix",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00949",
+    "term": "Vectical",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00950",
+    "term": "Velosulin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00951",
+    "term": "Veltin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00952",
+    "term": "Venlafaxine Hydrochloride",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00953",
+    "term": "Veramyst",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00954",
+    "term": "Vermox",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00955",
+    "term": "Vesanoid",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00956",
+    "term": "VESIcare",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00957",
+    "term": "Vibramycin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00958",
+    "term": "Vicodin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00959",
+    "term": "Vicodin HP",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00960",
+    "term": "Vicoprofen",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00961",
+    "term": "Victoza",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00962",
+    "term": "Vimovo",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00963",
+    "term": "Vimpat",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00964",
+    "term": "Vinblastine Sulfate",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00965",
+    "term": "Viokase",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00966",
+    "term": "Vioxx",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00967",
+    "term": "Viread",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00968",
+    "term": "VisionBlue",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00969",
+    "term": "Vistide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00970",
+    "term": "Vitamin K1",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00971",
+    "term": "Vivactil",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00972",
+    "term": "Vivelle-Dot",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00973",
+    "term": "Vusion",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00974",
+    "term": "Vytorin",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00975",
+    "term": "Winstrol",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00976",
+    "term": "Xigris",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00977",
+    "term": "Xolair",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00978",
+    "term": "Yellow Fever Vaccine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00979",
+    "term": "Zaditor",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00980",
+    "term": "Zalcitabine",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00981",
+    "term": "Zanosar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00982",
+    "term": "Zelnorm",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00983",
+    "term": "Zemaira",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00984",
+    "term": "Zemplar",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00985",
+    "term": "Zestoretic",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00986",
+    "term": "Zestril",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00987",
+    "term": "Ziconotide",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00988",
+    "term": "Zingo",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00989",
+    "term": "Zmax",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00990",
+    "term": "Zocor",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00991",
+    "term": "Zolinza",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00992",
+    "term": "Zolmitriptan",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00993",
+    "term": "Zonalon",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00994",
+    "term": "Zoster Vaccine Live",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00995",
+    "term": "Zosyn",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00996",
+    "term": "Zyclara",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00997",
+    "term": "Zyflo",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00998",
+    "term": "Zylet",
+    "category": "Medication"
+  },
+  {
+    "id": "MED00999",
+    "term": "Zyloprim",
+    "category": "Medication"
+  },
+  {
+    "id": "MED01000",
+    "term": "Zymaxid",
+    "category": "Medication"
+  }
+]

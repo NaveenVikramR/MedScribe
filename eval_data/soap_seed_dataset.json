@@ -1,0 +1,50 @@
+{
+  "eval_set_version": "2026-06-20-v1",
+  "cases": [
+    {
+      "case_id": "soap_case_0001_cardiac_workup",
+      "corrected_transcript": "Doctor: Good morning. What brings you in today? Patient: Good morning, doctor. For the past three or four weeks I've been experiencing intermittent chest discomfort, especially when climbing stairs or walking uphill. I also get shortness of breath and occasional dizziness. Doctor: Can you describe the chest discomfort? Patient: It's more of a pressure sensation in the center of my chest. Sometimes it radiates toward my left shoulder. It usually lasts about five to ten minutes and improves when I rest. Doctor: Do you have any known medical conditions? Patient: Yes. I was diagnosed with hypertension about eight years ago and Type 2 diabetes mellitus around five years ago. My blood sugar has been somewhat difficult to control recently. Doctor: What medications are you currently taking? Patient: I take Metformin five hundred milligrams twice daily, Amlodipine ten milligrams once daily, and Atorvastatin twenty milligrams every night. I was also prescribed Hydrochlorothiazide last year. Doctor: Have you missed any doses? Patient: I occasionally forget the evening dose of Atorvastatin, maybe once or twice a week. Doctor: Any history of heart disease in your family? Patient: Yes. My father had a myocardial infarction at the age of fifty-four, and my older brother underwent coronary artery bypass grafting two years ago. Doctor: Have you noticed any swelling in your legs, palpitations, or episodes of fainting? Patient: I've noticed mild swelling around my ankles during the evening and occasional palpitations, but I haven't fainted. Doctor: Any allergies to medications? Patient: I'm allergic to Penicillin. I developed a rash and facial swelling when I took it years ago. Doctor: Have you undergone any recent procedures or hospitalizations? Patient: About six months ago I had an electrocardiogram and an echocardiogram. The doctor mentioned possible left ventricular hypertrophy but said further evaluation was needed. Doctor: I'd like to order a complete blood count, a comprehensive metabolic panel, a lipid profile, hemoglobin A1c testing, and another electrocardiogram. Depending on the results, we may also schedule a stress test. Patient: That sounds fine. Doctor: Based on your symptoms and history of hypertension, diabetes mellitus, hyperlipidemia, and family history of coronary artery disease, we need to evaluate possible ischemic heart disease. Patient: Understood, doctor. Doctor: We'll review the test results and adjust your treatment plan accordingly.",
+      "expected_items": [
+        {"section": "medications", "value": "Metformin"},
+        {"section": "medications", "value": "Amlodipine"},
+        {"section": "medications", "value": "Atorvastatin"},
+        {"section": "medications", "value": "Hydrochlorothiazide"},
+        {"section": "conditions", "value": "hypertension"},
+        {"section": "conditions", "value": "diabetes"},
+        {"section": "conditions", "value": "hyperlipidemia"},
+        {"section": "conditions", "value": "myocardial infarction"},
+        {"section": "conditions", "value": "coronary artery"},
+        {"section": "procedures", "value": "electrocardiogram"},
+        {"section": "procedures", "value": "echocardiogram"},
+        {"section": "procedures", "value": "complete blood count"},
+        {"section": "procedures", "value": "comprehensive metabolic panel"},
+        {"section": "procedures", "value": "lipid profile"},
+        {"section": "procedures", "value": "hemoglobin A1c"},
+        {"section": "procedures", "value": "stress test"},
+        {"section": "symptoms", "value": "chest discomfort"},
+        {"section": "symptoms", "value": "shortness of breath"},
+        {"section": "symptoms", "value": "dizziness"},
+        {"section": "symptoms", "value": "swelling"},
+        {"section": "symptoms", "value": "palpitations"},
+        {"section": "allergies", "value": "Penicillin"},
+        {"section": "assessment_items", "value": "ischemic heart disease"},
+        {"section": "plan_items", "value": "complete blood count"},
+        {"section": "plan_items", "value": "stress test"}
+      ],
+      "notes": "Reuses the rich doctor-patient transcript synthesized earlier this session for the audio/transcription demo. Hand-labeled ground truth for SOAP structuring eval."
+    },
+    {
+      "case_id": "soap_case_0002_simple_visit",
+      "corrected_transcript": "Doctor: What brings you in today? Patient: I've had a sore throat and mild fever for two days. Doctor: Any cough or difficulty swallowing? Patient: A little cough, no trouble swallowing. Doctor: Are you allergic to any medications? Patient: No known allergies. Doctor: I'll prescribe Amoxicillin 500 milligrams three times daily for ten days. Rest and fluids are recommended. Patient: Okay, thank you.",
+      "expected_items": [
+        {"section": "medications", "value": "Amoxicillin"},
+        {"section": "symptoms", "value": "sore throat"},
+        {"section": "symptoms", "value": "fever"},
+        {"section": "symptoms", "value": "cough"},
+        {"section": "plan_items", "value": "Amoxicillin"},
+        {"section": "plan_items", "value": "rest"}
+      ],
+      "notes": "Short, simple case deliberately with empty conditions/procedures/allergies/vitals sections, to test that section_completeness does not penalize sections with zero expected items."
+    }
+  ]
+}
