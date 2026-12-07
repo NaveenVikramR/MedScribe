@@ -12,22 +12,9 @@ from typing import Optional
 
 from backend.rag.db import db_cursor, vec_to_pg
 from backend.rag.embed import embed_text
+from backend.rag.match import MedicalMatch  # noqa: F401  (re-exported)
 
 log = logging.getLogger(__name__)
-
-
-class MedicalMatch(dict):
-    """
-    Typed dict shape:
-        id          : str   — original record ID (e.g. "MED00001")
-        term        : str   — medical term
-        category    : str   — "Medication" | "Disease" | "Treatment"
-        similarity  : float — cosine similarity in [0, 1]; higher = more similar
-        matched_via : str   — "canonical_name" | "alias" (which representation
-                      produced this match's similarity score)
-        replacement : str   — optional; text to write when it differs from
-                      `term` (set for ingredient-alias matches)
-    """
 
 
 def term_exists_exact(term: str) -> Optional[MedicalMatch]:

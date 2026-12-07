@@ -7,8 +7,6 @@ import os
 from contextlib import contextmanager
 from typing import Generator
 
-import psycopg2
-import psycopg2.extensions
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -28,7 +26,9 @@ def _build_dsn() -> str:
     )
 
 
-def get_connection() -> psycopg2.extensions.connection:
+def get_connection():
+    import psycopg2  # lazy: the offline backend never touches Postgres
+
     try:
         conn = psycopg2.connect(_build_dsn())
         conn.autocommit = False
@@ -39,7 +39,7 @@ def get_connection() -> psycopg2.extensions.connection:
 
 
 @contextmanager
-def db_cursor(commit: bool = False) -> Generator[psycopg2.extensions.cursor, None, None]:
+def db_cursor(commit: bool = False) -> Generator:
     """Yield a cursor; optionally commit on exit, always close the connection."""
     conn = get_connection()
     try:

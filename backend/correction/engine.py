@@ -15,7 +15,7 @@ from backend.correction.models import (
     ExtractionCandidate,
     ReviewFlag,
 )
-from backend.rag.retrieve import MedicalMatch
+from backend.rag.match import MedicalMatch
 
 log = logging.getLogger(__name__)
 

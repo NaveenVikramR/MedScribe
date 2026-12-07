@@ -11,8 +11,6 @@ from typing import List
 
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
-from sentence_transformers import SentenceTransformer
-
 log = logging.getLogger(__name__)
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
@@ -20,7 +18,10 @@ EMBEDDING_DIM = 384
 
 
 @lru_cache(maxsize=1)
-def get_model() -> SentenceTransformer:
+def get_model():
+    # Imported lazily so the offline backend and the test suite do not need torch.
+    from sentence_transformers import SentenceTransformer
+
     log.info("Loading embedding model '%s'…", MODEL_NAME)
     model = SentenceTransformer(MODEL_NAME)
     log.info("Embedding model ready (dim=%d).", EMBEDDING_DIM)

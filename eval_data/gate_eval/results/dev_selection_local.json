@@ -1,0 +1,321 @@
+{
+  "backend": "local",
+  "rule": "maximise DEV auto_correct_rate subject to upper 95% bootstrap bound of wrong_ac_share <= 3%; ties -> stricter thresholds; if none qualifies -> lowest upper bound",
+  "rule_caveat": "The percentile bootstrap interval of wrong_ac_share is [0, 0] whenever no wrong auto-correction is observed, so the rule cannot reject zero-error configurations. The exact binomial (Clopper-Pearson) interval is reported alongside.",
+  "grid": {
+    "sim": [
+      0.4,
+      0.41,
+      0.42,
+      0.43,
+      0.44,
+      0.45,
+      0.46,
+      0.47,
+      0.48,
+      0.49,
+      0.5,
+      0.51,
+      0.52,
+      0.53,
+      0.54,
+      0.55,
+      0.56,
+      0.57,
+      0.58,
+      0.59,
+      0.6,
+      0.61,
+      0.62,
+      0.63,
+      0.64,
+      0.65,
+      0.66,
+      0.67,
+      0.68,
+      0.69,
+      0.7,
+      0.71,
+      0.72,
+      0.73,
+      0.74,
+      0.75,
+      0.76,
+      0.77,
+      0.78,
+      0.79,
+      0.8,
+      0.81,
+      0.82,
+      0.83,
+      0.84,
+      0.85,
+      0.86,
+      0.87,
+      0.88,
+      0.89,
+      0.9,
+      0.91,
+      0.92,
+      0.93,
+      0.94,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+    ],
+    "conf": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "margin": [
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ]
+  },
+  "n_configs": 12200,
+  "rule_satisfied": true,
+  "configs_satisfying_rule": 3613,
+  "chosen": {
+    "config": {
+      "sim": 0.87,
+      "conf": 0.45,
+      "margin": 0.2,
+      "review": 0.8,
+      "use_alias_replacement": true,
+      "margin_over_distinct_outputs": true
+    },
+    "counts": {
+      "gated": 469.0,
+      "ac": 33.0,
+      "correct": 33.0,
+      "wrong": 0.0,
+      "review": 18.0,
+      "ignored": 418.0,
+      "fixed_correctable": 33.0,
+      "reviewed_correctable": 14.0,
+      "correctable": 191.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.07036247334754797,
+      "wrong_ac_rate": 0.0,
+      "wrong_ac_share": 0.0,
+      "precision": 1.0,
+      "review_rate": 0.03837953091684435,
+      "ignored_rate": 0.8912579957356077,
+      "recall_correctable": 0.17277486910994763,
+      "correctable_left_silent": 0.7539267015706806
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.04935182579328783,
+        0.09474148948530264
+      ],
+      "wrong_ac_rate": [
+        0.0,
+        0.0
+      ],
+      "wrong_ac_share": [
+        0.0,
+        0.0
+      ],
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "review_rate": [
+        0.02301135122858815,
+        0.055684820650444715
+      ],
+      "ignored_rate": [
+        0.8609956180339766,
+        0.9177258494337108
+      ],
+      "recall_correctable": [
+        0.12104355716878402,
+        0.23158043413618792
+      ],
+      "correctable_left_silent": [
+        0.6850674515904093,
+        0.8125
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.0,
+      0.10576281007457927
+    ],
+    "upper95_wrong_ac_share": 0.0
+  },
+  "legacy": {
+    "config": {
+      "sim": 0.9,
+      "conf": 0.7,
+      "margin": 0.05,
+      "review": 0.8,
+      "use_alias_replacement": false,
+      "margin_over_distinct_outputs": false
+    },
+    "counts": {
+      "gated": 469.0,
+      "ac": 29.0,
+      "correct": 29.0,
+      "wrong": 0.0,
+      "review": 22.0,
+      "ignored": 418.0,
+      "fixed_correctable": 29.0,
+      "reviewed_correctable": 18.0,
+      "correctable": 191.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.06183368869936034,
+      "wrong_ac_rate": 0.0,
+      "wrong_ac_share": 0.0,
+      "precision": 1.0,
+      "review_rate": 0.046908315565031986,
+      "ignored_rate": 0.8912579957356077,
+      "recall_correctable": 0.1518324607329843,
+      "correctable_left_silent": 0.7539267015706806
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.04130210789399227,
+        0.0857157800358637
+      ],
+      "wrong_ac_rate": [
+        0.0,
+        0.0
+      ],
+      "wrong_ac_share": [
+        0.0,
+        0.0
+      ],
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "review_rate": [
+        0.0306329011112916,
+        0.06526315789473684
+      ],
+      "ignored_rate": [
+        0.8609956180339766,
+        0.9177258494337108
+      ],
+      "recall_correctable": [
+        0.10203833960768774,
+        0.2095832528491404
+      ],
+      "correctable_left_silent": [
+        0.6850674515904093,
+        0.8125
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.0,
+      0.11944486906950275
+    ]
+  },
+  "legacy_thresholds_fixed_logic": {
+    "config": {
+      "sim": 0.9,
+      "conf": 0.7,
+      "margin": 0.05,
+      "review": 0.8,
+      "use_alias_replacement": true,
+      "margin_over_distinct_outputs": true
+    },
+    "counts": {
+      "gated": 469.0,
+      "ac": 29.0,
+      "correct": 29.0,
+      "wrong": 0.0,
+      "review": 22.0,
+      "ignored": 418.0,
+      "fixed_correctable": 29.0,
+      "reviewed_correctable": 18.0,
+      "correctable": 191.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.06183368869936034,
+      "wrong_ac_rate": 0.0,
+      "wrong_ac_share": 0.0,
+      "precision": 1.0,
+      "review_rate": 0.046908315565031986,
+      "ignored_rate": 0.8912579957356077,
+      "recall_correctable": 0.1518324607329843,
+      "correctable_left_silent": 0.7539267015706806
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.04130210789399227,
+        0.0857157800358637
+      ],
+      "wrong_ac_rate": [
+        0.0,
+        0.0
+      ],
+      "wrong_ac_share": [
+        0.0,
+        0.0
+      ],
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "review_rate": [
+        0.0306329011112916,
+        0.06526315789473684
+      ],
+      "ignored_rate": [
+        0.8609956180339766,
+        0.9177258494337108
+      ],
+      "recall_correctable": [
+        0.10203833960768774,
+        0.2095832528491404
+      ],
+      "correctable_left_silent": [
+        0.6850674515904093,
+        0.8125
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.0,
+      0.11944486906950275
+    ]
+  },
+  "bootstrap": {
+    "n": 2000,
+    "seed": 0,
+    "unit": "case",
+    "interval": "2.5/97.5 percentile"
+  }
+}

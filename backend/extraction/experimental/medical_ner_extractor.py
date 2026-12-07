@@ -18,8 +18,6 @@ the canonical spelling. RAG must do all the work of matching it.
 
 import logging
 
-from transformers import pipeline
-
 from backend.correction.models import ExtractionCandidate
 from backend.extraction.extractor_interface import Extractor
 
@@ -46,6 +44,8 @@ _pipeline_cache: dict | None = None
 def _get_pipeline(model: str):
     global _pipeline_cache
     if _pipeline_cache is None or _pipeline_cache.get("model") != model:
+        from transformers import pipeline  # lazy: heavy optional dependency
+
         log.info("Loading NER model '%s'…", model)
         ner = pipeline(
             "token-classification",
