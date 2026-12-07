@@ -1,0 +1,354 @@
+{
+  "_about": "Hand judgments (by Claude Code during the 2026-12 audit, reviewable) of every distinct edit the legacy 25-case run made to a transcript. Keys are (case_id, raw span, replacement) as extracted by scripts/gate_eval/audit_legacy.py from eval_data/corpus_pipeline_results.json, compared against the TTS script in eval_data/synthetic_clinical_corpus.json.",
+  "categories": {
+    "correct": "fixes an ASR error to what was actually spoken in the TTS script",
+    "acceptable_variant": "right drug, but writes the dictionary's salt form (e.g. 'Besylate', 'Propionate'), which was not spoken",
+    "wrong_content": "changes clinical content: adds an ingredient that was not said, or drops who the fact is about",
+    "rewrite_not_error": "the span was not an ASR error; it was correct speech rewritten into a dictionary heading, losing information"
+  },
+  "edits": [
+    {
+      "case_id": "medication_refill_easy_002",
+      "raw": "torvostat",
+      "replacement": "Atorvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "medication_refill_hard_004",
+      "raw": "Impeglyphlosin",
+      "replacement": "Empagliflozin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "medication_refill_hard_004",
+      "raw": "glipicide",
+      "replacement": "Glipizide",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "diabetes_followup_hard_002",
+      "raw": "citigliptin",
+      "replacement": "Sitagliptin Metformin HCL",
+      "judgment": "wrong_content",
+      "note": "script says Sitagliptin alone; output adds Metformin (combo canonical inserted via ingredient alias)"
+    },
+    {
+      "case_id": "diabetes_followup_hard_002",
+      "raw": "glipicide",
+      "replacement": "Glipizide",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "hypertension_followup_easy_001",
+      "raw": "High pretension",
+      "replacement": "Hypertension",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "hypertension_followup_easy_001",
+      "raw": "low-sardon",
+      "replacement": "Losartan",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "hypertension_followup_hard_002",
+      "raw": "palpitations",
+      "replacement": "Palpitations Overview",
+      "judgment": "rewrite_not_error",
+      "note": "'Palpitations Overview' is a reference-article title in the dictionary, not a clinical term"
+    },
+    {
+      "case_id": "hypertension_followup_hard_002",
+      "raw": "amlodoping",
+      "replacement": "Amlodipine Besylate",
+      "judgment": "acceptable_variant",
+      "note": ""
+    },
+    {
+      "case_id": "hypertension_followup_hard_002",
+      "raw": "rossuvastatin",
+      "replacement": "Rosuvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "cardiology_easy_002",
+      "raw": "swelling in the ankles",
+      "replacement": "Edema",
+      "judgment": "rewrite_not_error",
+      "note": "patient's own words replaced by a diagnosis term"
+    },
+    {
+      "case_id": "cardiology_hard_004",
+      "raw": "swelling in the ankles",
+      "replacement": "Edema",
+      "judgment": "rewrite_not_error",
+      "note": "patient's own words replaced by a diagnosis term"
+    },
+    {
+      "case_id": "cardiology_hard_004",
+      "raw": "Warpheron",
+      "replacement": "Warfarin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "cardiology_hard_004",
+      "raw": "torvostat",
+      "replacement": "Atorvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "respiratory_easy_004",
+      "raw": "Chiotropium",
+      "replacement": "Tiotropium",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "respiratory_hard_002",
+      "raw": "Fluticusone",
+      "replacement": "Fluticasone Propionate",
+      "judgment": "acceptable_variant",
+      "note": ""
+    },
+    {
+      "case_id": "respiratory_hard_002",
+      "raw": "chiotropium",
+      "replacement": "Tiotropium",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "allergy_discussion_easy_004",
+      "raw": "Seasonal allergic rhinitis",
+      "replacement": "Allergic Rhinitis",
+      "judgment": "rewrite_not_error",
+      "note": "drops 'seasonal'"
+    },
+    {
+      "case_id": "allergy_discussion_easy_004",
+      "raw": "Oradidine",
+      "replacement": "Loratadine",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "allergy_discussion_hard_001",
+      "raw": "Seasonal allergic rhinitis",
+      "replacement": "Allergic Rhinitis",
+      "judgment": "rewrite_not_error",
+      "note": "drops 'seasonal'"
+    },
+    {
+      "case_id": "allergy_discussion_hard_001",
+      "raw": "flu to cassone",
+      "replacement": "Fluticasone Propionate",
+      "judgment": "acceptable_variant",
+      "note": ""
+    },
+    {
+      "case_id": "medication_change_easy_001",
+      "raw": "listen-april",
+      "replacement": "Lisinopril and Hydrochlorothiazide",
+      "judgment": "wrong_content",
+      "note": "script says Lisinopril; output adds Hydrochlorothiazide"
+    },
+    {
+      "case_id": "medication_change_easy_001",
+      "raw": "High-pertention",
+      "replacement": "Hypertension",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "medication_change_hard_003",
+      "raw": "listen apparel",
+      "replacement": "Lisinopril and Hydrochlorothiazide",
+      "judgment": "wrong_content",
+      "note": "script says Lisinopril; output adds Hydrochlorothiazide"
+    },
+    {
+      "case_id": "medication_change_hard_003",
+      "raw": "High pretension",
+      "replacement": "Hypertension",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "medication_change_hard_003",
+      "raw": "amlotyping",
+      "replacement": "Amlodipine Besylate",
+      "judgment": "acceptable_variant",
+      "note": ""
+    },
+    {
+      "case_id": "family_history_heavy_easy_001",
+      "raw": "High pretension",
+      "replacement": "Hypertension",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "family_history_heavy_easy_001",
+      "raw": "Motherhead breast cancer",
+      "replacement": "Breast Cancer",
+      "judgment": "wrong_content",
+      "note": "'Mother had breast cancer' (family history) becomes 'Breast Cancer' (reads as the patient's own diagnosis)"
+    },
+    {
+      "case_id": "family_history_heavy_hard_002",
+      "raw": "High pretension",
+      "replacement": "Hypertension",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "family_history_heavy_hard_002",
+      "raw": "list",
+      "replacement": "Lisinopril and Hydrochlorothiazide",
+      "judgment": "wrong_content",
+      "note": "'list in April' -> 'Lisinopril and Hydrochlorothiazide in April'; adds HCTZ and leaves 'in April' garbage"
+    },
+    {
+      "case_id": "family_history_heavy_hard_002",
+      "raw": "a torvastatin",
+      "replacement": "Atorvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_easy_006",
+      "raw": "Clipazide",
+      "replacement": "Glipizide",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_easy_006",
+      "raw": "Rosuva statin",
+      "replacement": "Rosuvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_easy_006",
+      "raw": "A Torvastatin",
+      "replacement": "Atorvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_easy_006",
+      "raw": "Warpher in",
+      "replacement": "Warfarin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_hard_002",
+      "raw": "omeprizol",
+      "replacement": "Omeprazole",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_hard_002",
+      "raw": "a torvostatin",
+      "replacement": "Atorvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_hard_002",
+      "raw": "amlota being",
+      "replacement": "Amlodipine Besylate",
+      "judgment": "acceptable_variant",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_hard_002",
+      "raw": "glipazide",
+      "replacement": "Glipizide",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "elderly_polypharmacy_hard_002",
+      "raw": "rossiovostatin",
+      "replacement": "Rosuvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "asr_stress_001",
+      "raw": "listenaprol",
+      "replacement": "Lisinopril and Hydrochlorothiazide",
+      "judgment": "wrong_content",
+      "note": "script says lisinopril; output adds Hydrochlorothiazide"
+    },
+    {
+      "case_id": "asr_stress_001",
+      "raw": "torvostatinol",
+      "replacement": "Atorvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "asr_stress_005",
+      "raw": "Clonating",
+      "replacement": "Clonidine",
+      "judgment": "correct",
+      "note": "script says Clonidine; the benchmark label expects 'Klonopin' (the intended drug, not inferable from speech)"
+    },
+    {
+      "case_id": "asr_stress_005",
+      "raw": "am low to bean",
+      "replacement": "Amlodipine Besylate",
+      "judgment": "acceptable_variant",
+      "note": ""
+    },
+    {
+      "case_id": "asr_stress_009",
+      "raw": "amlotapene",
+      "replacement": "Amlodipine Besylate",
+      "judgment": "acceptable_variant",
+      "note": ""
+    },
+    {
+      "case_id": "asr_stress_013",
+      "raw": "hydroxysine",
+      "replacement": "Hydroxyzine",
+      "judgment": "correct",
+      "note": "script says hydroxyzine; the benchmark label expects 'hydralazine'"
+    },
+    {
+      "case_id": "asr_stress_013",
+      "raw": "torvostatinol",
+      "replacement": "Atorvastatin",
+      "judgment": "correct",
+      "note": ""
+    },
+    {
+      "case_id": "asr_stress_017",
+      "raw": "Listenapril",
+      "replacement": "Lisinopril and Hydrochlorothiazide",
+      "judgment": "wrong_content",
+      "note": "script says lisinopril; output adds Hydrochlorothiazide"
+    },
+    {
+      "case_id": "asr_stress_017",
+      "raw": "Asperin",
+      "replacement": "Aspirin",
+      "judgment": "correct",
+      "note": ""
+    }
+  ]
+}

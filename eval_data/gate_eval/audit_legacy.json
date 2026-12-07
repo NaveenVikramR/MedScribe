@@ -1,0 +1,445 @@
+{
+  "dictionary": {
+    "records": 6996,
+    "by_category": {
+      "Medication": 1096,
+      "Disease": 4969,
+      "Treatment": 931
+    },
+    "medications_json_records": 1000,
+    "medication_records_in_merged_file": 1096,
+    "merge_py_would_drop": 96,
+    "terms_shared_by_multiple_ids": 927,
+    "ingredient_aliases_pointing_at_combination_products": 19,
+    "db_only_patches_not_in_git": [
+      {
+        "alias": "Sitagliptin",
+        "target": "MED00824",
+        "source": "patch_brand_aliases_and_combos.py"
+      },
+      {
+        "alias": "Prozac",
+        "target": "generic 'fluoxetine' (not in dictionary)",
+        "source": "patch_brand_aliases_and_combos.py"
+      },
+      {
+        "alias": "Inderal",
+        "target": "generic 'propranolol'",
+        "source": "patch_brand_aliases_and_combos.py"
+      },
+      {
+        "alias": "Zyrtec",
+        "target": "generic 'cetirizine'",
+        "source": "patch_brand_aliases_and_combos.py"
+      },
+      {
+        "alias": "NSAIDs",
+        "target": "MED01096",
+        "source": "patch_nsaid_medication_category.py"
+      },
+      {
+        "alias": "NSA IDS",
+        "target": "MED01096",
+        "source": "patch_nsaid_medication_category.py"
+      }
+    ]
+  },
+  "seed_dataset": {
+    "cases": 7,
+    "labeled_terms": 5,
+    "terms_with_problems": 2,
+    "rows": [
+      {
+        "case_id": "case_0001_metformin_word_split",
+        "raw_span": "metform in",
+        "label": "Metformin",
+        "id": "MED00556",
+        "dictionary_term": "Metformin Hcl",
+        "problems": [
+          "label term 'Metformin' != dictionary term 'Metformin Hcl' for MED00556"
+        ]
+      },
+      {
+        "case_id": "case_0002_amlodipine_phonetic",
+        "raw_span": "amlotyping",
+        "label": "Amlodipine Besylate",
+        "id": "MED00051",
+        "dictionary_term": "Amlodipine Besylate",
+        "problems": []
+      },
+      {
+        "case_id": "case_0003_atorvastatin_coverage_gap",
+        "raw_span": "atorva statin",
+        "label": "Atorvastatin",
+        "id": "MED01001",
+        "dictionary_term": "Atorvastatin",
+        "problems": []
+      },
+      {
+        "case_id": "case_0004_hydrochlorothiazide_combo_ingredient",
+        "raw_span": "hydrochlorothyazide",
+        "label": "Lisinopril and Hydrochlorothiazide",
+        "id": "MED00513",
+        "dictionary_term": "Lisinopril and Hydrochlorothiazide",
+        "problems": [
+          "label treats inserting combination product 'Lisinopril and Hydrochlorothiazide' as correct for a single-ingredient mention"
+        ]
+      },
+      {
+        "case_id": "case_0007_deliberate_coverage_gap",
+        "raw_span": "zzyxomab",
+        "label": "Zzyxomab",
+        "id": null,
+        "dictionary_term": null,
+        "problems": []
+      }
+    ]
+  },
+  "draft_eval_cases": {
+    "cases": 7,
+    "status": {
+      "needs_review": 7
+    },
+    "rows": [
+      {
+        "case_id": "draft_case_0004_hydrochlorothiazide_combo_ingredient",
+        "raw_span": "hydrochlorothyazide",
+        "suggested": "Lisinopril and Hydrochlorothiazide",
+        "should_correct": true,
+        "status": "needs_review"
+      },
+      {
+        "case_id": "draft_case_0007_deliberate_coverage_gap",
+        "raw_span": "zzyxomab",
+        "suggested": "Zonalon",
+        "should_correct": false,
+        "status": "needs_review"
+      },
+      {
+        "case_id": "draft_case_0001_metformin_word_split",
+        "raw_span": "metform",
+        "suggested": "Metformin",
+        "should_correct": true,
+        "status": "needs_review"
+      },
+      {
+        "case_id": "draft_case_0002_amlodipine_phonetic",
+        "raw_span": "amlotyping",
+        "suggested": "Amlodipine Besylate",
+        "should_correct": true,
+        "status": "needs_review"
+      },
+      {
+        "case_id": "draft_case_0003_atorvastatin_coverage_gap",
+        "raw_span": "atorva statin",
+        "suggested": "Atorvastatin",
+        "should_correct": true,
+        "status": "needs_review"
+      },
+      {
+        "case_id": "draft_case_0005_true_negative_clean_transcript",
+        "raw_span": "Metformin",
+        "suggested": "Metformin",
+        "should_correct": false,
+        "status": "needs_review"
+      },
+      {
+        "case_id": "draft_case_0006_true_negative_non_medical",
+        "raw_span": "jet lag",
+        "suggested": "Jet Lag",
+        "should_correct": false,
+        "status": "needs_review"
+      }
+    ]
+  },
+  "synthetic_corpus": {
+    "cases": 120,
+    "distinct_labeled_names": 50,
+    "labeled_names_not_in_dictionary_or_generated_aliases": [
+      {
+        "kind": "allergy",
+        "name": "NSAIDs"
+      },
+      {
+        "kind": "allergy",
+        "name": "Sulfa"
+      },
+      {
+        "kind": "allergy",
+        "name": "Sulfa drugs"
+      },
+      {
+        "kind": "condition",
+        "name": "Asthma"
+      },
+      {
+        "kind": "condition",
+        "name": "Seasonal Allergic Rhinitis"
+      },
+      {
+        "kind": "condition",
+        "name": "Type 2 Diabetes Mellitus"
+      },
+      {
+        "kind": "medication",
+        "name": "Fluticasone Nasal Spray"
+      },
+      {
+        "kind": "medication",
+        "name": "Humulin"
+      },
+      {
+        "kind": "medication",
+        "name": "Inderal"
+      },
+      {
+        "kind": "medication",
+        "name": "Metoprolol"
+      },
+      {
+        "kind": "medication",
+        "name": "Prozac"
+      },
+      {
+        "kind": "medication",
+        "name": "Sitagliptin"
+      },
+      {
+        "kind": "medication",
+        "name": "Zyrtec"
+      }
+    ],
+    "medication_labels_not_present_in_the_tts_script": [
+      {
+        "case_id": "asr_stress_001",
+        "label": "Prozac"
+      },
+      {
+        "case_id": "asr_stress_002",
+        "label": "Prozac"
+      },
+      {
+        "case_id": "asr_stress_003",
+        "label": "hydroxychloroquine"
+      },
+      {
+        "case_id": "asr_stress_004",
+        "label": "hydralazine"
+      },
+      {
+        "case_id": "asr_stress_005",
+        "label": "Klonopin"
+      },
+      {
+        "case_id": "asr_stress_006",
+        "label": "metronidazole"
+      },
+      {
+        "case_id": "asr_stress_007",
+        "label": "Humulin"
+      },
+      {
+        "case_id": "asr_stress_008",
+        "label": "Prozac"
+      },
+      {
+        "case_id": "asr_stress_009",
+        "label": "Inderal"
+      },
+      {
+        "case_id": "asr_stress_010",
+        "label": "Celexa"
+      },
+      {
+        "case_id": "asr_stress_011",
+        "label": "Humulin"
+      },
+      {
+        "case_id": "asr_stress_012",
+        "label": "metronidazole"
+      },
+      {
+        "case_id": "asr_stress_013",
+        "label": "hydralazine"
+      },
+      {
+        "case_id": "asr_stress_014",
+        "label": "Zyrtec"
+      },
+      {
+        "case_id": "asr_stress_015",
+        "label": "Klonopin"
+      },
+      {
+        "case_id": "asr_stress_016",
+        "label": "Prozac"
+      },
+      {
+        "case_id": "asr_stress_017",
+        "label": "Zyrtec"
+      },
+      {
+        "case_id": "asr_stress_018",
+        "label": "Inderal"
+      },
+      {
+        "case_id": "asr_stress_019",
+        "label": "Lamisil"
+      },
+      {
+        "case_id": "asr_stress_020",
+        "label": "metronidazole"
+      }
+    ]
+  },
+  "legacy_benchmark": {
+    "cases_in_results_file": 25,
+    "cases_errored_and_excluded": [
+      "hypertension_followup_hard_002"
+    ],
+    "items_scored": 83,
+    "items_counted_successful": 68,
+    "successful_items_whose_name_is_absent_from_corrected_transcript": [
+      {
+        "case_id": "diabetes_followup_easy_003",
+        "name": "Codeine",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "case_id": "cardiology_easy_002",
+        "name": "Rosuvastatin",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "case_id": "cardiology_easy_002",
+        "name": "Codeine",
+        "outcome": "corrected_then_soap_ok"
+      },
+      {
+        "case_id": "allergy_discussion_easy_004",
+        "name": "Seasonal Allergic Rhinitis",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "case_id": "allergy_discussion_hard_001",
+        "name": "Seasonal Allergic Rhinitis",
+        "outcome": "whisper_ok_then_soap_ok"
+      },
+      {
+        "case_id": "allergy_discussion_hard_001",
+        "name": "NSAIDs",
+        "outcome": "corrected_then_soap_ok"
+      }
+    ],
+    "correction_failed_items": 15,
+    "correction_failed_breakdown": [
+      {
+        "case_id": "diabetes_followup_hard_002",
+        "name": "Lisinopril",
+        "reasons": []
+      },
+      {
+        "case_id": "diabetes_followup_hard_002",
+        "name": "Type 2 Diabetes Mellitus",
+        "reasons": [
+          "label term not in committed dictionary (or its generated aliases)"
+        ]
+      },
+      {
+        "case_id": "respiratory_easy_004",
+        "name": "NSAIDs",
+        "reasons": [
+          "label term not in committed dictionary (or its generated aliases)"
+        ]
+      },
+      {
+        "case_id": "allergy_discussion_easy_004",
+        "name": "Codeine",
+        "reasons": []
+      },
+      {
+        "case_id": "allergy_discussion_hard_001",
+        "name": "Cetirizine",
+        "reasons": []
+      },
+      {
+        "case_id": "allergy_discussion_hard_001",
+        "name": "Fluticasone Nasal Spray",
+        "reasons": [
+          "label term not in committed dictionary (or its generated aliases)"
+        ]
+      },
+      {
+        "case_id": "medication_change_easy_001",
+        "name": "Amlodipine",
+        "reasons": []
+      },
+      {
+        "case_id": "medication_change_easy_001",
+        "name": "NSAIDs",
+        "reasons": [
+          "label term not in committed dictionary (or its generated aliases)"
+        ]
+      },
+      {
+        "case_id": "elderly_polypharmacy_hard_002",
+        "name": "Lisinopril",
+        "reasons": []
+      },
+      {
+        "case_id": "elderly_polypharmacy_hard_002",
+        "name": "Sitagliptin",
+        "reasons": [
+          "label term not in committed dictionary (or its generated aliases)"
+        ]
+      },
+      {
+        "case_id": "asr_stress_001",
+        "name": "Prozac",
+        "reasons": [
+          "label names a drug that is not in the TTS script (not recoverable from speech)",
+          "label term not in committed dictionary (or its generated aliases)"
+        ]
+      },
+      {
+        "case_id": "asr_stress_005",
+        "name": "Klonopin",
+        "reasons": [
+          "label names a drug that is not in the TTS script (not recoverable from speech)"
+        ]
+      },
+      {
+        "case_id": "asr_stress_009",
+        "name": "Inderal",
+        "reasons": [
+          "label names a drug that is not in the TTS script (not recoverable from speech)",
+          "label term not in committed dictionary (or its generated aliases)"
+        ]
+      },
+      {
+        "case_id": "asr_stress_013",
+        "name": "hydralazine",
+        "reasons": [
+          "label names a drug that is not in the TTS script (not recoverable from speech)"
+        ]
+      },
+      {
+        "case_id": "asr_stress_017",
+        "name": "Zyrtec",
+        "reasons": [
+          "label names a drug that is not in the TTS script (not recoverable from speech)",
+          "label term not in committed dictionary (or its generated aliases)"
+        ]
+      }
+    ],
+    "distinct_transcript_edits": 46,
+    "edits_without_judgment": [],
+    "edit_judgments": {
+      "correct": 29,
+      "wrong_content": 7,
+      "rewrite_not_error": 4,
+      "acceptable_variant": 6
+    },
+    "edits_inserting_a_combination_product": 6
+  }
+}
