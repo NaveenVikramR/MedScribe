@@ -108,3 +108,13 @@ def test_ablation_variants_disable_gates(dev_sample):
     # removing gates can only add auto-corrections
     assert none["ac"] >= sim_only["ac"] >= full["ac"]
     assert none["review"] == 0
+
+
+def test_item_outcomes_cover_every_item(dev_sample):
+    from backend.gate_eval.scoring import item_outcomes
+    cases, signals = dev_sample
+    items, spurious = item_outcomes(cases, signals, GateConfig(0.87, 0.45, 0.20))
+    assert len(items) == sum(len(c["items"]) for c in cases)
+    assert {o for _, _, o, _ in items} <= {"correct_ac", "wrong_ac", "review", "ignored", "no_change", "not_extracted"}
+    # already-correct dictionary terms are identity-protected or not extracted, never changed
+    assert all(o in ("no_change", "not_extracted") for _, it, o, _ in items if it["label_type"] == "already_correct")

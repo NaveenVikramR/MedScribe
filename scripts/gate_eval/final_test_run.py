@@ -1,0 +1,177 @@
+"""
+The single TEST-set run for the final report.
+
+    python scripts/gate_eval/final_test_run.py --backend local --dry-run-on-dev   # rehearse on DEV, no ledger
+    python scripts/gate_eval/final_test_run.py --backend local                    # the one real run
+
+Uses the thresholds chosen on DEV (results/dev_selection_<backend>.json) and
+the ablation configs re-tuned on DEV (results/dev_ablations_<backend>.json).
+Nothing is tuned here. Every real run is appended to results/test_ledger.json;
+a second run for the same backend is refused unless --force-rerun "<reason>"
+is given, and that reason is recorded in the ledger and must be reported.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from dataclasses import asdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from backend.gate_eval.ablations import summarize_all, table as ablation_table  # noqa: E402
+from backend.gate_eval.scoring import (  # noqa: E402
+    LEGACY, GateConfig, bootstrap_weights, features, item_outcomes, summarize,
+)
+from backend.gate_eval.signals import collect  # noqa: E402
+
+DIR = ROOT / "eval_data" / "gate_eval"
+RES = DIR / "results"
+LEDGER = RES / "test_ledger.json"
+N_BOOT, BOOT_SEED = 2000, 0
+OUTCOMES = ["correct_ac", "wrong_ac", "review", "ignored", "no_change", "not_extracted"]
+
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def git_head() -> str:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def breakdown_table(rows) -> str:
+    by = defaultdict(Counter)
+    for _, it, o, _ in rows:
+        by[it["label_type"]][o] += 1
+    out = ["| label type | items | " + " | ".join(OUTCOMES) + " |", "|---|---|" + "---|" * len(OUTCOMES)]
+    for lt in sorted(by):
+        c = by[lt]
+        out.append(f"| {lt} | {sum(c.values())} | " + " | ".join(str(c[o]) for o in OUTCOMES) + " |")
+    tot = Counter()
+    for c in by.values():
+        tot.update(c)
+    out.append(f"| **all** | {sum(tot.values())} | " + " | ".join(str(tot[o]) for o in OUTCOMES) + " |")
+    return "\n".join(out) + "\n"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--backend", default="local", choices=["local", "production"])
+    ap.add_argument("--dry-run-on-dev", action="store_true")
+    ap.add_argument("--force-rerun", metavar="REASON")
+    args = ap.parse_args()
+
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("validate_labels", ROOT / "scripts/gate_eval/validate_labels.py")
+    vl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vl)
+    errors, _ = vl.validate_all()
+    if errors:
+        sys.exit(f"label validation failed ({len(errors)} errors); refusing to run")
+
+    split = "dev" if args.dry_run_on_dev else "test"
+    ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"runs": []}
+    if split == "test":
+        prior = [r for r in ledger["runs"] if r["backend"] == args.backend]
+        if prior and not args.force_rerun:
+            sys.exit(f"TEST already run for backend={args.backend} at {prior[0]['timestamp']}; refusing. "
+                     "Use --force-rerun '<reason>' only with a documented reason.")
+
+    sel_path = RES / f"dev_selection_{args.backend}.json"
+    abl_path = RES / f"dev_ablations_{args.backend}.json"
+    sel, abl = json.loads(sel_path.read_text()), json.loads(abl_path.read_text())
+    c = sel["chosen"]["config"]
+    chosen = GateConfig(c["sim"], c["conf"], c["margin"])
+    retuned = {n: (GateConfig(**{k: v["config"][k] for k in ("sim", "conf", "margin")}), v["rule_satisfied"])
+               for n, v in abl["retuned_configs"].items()}
+
+    split_path = DIR / f"{split}.json"
+    sig = collect(split_path, args.backend)
+    cases = json.loads(split_path.read_text())["cases"]
+    signals = sig["cases"]
+    if split == "test":
+        (DIR / "signals" / f"test_{args.backend}.json").write_text(json.dumps(sig, indent=1, ensure_ascii=False) + "\n")
+
+    f = features(cases, signals)
+    f_legacy = features(cases, signals, use_alias_replacement=False, margin_over_distinct_outputs=False)
+    w = bootstrap_weights(f.n_cases, N_BOOT, BOOT_SEED)
+    s_chosen = summarize(f, chosen, w)
+    s_legacy = summarize(f_legacy, LEGACY, w)
+    s_legacy_thr = summarize(f, GateConfig(0.90, 0.70, 0.05), w)
+    abl_res = summarize_all(f, f_legacy, w, chosen, retuned)
+    items_chosen, spur_chosen = item_outcomes(cases, signals, chosen)
+    items_legacy, spur_legacy = item_outcomes(cases, signals, LEGACY)
+
+    def wrong_list(items, spur):
+        out = [dict(case_id=cid, raw=it["raw_span"], written=wr, label_type=it["label_type"], gold=it["gold"])
+               for cid, it, o, wr in items if o == "wrong_ac"]
+        out += [dict(case_id=cid, raw=rec["raw_term"], written=wr, label_type="(not a labeled item)", gold=None)
+                for cid, rec, o, wr in spur if o == "wrong_ac"]
+        return out
+
+    dose = [(cid, it, o) for cid, it, o, _ in items_chosen if it["label_type"] == "dose_unit"]
+    result = dict(
+        backend=args.backend, split=split, split_sha256=sha(split_path), git_head=git_head(),
+        dev_selection_sha256=sha(sel_path), dev_ablations_sha256=sha(abl_path),
+        timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        n_cases=len(cases), n_items=sum(len(c["items"]) for c in cases),
+        n_candidates=sum(len(v) for v in signals.values()),
+        chosen=s_chosen, legacy=s_legacy, legacy_thresholds_fixed_logic=s_legacy_thr, ablations=abl_res,
+        wrong_auto_corrections_chosen=wrong_list(items_chosen, spur_chosen),
+        wrong_auto_corrections_legacy=wrong_list(items_legacy, spur_legacy),
+        dose_unit_items=dict(total=len(dose), outcomes=dict(Counter(o for _, _, o in dose))),
+    )
+    tag = f"{split}_{args.backend}" + ("_dryrun" if args.dry_run_on_dev else "")
+    (RES / f"final_{tag}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+
+    import importlib.util as iu
+    sp = iu.spec_from_file_location("sweep", ROOT / "scripts/gate_eval/sweep.py")
+    sweep = iu.module_from_spec(sp)
+    sp.loader.exec_module(sweep)
+    md = [f"# Final run on {split.upper()} ({args.backend} backend)\n",
+          f"Generated by `scripts/gate_eval/final_test_run.py` at {result['timestamp']} (git {result['git_head'][:10]}). "
+          f"{result['n_cases']} cases, {result['n_items']} labeled items, {result['n_candidates']} extracted candidates. "
+          f"Thresholds were fixed on DEV before this run. Brackets: 95% case-level bootstrap ({N_BOOT} resamples).\n",
+          "## Old vs new\n", sweep.table([("legacy (legacy logic + 0.90 / 0.70 / 0.05)", s_legacy),
+                                          ("legacy thresholds, fixed logic", s_legacy_thr),
+                                          ("**new: DEV-chosen thresholds, fixed logic**", s_chosen)]),
+          "\n## Ablations (a): gates removed from the chosen operating point\n", ablation_table(abl_res["at_operating_point"]),
+          "\n## Ablations (b): each gate subset with thresholds re-tuned on DEV\n", ablation_table(abl_res["retuned"]),
+          "\n## Outcome per labeled item, chosen thresholds\n", breakdown_table(items_chosen),
+          "\n## Outcome per labeled item, legacy\n", breakdown_table(items_legacy),
+          f"\nCandidates that match no labeled item: {len(spur_chosen)}; auto-corrected at chosen thresholds: "
+          f"{sum(1 for x in spur_chosen if x[2] == 'wrong_ac')}; legacy: {sum(1 for x in spur_legacy if x[2] == 'wrong_ac')}.\n",
+          f"\nDose/unit errors (8 vs 80, mg vs mcg, missing unit): {len(dose)} items; outcomes {dict(Counter(o for _, _, o in dose))}. "
+          "The term gate has no dose logic, so these pass through unflagged.\n",
+          "\n## Every wrong auto-correction, chosen thresholds\n",
+          "| case | span | written | label type | gold |\n|---|---|---|---|---|\n" +
+          "".join(f"| {x['case_id']} | {x['raw']} | {x['written']} | {x['label_type']} | {x['gold']} |\n"
+                  for x in result["wrong_auto_corrections_chosen"]),
+          "\n## Every wrong auto-correction, legacy\n",
+          "| case | span | written | label type | gold |\n|---|---|---|---|---|\n" +
+          "".join(f"| {x['case_id']} | {x['raw']} | {x['written']} | {x['label_type']} | {x['gold']} |\n"
+                  for x in result["wrong_auto_corrections_legacy"])]
+    (RES / f"final_{tag}.md").write_text("\n".join(md))
+
+    if split == "test":
+        ledger["runs"].append(dict(backend=args.backend, timestamp=result["timestamp"], git_head=result["git_head"],
+                                   test_sha256=result["split_sha256"], chosen=asdict(chosen),
+                                   dev_selection_sha256=result["dev_selection_sha256"],
+                                   forced_rerun_reason=args.force_rerun))
+        LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

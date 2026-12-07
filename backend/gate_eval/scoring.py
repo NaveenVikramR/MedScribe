@@ -250,3 +250,34 @@ def summarize(f: Features, cfg: GateConfig, w: np.ndarray) -> dict:
     cp = clopper_pearson(int(totals["wrong"]), int(totals["ac"]))
     return dict(config=asdict(cfg), counts=totals, rates=point, ci95=ci,
                 wrong_ac_share_clopper_pearson95=[cp[0], cp[1]])
+
+
+# ── Item-level breakdown (faithful engine path) ─────────────────────────────
+
+_PRIORITY = {"wrong_ac": 0, "correct_ac": 1, "review": 2, "ignored": 3, "no_change": 4}
+
+
+def item_outcomes(cases: list[dict], signals: dict, cfg: GateConfig):
+    """
+    Returns (items, spurious): one (case_id, item, outcome, written) per labeled
+    item, where outcome is the worst outcome among candidates linked to it
+    (wrong_ac > correct_ac > review > ignored > no_change) or "not_extracted";
+    and (case_id, rec, outcome, written) for candidates that match no item.
+    """
+    items, spurious = [], []
+    for case in cases:
+        linked: dict[str, tuple[str, str | None]] = {}
+        for rec in signals[case["case_id"]]:
+            action, written = decide(rec, cfg)
+            item = link_item(case, rec)
+            o = outcome(rec, item, action, written)
+            if item is None:
+                spurious.append((case["case_id"], rec, o, written))
+                continue
+            prev = linked.get(item["item_id"])
+            if prev is None or _PRIORITY[o] < _PRIORITY[prev[0]]:
+                linked[item["item_id"]] = (o, written)
+        for it in case["items"]:
+            o, written = linked.get(it["item_id"], ("not_extracted", None))
+            items.append((case["case_id"], it, o, written))
+    return items, spurious
