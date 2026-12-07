@@ -299,6 +299,7 @@
     ],
     "items_scored": 83,
     "items_counted_successful": 68,
+    "reported_success_rate": 0.8192771084337349,
     "successful_items_whose_name_is_absent_from_corrected_transcript": [
       {
         "case_id": "diabetes_followup_easy_003",

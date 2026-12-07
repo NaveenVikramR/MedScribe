@@ -194,6 +194,7 @@ def audit() -> dict:
         "cases_errored_and_excluded": [r["case_id"] for r in results if "item_results" not in r],
         "items_scored": len(items),
         "items_counted_successful": len(success),
+        "reported_success_rate": len(success) / len(items) if items else 0.0,
         "successful_items_whose_name_is_absent_from_corrected_transcript": success_without_name_in_corrected_text,
         "correction_failed_items": len(failures),
         "correction_failed_breakdown": failure_rows,

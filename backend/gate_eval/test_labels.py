@@ -56,3 +56,25 @@ def test_validator_rejects_stale_and_wrong_labels():
 def test_manifest_records_split_sizes():
     m = json.loads((ROOT / "eval_data/gate_eval/split_manifest.json").read_text())
     assert m["dev_cases"] == 120 and m["test_cases"] == 120
+
+
+def test_validator_rejects_out_of_dictionary_gold_with_dictionary_singular():
+    lex = Lexicon(load_records())
+    assert lex.exact("Seizure")
+    item = {"item_id": "t:0", "raw_span": "seizures", "gold": "seizures", "start": 4, "label_type": "out_of_dictionary",
+            "accept": [], "reviewed_non_targets": sorted(validate.containing_terms(lex, "seizures"))}
+    errs = validate.validate_case(lex, _case([item], "had seizures.", "had seizures."))
+    assert any("singular/plural" in e for e in errs)
+
+
+def test_errata_match_only_the_listed_items():
+    errata = validate.load_errata()
+    hit = {"label_type": "out_of_dictionary", "gold": "seizures"}
+    assert validate.erratum_for(hit, errata)["correction"]["label_type"] == "correctable"
+    assert validate.erratum_for({"label_type": "out_of_dictionary", "gold": "seizure"}, errata) is None
+    assert validate.erratum_for({"label_type": "correctable", "gold": "seizures"}, errata) is None
+
+
+def test_every_percentage_in_results_doc_is_generated():
+    check = _load_script("check_results_numbers")
+    assert check.unknown_in(ROOT / "docs" / "RESULTS.md") == []

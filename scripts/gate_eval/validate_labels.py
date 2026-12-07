@@ -14,9 +14,10 @@ Checks:
       correctable            raw_span is NOT a dictionary surface; every accepted
                              output IS a dictionary surface
       already_correct        raw_span IS a dictionary surface (identity case)
-      out_of_dictionary      gold is not a dictionary surface; accept is empty;
-                             every dictionary term containing the gold name was
-                             reviewed and listed as a non-target
+      out_of_dictionary      gold is not a dictionary surface (nor its singular /
+                             plural); accept is empty; every dictionary term
+                             containing the gold name was reviewed and listed
+  Items matching an entry in label_errata.json are reported as known errata.
       lookalike_substitution raw_span is a valid dictionary surface of a
                              DIFFERENT drug than gold; accept is empty
       ambiguous              raw_span is not a dictionary surface; accept is empty
@@ -86,6 +87,10 @@ def validate_case(lex: Lexicon, case: dict) -> list[str]:
             unreviewed = containing_terms(lex, it["gold"]) - set(it.get("reviewed_non_targets", []))
             if unreviewed:
                 errs.append(f"{iid}: dictionary terms containing {it['gold']!r} not reviewed: {sorted(unreviewed)}")
+            g = it["gold"]
+            for v in ([g[:-1]] if g.lower().endswith("s") else []) + [g + "s", g + "es"]:
+                if lex.exact(v):
+                    errs.append(f"{iid}: out_of_dictionary gold {g!r} has a dictionary singular/plural {v!r}")
         elif lt == "lookalike_substitution":
             gold_ids = lex.exact_ids(it["gold"])
             if not raw_ids or (raw_ids & gold_ids):
@@ -109,6 +114,18 @@ def validate_case(lex: Lexicon, case: dict) -> list[str]:
     return errs
 
 
+def load_errata() -> list[dict]:
+    p = DIR / "label_errata.json"
+    return json.loads(p.read_text(encoding="utf-8"))["errata"] if p.exists() else []
+
+
+def erratum_for(item: dict, errata: list[dict]) -> dict | None:
+    for e in errata:
+        if all(item.get(k) == v for k, v in e["match"].items()):
+            return e
+    return None
+
+
 def validate_all() -> tuple[list[str], dict]:
     lex = Lexicon(load_records())
     manifest = json.loads((DIR / "split_manifest.json").read_text(encoding="utf-8"))
@@ -121,9 +138,18 @@ def validate_all() -> tuple[list[str], dict]:
         doc = json.loads(raw)
         ids[split] = {c["case_id"] for c in doc["cases"]}
         n_items = 0
+        errata = load_errata()
+        known = 0
         for c in doc["cases"]:
-            errors += validate_case(lex, c)
+            by_id = {i["item_id"]: i for i in c["items"]}
+            for e in validate_case(lex, c):
+                item = by_id.get(e.split(":")[0])
+                if item is not None and erratum_for(item, errata):
+                    known += 1          # documented in label_errata.json; not a new error
+                else:
+                    errors.append(e)
             n_items += len(c["items"])
+        stats.setdefault("known_errata_hits", {})[split] = known
         stats[split] = {"cases": len(doc["cases"]), "items": n_items}
     if ids["dev"] & ids["test"]:
         errors.append("case ids appear in both DEV and TEST")

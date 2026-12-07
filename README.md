@@ -72,10 +72,43 @@ Each backend subpackage (`correction/`, `rag/`, `soap/`, `coverage/`,
 
 ## Evaluation
 
-The pipeline was stress-tested against a 25-case synthetic benchmark
-spanning ASR corruption, sound-alike drug pairs, and dictionary coverage
-gaps. `scripts/analysis/root_cause_analysis.py` reproduces the fault-tree
-attribution (which pipeline stage — extraction, normalization, retrieval, or
-threshold gating — caused each failure) from the logged audit data, no new
-API calls required. See `docs/TECHNICAL_DEBT.md` for the defects this found
-and fixed.
+**Current results: [`docs/RESULTS.md`](docs/RESULTS.md).** The confidence gate
+was evaluated on a 240-case synthetic corpus split once into DEV and a sealed
+TEST, with thresholds chosen on DEV by a rule fixed in advance and TEST run
+exactly once. In short:
+
+* Those numbers are from the **offline backend** (rule extractor + trigram
+  retriever), not the Groq + MiniLM production stack, which could not be run
+  in the evaluation environment.
+* On TEST the chosen thresholds (0.87 / 0.45 / 0.20) made 34 auto-corrections
+  with 0 wrong. The legacy thresholds made 29 with 0 wrong.
+* Recall is low: about three quarters of garbled terms that had a dictionary
+  target were neither fixed nor flagged.
+* Dose/unit errors are not checked at all.
+
+The older "68 of 83 items" figure is not comparable to these numbers.
+[`docs/AUDIT.md`](docs/AUDIT.md) explains why and lists the weaknesses that
+were found.
+
+```bash
+pip install -r requirements-eval.txt
+python scripts/gate_eval/validate_labels.py
+python scripts/gate_eval/sweep.py --backend local
+python scripts/gate_eval/ablations.py --backend local
+python scripts/gate_eval/check_results_numbers.py
+```
+
+The full reproduction steps are in `docs/RESULTS.md` §8, and the corpus is
+documented in `eval_data/gate_eval/README.md`. The earlier 25-case stress
+benchmark and its fault-tree attribution
+(`scripts/analysis/root_cause_analysis.py`) are kept for history; see
+`docs/TECHNICAL_DEBT.md`.
+
+## Privacy and local-only mode
+
+`MEDSCRIBE_LOCAL_ONLY=1` disables every Groq call and runs correction on the
+offline backend. No note text is written to application logs, and identifiers
+are redacted before any text is sent to Groq.
+**This is not HIPAA compliant and makes no compliance claim.** See
+[`docs/SAFETY.md`](docs/SAFETY.md) for what these controls do and, more
+importantly, what they do not cover. Use synthetic data only.

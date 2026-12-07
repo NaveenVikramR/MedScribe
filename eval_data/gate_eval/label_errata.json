@@ -1,0 +1,12 @@
+{
+  "_about": "Label defects found AFTER the single TEST run (2026-12-07T17:44:41Z). The committed dev.json/test.json are left unchanged (their hashes are part of the record). Primary results use the labels as frozen; scripts/gate_eval/errata_sensitivity.py rescores the same cached signals with these corrections, thresholds unchanged, as a clearly labelled post-hoc analysis.",
+  "errata": [
+    {
+      "match": {"label_type": "out_of_dictionary", "gold": "seizures"},
+      "correction": {"label_type": "correctable", "accept": ["Seizure"]},
+      "found": "2026-12-07, while inspecting the wrong auto-corrections of the similarity-only ablation after the TEST run",
+      "reason": "The dictionary has the singular 'Seizure' (DIS-category). The out-of-dictionary review only searched for the exact word 'seizures', so the singular was missed. Writing 'Seizure' for 'seizures' is an acceptable normalisation, not a wrong correction.",
+      "validator_fix": "validate_labels.py now also checks singular/plural variants of out-of-dictionary names."
+    }
+  ]
+}
