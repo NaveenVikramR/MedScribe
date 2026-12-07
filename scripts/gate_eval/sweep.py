@@ -32,19 +32,17 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from backend.gate_eval.scoring import (  # noqa: E402
-    COUNT_KEYS, LEGACY, GateConfig, bootstrap_weights, features, per_case_counts, rates, summarize,
+    COUNT_KEYS, LEGACY, GateConfig, bootstrap_weights, features, summarize,
 )
+from backend.gate_eval.selection import MAX_UB, RULE, evaluate_grid, select  # noqa: E402
 
 DIR = ROOT / "eval_data" / "gate_eval"
 RES = DIR / "results"
-MAX_UB = 0.03
 N_BOOT = 2000
 BOOT_SEED = 0
 SIM_GRID = np.round(np.arange(0.40, 1.0001, 0.01), 2)
 CONF_GRID = np.round(np.arange(0.0, 0.96, 0.05), 2)
 MARGIN_GRID = np.array([0.0, 0.01, 0.02, 0.03, 0.05, 0.075, 0.10, 0.15, 0.20, 0.30])
-RULE = (f"maximise DEV auto_correct_rate subject to upper 95% bootstrap bound of wrong_ac_share <= {MAX_UB:.0%}; "
-        "ties -> stricter thresholds; if none qualifies -> lowest upper bound")
 
 
 def load_dev(backend: str):
@@ -62,30 +60,9 @@ def grid() -> list[GateConfig]:
 
 def sweep(cases, signals):
     f = features(cases, signals)
-    configs = grid()
-    w = bootstrap_weights(f.n_cases, N_BOOT, BOOT_SEED).astype(np.float32)
-    rows, ubs = [], np.zeros(len(configs))
-    chunk = 500
-    for start in range(0, len(configs), chunk):
-        part = configs[start:start + chunk]
-        pcs = [per_case_counts(f, g) for g in part]
-        wrong = np.stack([p["wrong"] for p in pcs]).astype(np.float32) @ w.T
-        ac = np.stack([p["ac"] for p in pcs]).astype(np.float32) @ w.T
-        share = np.divide(wrong, ac, out=np.zeros_like(wrong), where=ac > 0)
-        ubs[start:start + len(part)] = np.percentile(share, 97.5, axis=1)
-        for g, p in zip(part, pcs):
-            tot = {k: float(p[k].sum()) for k in COUNT_KEYS}
-            rows.append((g, tot, {k: float(v) for k, v in rates(tot).items()}))
-    return f, w.astype(float), rows, ubs
-
-
-def select(rows, ubs):
-    ok = [i for i in range(len(rows)) if ubs[i] <= MAX_UB]
-    if not ok:
-        i = int(np.argmin(ubs))
-        return i, False
-    key = lambda i: (rows[i][2]["auto_correct_rate"], rows[i][0].sim, rows[i][0].conf, rows[i][0].margin)  # noqa: E731
-    return max(ok, key=key), True
+    w = bootstrap_weights(f.n_cases, N_BOOT, BOOT_SEED)
+    rows, ubs = evaluate_grid(f, grid(), w)
+    return f, w, rows, ubs
 
 
 def frontier(rows):

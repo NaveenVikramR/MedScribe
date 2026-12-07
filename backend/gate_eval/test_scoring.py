@@ -93,3 +93,18 @@ def test_clopper_pearson_known_values():
     assert lo == 0 and hi == pytest.approx(0.1058, abs=1e-3)
     lo, hi = clopper_pearson(5, 100)
     assert lo == pytest.approx(0.0164, abs=1e-3) and hi == pytest.approx(0.1128, abs=1e-3)
+
+
+def test_ablation_variants_disable_gates(dev_sample):
+    from backend.gate_eval.ablations import at_operating_point
+    from backend.gate_eval.scoring import bootstrap_weights, summarize
+    cases, signals = dev_sample
+    f = features(cases, signals)
+    w = bootstrap_weights(f.n_cases, 50, 0)
+    variants = dict(at_operating_point(GateConfig(0.87, 0.45, 0.20)))
+    none = summarize(f, variants["no gate (auto-correct every retrieved match)"], w)["counts"]
+    sim_only = summarize(f, variants["similarity only"], w)["counts"]
+    full = summarize(f, variants["similarity + confidence + margin (chosen)"], w)["counts"]
+    # removing gates can only add auto-corrections
+    assert none["ac"] >= sim_only["ac"] >= full["ac"]
+    assert none["review"] == 0
