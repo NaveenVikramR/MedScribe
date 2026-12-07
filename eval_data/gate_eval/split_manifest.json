@@ -1,0 +1,14 @@
+{
+  "corpus_version": "gate-eval-2026-12-v1",
+  "seed": 20261207,
+  "generator": "scripts/gate_eval/generate_corpus.py",
+  "provenance": "fully synthetic; no real patient data; no public clinical text used",
+  "dev_cases": 120,
+  "test_cases": 120,
+  "dev_items": 668,
+  "test_items": 704,
+  "sha256": {
+    "dev.json": "72ce3845de903cf4a8920117d1aec4f02905a837ffda4a43214d20d141226f62",
+    "test.json": "fc5cdca81ab323bff1093b6b93b8d745d2a3a9d2a958206d80b151cc35e42b67"
+  }
+}
