@@ -25,6 +25,8 @@ class MedicalMatch(dict):
         similarity  : float — cosine similarity in [0, 1]; higher = more similar
         matched_via : str   — "canonical_name" | "alias" (which representation
                       produced this match's similarity score)
+        replacement : str   — optional; text to write when it differs from
+                      `term` (set for ingredient-alias matches)
     """
 
 
@@ -137,7 +139,7 @@ def retrieve_medical_terms(
                 WITH candidates AS (
                     (
                         SELECT id, term, category, 1 - (embedding <=> %s::vector) AS similarity,
-                               'canonical_name' AS matched_via
+                               'canonical_name' AS matched_via, term AS surface, NULL::text AS alias_type
                         FROM medical_terms
                         WHERE category = %s
                         ORDER BY embedding <=> %s::vector
@@ -146,7 +148,7 @@ def retrieve_medical_terms(
                     UNION ALL
                     (
                         SELECT mt.id, mt.term, mt.category, 1 - (a.embedding <=> %s::vector) AS similarity,
-                               'alias' AS matched_via
+                               'alias' AS matched_via, a.alias_term AS surface, a.alias_type
                         FROM medical_term_aliases a
                         JOIN medical_terms mt ON mt.id = a.medical_term_id
                         WHERE mt.category = %s
@@ -158,7 +160,7 @@ def retrieve_medical_terms(
                     SELECT *, ROW_NUMBER() OVER (PARTITION BY id ORDER BY similarity DESC) AS rn
                     FROM candidates
                 )
-                SELECT id, term, category, similarity, matched_via
+                SELECT id, term, category, similarity, matched_via, surface, alias_type
                 FROM ranked
                 WHERE rn = 1
                 ORDER BY similarity DESC
@@ -174,7 +176,7 @@ def retrieve_medical_terms(
                 WITH candidates AS (
                     (
                         SELECT id, term, category, 1 - (embedding <=> %s::vector) AS similarity,
-                               'canonical_name' AS matched_via
+                               'canonical_name' AS matched_via, term AS surface, NULL::text AS alias_type
                         FROM medical_terms
                         ORDER BY embedding <=> %s::vector
                         LIMIT %s
@@ -182,7 +184,7 @@ def retrieve_medical_terms(
                     UNION ALL
                     (
                         SELECT mt.id, mt.term, mt.category, 1 - (a.embedding <=> %s::vector) AS similarity,
-                               'alias' AS matched_via
+                               'alias' AS matched_via, a.alias_term AS surface, a.alias_type
                         FROM medical_term_aliases a
                         JOIN medical_terms mt ON mt.id = a.medical_term_id
                         ORDER BY a.embedding <=> %s::vector
@@ -193,7 +195,7 @@ def retrieve_medical_terms(
                     SELECT *, ROW_NUMBER() OVER (PARTITION BY id ORDER BY similarity DESC) AS rn
                     FROM candidates
                 )
-                SELECT id, term, category, similarity, matched_via
+                SELECT id, term, category, similarity, matched_via, surface, alias_type
                 FROM ranked
                 WHERE rn = 1
                 ORDER BY similarity DESC
@@ -209,16 +211,20 @@ def retrieve_medical_terms(
             cur.execute(sql, params)
             rows = cur.fetchall()
 
-    results: list[MedicalMatch] = [
-        MedicalMatch(
+    results: list[MedicalMatch] = []
+    for row in rows:
+        m = MedicalMatch(
             id=row[0],
             term=row[1],
             category=row[2],
             similarity=round(float(row[3]), 4),
             matched_via=row[4],
         )
-        for row in rows
-    ]
+        # An ingredient alias resolves to a combination product; the text to
+        # write is the ingredient, not the combination (docs/AUDIT.md, G4).
+        if len(row) > 6 and row[6] == "ingredient":
+            m["replacement"] = row[5]
+        results.append(m)
 
     if results:
         log.info(

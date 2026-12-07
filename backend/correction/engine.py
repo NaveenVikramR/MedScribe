@@ -32,6 +32,35 @@ def db_category(category: str) -> str | None:
     return _CATEGORY_DB_MAP.get(category.lower())
 
 
+def _out_key(text: str) -> str:
+    return re.sub(r"\s+", " ", text.lower().replace("-", " ")).strip()
+
+
+def replacement_text(match: MedicalMatch, use_alias_replacement: bool = True) -> str:
+    """
+    The text a correction would write. For a match through an ingredient alias
+    this is the ingredient itself, not the combination product's canonical name.
+    """
+    if use_alias_replacement and match.get("replacement"):
+        return match["replacement"]
+    return match["term"]
+
+
+def runner_up(
+    matches: list[MedicalMatch], config: CorrectionConfig
+) -> MedicalMatch | None:
+    """The match the margin is measured against (None if there is no rival)."""
+    if len(matches) < 2:
+        return None
+    if not config.margin_over_distinct_outputs:
+        return matches[1]
+    best_out = _out_key(replacement_text(matches[0], config.use_alias_replacement))
+    for m in matches[1:]:
+        if _out_key(replacement_text(m, config.use_alias_replacement)) != best_out:
+            return m
+    return None
+
+
 def evaluate_candidate(
     candidate: ExtractionCandidate,
     matches: list[MedicalMatch],
@@ -76,13 +105,14 @@ def evaluate_candidate(
 
     best = matches[0]
     sim = best["similarity"]
-    top2 = matches[1] if len(matches) > 1 else None
+    top2 = runner_up(matches, config)
+    out_text = replacement_text(best, config.use_alias_replacement)
     top2_score = top2["similarity"] if top2 else 0.0
     margin = sim - top2_score
 
     base_audit_kwargs = dict(
         raw_term=candidate.raw_term,
-        matched_term=best["term"],
+        matched_term=out_text,
         category=best["category"],
         normalized_term=candidate.normalized_term,
         confidence=conf,
@@ -103,7 +133,7 @@ def evaluate_candidate(
         top2_name = top2["term"] if top2 else "n/a"
         flag = ReviewFlag(
             original_term=candidate.raw_term,
-            suggested_term=best["term"],
+            suggested_term=out_text,
             category=best["category"],
             similarity=sim,
             reason=(
@@ -122,7 +152,7 @@ def evaluate_candidate(
     if would_auto_correct:
         correction = AppliedCorrection(
             original_term=candidate.raw_term,
-            corrected_term=best["term"],
+            corrected_term=out_text,
             category=best["category"],
             similarity=sim,
             term_id=best["id"],
@@ -133,7 +163,7 @@ def evaluate_candidate(
     if sim >= config.auto_correct_threshold and conf < config.confidence_threshold:
         flag = ReviewFlag(
             original_term=candidate.raw_term,
-            suggested_term=best["term"],
+            suggested_term=out_text,
             category=best["category"],
             similarity=sim,
             reason=(
@@ -147,7 +177,7 @@ def evaluate_candidate(
     if sim >= config.review_threshold:
         flag = ReviewFlag(
             original_term=candidate.raw_term,
-            suggested_term=best["term"],
+            suggested_term=out_text,
             category=best["category"],
             similarity=sim,
             reason=(

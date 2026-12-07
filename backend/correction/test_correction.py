@@ -568,3 +568,58 @@ class TestSummarizeActions:
 if __name__ == "__main__":
     import sys
     sys.exit(pytest.main([__file__, "-v"]))
+
+
+# ── Engine: replacement text and margin over distinct outputs (audit G4/G5) ──
+
+class TestIngredientAliasReplacement:
+    def _combo(self, sim=0.97):
+        m = _match("Lisinopril and Hydrochlorothiazide", "Medication", sim, "MED00513")
+        m["replacement"] = "Lisinopril"
+        m["matched_via"] = "alias"
+        return m
+
+    def test_writes_the_ingredient_not_the_combination(self):
+        action, audit, corr, _ = evaluate_candidate(
+            _candidate("lisinoprill", "lisinopril"), [self._combo()], CorrectionConfig()
+        )
+        assert action == "corrected"
+        assert corr.corrected_term == "Lisinopril"
+        assert audit.matched_term == "Lisinopril"
+
+    def test_legacy_flag_reproduces_old_behaviour(self):
+        cfg = CorrectionConfig(use_alias_replacement=False)
+        _, _, corr, _ = evaluate_candidate(_candidate("lisinoprill", "lisinopril"), [self._combo()], cfg)
+        assert corr.corrected_term == "Lisinopril and Hydrochlorothiazide"
+
+
+class TestMarginOverDistinctOutputs:
+    def _two_combos(self):
+        a = _match("Lisinopril and Hydrochlorothiazide", "Medication", 0.96, "MED00513")
+        b = _match("Valsartan and Hydrochlorothiazide", "Medication", 0.96, "MED00942")
+        for m in (a, b):
+            m["replacement"] = "Hydrochlorothiazide"
+        return [a, b, _match("Hydralazine", "Medication", 0.70, "MED01068")]
+
+    def test_same_output_text_is_not_ambiguous(self):
+        action, audit, corr, _ = evaluate_candidate(
+            _candidate("hydrochlorothyazide", "hydrochlorothiazide"), self._two_combos(), CorrectionConfig()
+        )
+        assert action == "corrected"
+        assert corr.corrected_term == "Hydrochlorothiazide"
+        assert audit.top2_term == "Hydralazine"
+        assert audit.margin == pytest.approx(0.26, abs=1e-9)
+
+    def test_legacy_margin_treats_duplicates_as_ambiguous(self):
+        cfg = CorrectionConfig(margin_over_distinct_outputs=False, use_alias_replacement=False)
+        action, audit, _, _ = evaluate_candidate(
+            _candidate("hydrochlorothyazide", "hydrochlorothiazide"), self._two_combos(), cfg
+        )
+        assert action == "review_required"
+        assert audit.margin == pytest.approx(0.0, abs=1e-9)
+
+    def test_duplicate_surface_across_ids_is_not_ambiguous(self):
+        matches = [_match("Edema", "Disease", 0.95, "DIS1"), _match("Edema", "Treatment", 0.95, "TRT1")]
+        action, audit, _, _ = evaluate_candidate(_candidate("edemma", "edema"), matches, CorrectionConfig())
+        assert action == "corrected"
+        assert audit.top2_term is None

@@ -13,6 +13,15 @@ class CorrectionConfig:
     confidence_threshold: float = 0.70
     margin_threshold: float = 0.05  # min gap between top1/top2 similarity to auto-correct
     top_k: int = 3
+    # Write the matched ingredient alias (e.g. "Lisinopril") instead of the
+    # combination product it belongs to ("Lisinopril and Hydrochlorothiazide").
+    # False reproduces the legacy behaviour (see docs/AUDIT.md, G4).
+    use_alias_replacement: bool = True
+    # Measure the margin against the best runner-up that would write DIFFERENT
+    # text. Two ids with the same surface (927 duplicated terms) or two
+    # combinations sharing an ingredient are not ambiguous. False = legacy
+    # (runner-up = second hit, whatever it writes; docs/AUDIT.md, G5).
+    margin_over_distinct_outputs: bool = True
 
 
 @dataclass
