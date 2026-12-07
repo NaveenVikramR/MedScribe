@@ -24,11 +24,13 @@ load_dotenv()
 
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
-logging.basicConfig(
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    level=logging.INFO,
-    datefmt="%H:%M:%S",
-)
+from backend.privacy.config import local_only  # noqa: E402
+from backend.privacy.safe_logging import configure_logging  # noqa: E402
+
+if local_only():
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")  # models must already be cached locally
+
+configure_logging(logging.INFO)
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("huggingface_hub").setLevel(logging.WARNING)
 logging.getLogger("faster_whisper").setLevel(logging.WARNING)
@@ -90,13 +92,13 @@ def _run_correction(raw_transcript: str, transcript_id: str | None = None) -> tu
 
     try:
         log_audit_entries(
-            "groq",
+            "local" if local_only() else "groq",
             result.audit_log,
             transcript_id=transcript_id,
             transcript_text=raw_transcript,
         )
     except Exception as exc:
-        log.warning("Audit logging failed (non-fatal): %s", exc)
+        log.warning("Audit logging failed (non-fatal): %s", type(exc).__name__)
 
     print(f"  Candidates extracted : {result.candidates_extracted}")
     print(f"  Auto-corrections     : {len(result.corrections)}")
@@ -141,7 +143,7 @@ def _run_soap(corrected_transcript: str, transcript_id: str) -> float:
     try:
         log_soap_output(transcript_id, note.structured_source, note)
     except Exception as exc:
-        log.warning("SOAP audit logging failed (non-fatal): %s", exc)
+        log.warning("SOAP audit logging failed (non-fatal): %s", type(exc).__name__)
 
     print(f"  Medications  : {len(note.structured_source.medications)}")
     print(f"  Conditions   : {len(note.structured_source.conditions)}")
@@ -172,7 +174,7 @@ def run_pipeline(audio_path: Path, model_size: str, skip_correction: bool, skip_
         log.error("%s", exc)
         return 1
     except Exception as exc:
-        log.error("Transcription failed: %s", exc)
+        log.error("Transcription failed: %s", type(exc).__name__)
         return 1
 
     if skip_correction:
@@ -186,7 +188,7 @@ def run_pipeline(audio_path: Path, model_size: str, skip_correction: bool, skip_
     try:
         corrected_transcript, t_correction = _run_correction(raw_transcript, transcript_id=transcript_id)
     except Exception as exc:
-        log.warning("Correction step failed (%s) — showing raw transcript.", exc)
+        log.warning("Correction step failed (%s) — showing raw transcript.", type(exc).__name__)
         print(f"\n  Raw Transcript (uncorrected):")
         print(f"  {LINE}")
         print(f"  {raw_transcript}")
@@ -194,12 +196,15 @@ def run_pipeline(audio_path: Path, model_size: str, skip_correction: bool, skip_
         t_correction = 0.0
 
     t_soap = 0.0
+    if local_only() and not skip_soap:
+        print("\n  SOAP generation skipped: it needs the cloud LLM and MEDSCRIBE_LOCAL_ONLY=1 is set.")
+        skip_soap = True
     if not skip_soap:
         _step(3, "SOAP Note Generation  (structuring + generation)")
         try:
             t_soap = _run_soap(corrected_transcript, transcript_id)
         except Exception as exc:
-            log.warning("SOAP generation failed (non-fatal): %s", exc)
+            log.warning("SOAP generation failed (non-fatal): %s", type(exc).__name__)
 
     total = time.perf_counter() - t_pipeline
     _header(

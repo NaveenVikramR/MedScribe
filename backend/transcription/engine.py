@@ -67,7 +67,7 @@ def transcribe(
     if not audio_path.exists():
         raise FileNotFoundError(f"Audio file not found: {audio_path}")
 
-    log.info("Transcribing: %s", audio_path)
+    log.info("Transcribing audio (%s).", Path(audio_path).suffix or "no extension")
     t0 = time.perf_counter()
 
     segments_iter, info = model.transcribe(

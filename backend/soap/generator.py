@@ -23,7 +23,12 @@ import logging
 import os
 from dataclasses import asdict
 
-from groq import Groq
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # the SDK is imported lazily so local-only installs do not need it
+    from groq import Groq
+
+from backend.privacy.config import ensure_network_allowed, prepare_outbound
 
 from backend.soap.models import ClinicalStructure, SOAPNote
 
@@ -54,15 +59,18 @@ Each value is a plain-text paragraph (or short list) for that SOAP section.
 No markdown, no commentary, no code fences.
 """
 
-_client: Groq | None = None
+_client: "Groq | None" = None
 
 
-def _get_client() -> Groq:
+def _get_client() -> "Groq":
     global _client
+    ensure_network_allowed("groq")
     if _client is None:
         api_key = os.getenv("GROQ_API_KEY")
         if not api_key:
             raise RuntimeError("GROQ_API_KEY is not set in environment.")
+        from groq import Groq
+
         _client = Groq(api_key=api_key)
     return _client
 
@@ -120,10 +128,7 @@ def _patch_missing_facts(note: dict, missing: dict[str, list[str]]) -> dict:
     for soap_section, texts in missing.items():
         addendum = f" Additionally documented: {', '.join(texts)}."
         patched[soap_section] = (patched.get(soap_section, "") or "").rstrip() + addendum
-        log.warning(
-            "SOAP generation dropped %d fact(s) from %s, patched in: %s",
-            len(texts), soap_section, texts,
-        )
+        log.warning("SOAP generation dropped %d fact(s) from %s; patched in.", len(texts), soap_section)
     return patched
 
 
@@ -141,7 +146,7 @@ def generate_soap_note(
         model=model,
         messages=[
             {"role": "system", "content": _SYSTEM_PROMPT},
-            {"role": "user", "content": structure_json},
+            {"role": "user", "content": prepare_outbound(structure_json, "groq")},
         ],
         response_format={"type": "json_object"},
         temperature=0.1,
@@ -155,8 +160,8 @@ def generate_soap_note(
     try:
         parsed = json.loads(raw_content)
     except json.JSONDecodeError as exc:
-        log.error("Failed to parse SOAP generation response: %s | Response: %.300s", exc, raw_content)
-        raise ValueError(f"Groq returned invalid SOAP JSON: {raw_content[:300]}") from exc
+        log.error("Failed to parse SOAP generation response (%d chars).", len(raw_content))
+        raise ValueError("Groq returned invalid SOAP JSON") from exc
 
     note = {
         "subjective": parsed.get("subjective", ""),

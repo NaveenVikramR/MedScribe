@@ -16,7 +16,12 @@ import os
 import re
 
 import pydantic
-from groq import Groq
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # the SDK is imported lazily so local-only installs do not need it
+    from groq import Groq
+
+from backend.privacy.config import ensure_network_allowed, prepare_outbound
 
 from backend.soap.models import (
     AllergyItem,
@@ -111,15 +116,18 @@ class _ClinicalStructureSchema(pydantic.BaseModel):
     plan_items: list[_TextItemSchema] = []
 
 
-_client: Groq | None = None
+_client: "Groq | None" = None
 
 
-def _get_client() -> Groq:
+def _get_client() -> "Groq":
     global _client
+    ensure_network_allowed("groq")
     if _client is None:
         api_key = os.getenv("GROQ_API_KEY")
         if not api_key:
             raise RuntimeError("GROQ_API_KEY is not set in environment.")
+        from groq import Groq
+
         _client = Groq(api_key=api_key)
     return _client
 
@@ -145,7 +153,7 @@ def structure_transcript(
         model=model,
         messages=[
             {"role": "system", "content": _SYSTEM_PROMPT},
-            {"role": "user", "content": corrected_transcript},
+            {"role": "user", "content": prepare_outbound(corrected_transcript, "groq")},
         ],
         response_format={"type": "json_object"},
         temperature=0.1,
@@ -161,8 +169,8 @@ def structure_transcript(
     try:
         raw_dict = json.loads(text_content)
     except json.JSONDecodeError as exc:
-        log.error("Failed to parse structuring response as JSON: %s | Response: %.300s", exc, text_content)
-        raise ValueError(f"Groq returned non-JSON structure: {text_content[:300]}") from exc
+        log.error("Failed to parse structuring response as JSON (%d chars).", len(text_content))
+        raise ValueError("Groq returned a non-JSON structure") from exc
 
     # Models sometimes simplify {"text": "..."} items to bare strings despite
     # the schema — normalize before validation rather than failing on a
@@ -176,8 +184,8 @@ def structure_transcript(
     try:
         parsed = _ClinicalStructureSchema.model_validate(raw_dict)
     except pydantic.ValidationError as exc:
-        log.error("Failed to validate structuring response: %s | Response: %.300s", exc, text_content)
-        raise ValueError(f"Groq returned invalid structure schema: {text_content[:300]}") from exc
+        log.error("Failed to validate structuring response (%d error(s)).", exc.error_count())
+        raise ValueError("Groq returned an invalid structure schema") from exc
 
     structure = ClinicalStructure(
         medications=[MedicationItem(**m.model_dump()) for m in parsed.medications],

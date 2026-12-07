@@ -118,7 +118,9 @@ class TestBuildReviewQueue:
 # ── Phase 1: package_builder (real SQLite, temp paths) ──────────────────────
 
 class TestBuildReviewPackage:
-    def test_reconstructs_from_audit_logs(self, tmp_path):
+    def test_reconstructs_from_audit_logs(self, tmp_path, monkeypatch):
+        # Review packages need the transcript, which is only stored on opt-in (redacted).
+        monkeypatch.setenv("MEDSCRIBE_AUDIT_STORE_TRANSCRIPT", "1")
         correction_db = tmp_path / "correction.sqlite3"
         soap_db = tmp_path / "soap.sqlite3"
 

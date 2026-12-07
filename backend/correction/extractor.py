@@ -25,9 +25,13 @@ import os
 import re
 
 import pydantic
-from groq import Groq
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # the SDK is imported lazily so local-only installs do not need it
+    from groq import Groq
 
 from backend.correction.models import ExtractionCandidate
+from backend.privacy.config import ensure_network_allowed, prepare_outbound
 
 log = logging.getLogger(__name__)
 
@@ -67,7 +71,7 @@ Respond with ONLY a JSON object of the exact shape:
 No markdown, no commentary, no code fences.
 """
 
-_client: Groq | None = None
+_client: "Groq | None" = None
 
 
 class _CandidateSchema(pydantic.BaseModel):
@@ -81,12 +85,15 @@ class _ExtractionSchema(pydantic.BaseModel):
     candidates: list[_CandidateSchema]
 
 
-def _get_client() -> Groq:
+def _get_client() -> "Groq":
     global _client
+    ensure_network_allowed("groq")
     if _client is None:
         api_key = os.getenv("GROQ_API_KEY")
         if not api_key:
             raise RuntimeError("GROQ_API_KEY is not set in environment.")
+        from groq import Groq
+
         _client = Groq(api_key=api_key)
     return _client
 
@@ -123,9 +130,7 @@ def _postprocess_candidates(
         if not raw:
             continue
         if raw.lower() not in transcript_lower:
-            log.warning(
-                "Discarding candidate %r — not found verbatim in transcript.", raw
-            )
+            log.warning("Discarding a candidate not found verbatim in the transcript (%d chars).", len(raw))
             continue
 
         key = raw.lower()
@@ -164,6 +169,10 @@ def extract_medical_candidates(
         return []
 
     client = _get_client()
+    # Identifiers are redacted before the text leaves the process. Candidates
+    # are still validated against the ORIGINAL transcript below, so a span
+    # that touches a placeholder is simply discarded.
+    outbound = prepare_outbound(transcript, "groq")
 
     response = client.chat.completions.create(
         model=model,
@@ -173,7 +182,7 @@ def extract_medical_candidates(
                 "role": "user",
                 "content": (
                     "Extract medical candidate terms from this transcript:\n\n"
-                    + transcript
+                    + outbound
                 ),
             },
         ],
@@ -191,12 +200,9 @@ def extract_medical_candidates(
     try:
         parsed = _ExtractionSchema.model_validate_json(text_content)
     except (pydantic.ValidationError, json.JSONDecodeError) as exc:
-        log.error(
-            "Failed to parse Groq structured response: %s | Response: %.300s",
-            exc,
-            text_content,
-        )
-        raise ValueError(f"Groq returned invalid schema: {text_content[:300]}") from exc
+        # Never log or raise with the response text: it can echo the transcript.
+        log.error("Failed to parse Groq structured response (%s, %d chars).", type(exc).__name__, len(text_content))
+        raise ValueError("Groq returned a response that does not match the extraction schema") from exc
 
     results = _postprocess_candidates(transcript, parsed.candidates, model=model)
     log.info("Extracted %d validated candidate(s) from transcript.", len(results))

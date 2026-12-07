@@ -24,6 +24,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
+from backend.privacy.config import OutboundBlocked, local_only  # noqa: E402
+from backend.privacy.safe_logging import configure_logging  # noqa: E402
+
+if local_only():
+    import os
+
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")  # models must already be cached locally
+
 from backend.api.schemas import (
     ClinicalStructureOut,
     DemoCaseOut,
@@ -42,7 +50,7 @@ from backend.validation.package_builder import build_all_review_packages, build_
 REPO_ROOT = Path(__file__).parents[2]
 DEMO_CASES_PATH = REPO_ROOT / "eval_data" / "corpus_pipeline_results.json"
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+configure_logging(logging.INFO)
 log = logging.getLogger(__name__)
 
 _models: dict = {}
@@ -92,7 +100,7 @@ async def process_audio(audio: UploadFile = File(...)) -> ProcessResult:
 
         try:
             log_audit_entries(
-                "groq",
+                "local" if local_only() else "groq",
                 correction_result.audit_log,
                 transcript_id=transcript_id,
                 transcript_text=raw_transcript,
@@ -101,13 +109,21 @@ async def process_audio(audio: UploadFile = File(...)) -> ProcessResult:
             log.warning("Audit logging failed (non-fatal)", exc_info=True)
 
         t0 = time.perf_counter()
-        note = generate_soap_from_transcript(correction_result.corrected_transcript)
+        try:
+            note = generate_soap_from_transcript(correction_result.corrected_transcript)
+        except OutboundBlocked:
+            # Local-only mode: SOAP generation needs the cloud LLM, so it is skipped.
+            from backend.soap.models import ClinicalStructure, SOAPNote
+            note = SOAPNote(subjective="", objective="", assessment="", plan="",
+                            structured_source=ClinicalStructure(),
+                            generator_model="unavailable (MEDSCRIBE_LOCAL_ONLY=1)")
         soap_s = time.perf_counter() - t0
 
-        try:
-            log_soap_output(transcript_id, note.structured_source, note)
-        except Exception:
-            log.warning("SOAP audit logging failed (non-fatal)", exc_info=True)
+        if note.structured_source.model or note.subjective:
+            try:
+                log_soap_output(transcript_id, note.structured_source, note)
+            except Exception:
+                log.warning("SOAP audit logging failed (non-fatal)", exc_info=True)
 
         return ProcessResult(
             transcript_id=transcript_id,
@@ -131,8 +147,9 @@ async def process_audio(audio: UploadFile = File(...)) -> ProcessResult:
             },
         )
     except Exception as exc:
-        log.error("Pipeline failed: %s", exc, exc_info=True)
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+        # Exception text can echo transcript or model output: log the type only.
+        log.error("Pipeline failed (%s).", type(exc).__name__)
+        raise HTTPException(status_code=500, detail=f"Pipeline failed ({type(exc).__name__})") from exc
     finally:
         tmp_path.unlink(missing_ok=True)
 

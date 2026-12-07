@@ -11,10 +11,12 @@ require instrumenting the extractors to report discards, not just successes.
 
 import datetime
 import json
+import os
 import sqlite3
 from pathlib import Path
 
 from backend.correction.models import CandidateAudit
+from backend.privacy.redaction import redact
 
 DEFAULT_DB_PATH = Path(__file__).parents[2] / "eval_data" / "extraction_audit.sqlite3"
 
@@ -71,6 +73,14 @@ def log_audit_entries(
 ) -> None:
     init_audit_db(db_path)
     timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    # The full transcript is NOT stored unless explicitly enabled, and then
+    # only in redacted form (docs/SAFETY.md). Extracted spans (raw_term) are
+    # still stored: they are the audit trail.
+    if transcript_text is not None:
+        if os.getenv("MEDSCRIBE_AUDIT_STORE_TRANSCRIPT", "0").lower() in ("1", "true", "yes"):
+            transcript_text = redact(transcript_text).text
+        else:
+            transcript_text = None
 
     rows = [
         (

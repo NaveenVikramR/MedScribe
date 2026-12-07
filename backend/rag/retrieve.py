@@ -213,19 +213,15 @@ def retrieve_medical_terms(
             m["replacement"] = row[5]
         results.append(m)
 
+    # The query is transcript-derived text: log sizes and dictionary ids only.
     if results:
         log.info(
-            "retrieve('%s', top_k=%d%s) -> top: '%s' [%s] sim=%.4f via=%s",
-            query,
-            top_k,
-            f", category={category}" if category else "",
-            results[0]["term"],
-            results[0]["category"],
-            results[0]["similarity"],
-            results[0]["matched_via"],
+            "retrieve(top_k=%d%s) -> %d hit(s), top id=%s sim=%.4f via=%s",
+            top_k, f", category={category}" if category else "", len(results),
+            results[0]["id"], results[0]["similarity"], results[0]["matched_via"],
         )
     else:
-        log.warning("retrieve('%s') returned no results.", query)
+        log.warning("retrieve() returned no results.")
 
     return results
 

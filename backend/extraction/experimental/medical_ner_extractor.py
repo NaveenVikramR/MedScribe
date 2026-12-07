@@ -85,9 +85,7 @@ class MedicalNERExtractor(Extractor):
 
             raw = ent["word"].strip()
             if not raw or raw.lower() not in transcript_lower:
-                log.warning(
-                    "Discarding NER candidate %r — not found verbatim in transcript.", raw
-                )
+                log.warning("Discarding an NER candidate not found verbatim in the transcript (%d chars).", len(raw))
                 continue
 
             key = raw.lower()

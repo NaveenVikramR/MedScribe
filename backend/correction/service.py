@@ -31,6 +31,7 @@ from backend.correction.models import (
     ExtractionCandidate,
     ReviewFlag,
 )
+from backend.privacy.config import local_only
 from backend.rag.retrieve import MedicalMatch, retrieve_medical_terms, term_exists_exact
 
 log = logging.getLogger(__name__)
@@ -79,14 +80,23 @@ def correct_transcript(
     if config is None:
         config = CorrectionConfig()
 
-    extract_fn: ExtractFn = _extract_fn or extract_medical_candidates
-    retrieve_fn: RetrieveFn = _retrieve_fn or _default_retrieve
-    identity_check_fn: IdentityCheckFn = _identity_check_fn or term_exists_exact
+    if local_only():
+        # MEDSCRIBE_LOCAL_ONLY=1: nothing leaves the machine (docs/SAFETY.md).
+        from backend.local import extractor as local_extractor
+        from backend.local import retriever as local_retriever
+        default_extract, default_retrieve, default_identity = (
+            local_extractor.extract_medical_candidates, local_retriever.retrieve, local_retriever.term_exists_exact)
+    else:
+        default_extract, default_retrieve, default_identity = (
+            extract_medical_candidates, _default_retrieve, term_exists_exact)
+    extract_fn: ExtractFn = _extract_fn or default_extract
+    retrieve_fn: RetrieveFn = _retrieve_fn or default_retrieve
+    identity_check_fn: IdentityCheckFn = _identity_check_fn or default_identity
 
     # Step 1: Extract structured candidates via the LLM
     log.info("Extracting medical candidates from transcript (%d chars)…", len(transcript))
     candidates = extract_fn(transcript)
-    log.info("Extracted %d candidate(s): %s", len(candidates), [c.raw_term for c in candidates])
+    log.info("Extracted %d candidate(s).", len(candidates))
 
     # Step 2-4: Identity protection, then retrieve + evaluate each candidate
     corrections: list[AppliedCorrection] = []
@@ -97,15 +107,13 @@ def correct_transcript(
         try:
             exact_match = identity_check_fn(candidate.raw_term)
         except Exception as exc:
-            log.error("Identity check failed for '%s': %s", candidate.raw_term, exc)
+            log.error("Identity check failed (%s).", type(exc).__name__)
             exact_match = None
 
         identity_audit = check_identity_protection(candidate, exact_match)
         if identity_audit is not None:
-            log.info(
-                "Identity-protected '%s' (already matches %r via %s) — skipping correction.",
-                candidate.raw_term, identity_audit.matched_term, identity_audit.matched_via,
-            )
+            log.info("Identity-protected a candidate (matched via %s) — skipping correction.",
+                     identity_audit.matched_via)
             audit_log.append(identity_audit)
             continue
 
@@ -116,7 +124,7 @@ def correct_transcript(
                 db_category(candidate.category),
             )
         except Exception as exc:
-            log.error("RAG lookup failed for '%s': %s", candidate.raw_term, exc)
+            log.error("RAG lookup failed (%s).", type(exc).__name__)
             audit_log.append(
                 CandidateAudit(
                     raw_term=candidate.raw_term,
