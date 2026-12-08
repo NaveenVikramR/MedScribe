@@ -84,6 +84,9 @@ exactly once. In short:
   target. The safest made 11 wrong out of 141 auto-corrections on DEV.
 * On TEST the chosen thresholds (0.87 / 0.45 / 0.20) made 34 auto-corrections
   with 0 wrong. The legacy thresholds made 29 with 0 wrong.
+* A pre-registered 1000-case confirmation set gave 303 auto-corrections with
+  0 wrong, so the exact 95% upper bound on wrong auto-corrections is 1.2%
+  (offline backend, synthetic data).
 * Recall is low: about three quarters of garbled terms that had a dictionary
   target were neither fixed nor flagged.
 * Dose/unit errors are not checked at all.

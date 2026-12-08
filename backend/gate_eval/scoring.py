@@ -207,13 +207,20 @@ def rates(c: dict) -> dict:
 
 def clopper_pearson(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
     """Exact two-sided binomial interval (treats decisions as independent)."""
-    from math import comb
+    from math import exp, lgamma, log
 
     if n == 0:
         return 0.0, 1.0
 
     def cdf(x: int, p: float) -> float:
-        return sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(x + 1))
+        # log-space binomial pmf: exact enough and safe for large n
+        if p <= 0.0:
+            return 1.0
+        if p >= 1.0:
+            return 1.0 if x >= n else 0.0
+        lc = lgamma(n + 1)
+        return min(1.0, sum(exp(lc - lgamma(i + 1) - lgamma(n - i + 1) + i * log(p) + (n - i) * log(1 - p))
+                            for i in range(x + 1)))
 
     def solve(f, lo=0.0, hi=1.0):
         for _ in range(100):

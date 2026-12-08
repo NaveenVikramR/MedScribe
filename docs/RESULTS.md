@@ -32,6 +32,9 @@ result is no better than the old one, this document says so.
   (auto-correct rate 6.2% [3.8%, 8.8%] vs 7.2% [4.8%, 10.0%]).
 * **Zero observed errors is not the same as a low error rate.** With 34
   auto-corrections the exact upper bound on the wrong-AC share is 10.3%.
+  A pre-registered 1000-case confirmation set (§4a) narrows this. It gave
+  303 auto-corrections with 0 wrong, which puts the upper bound at **1.2%**
+  for this synthetic distribution.
 * **The gate is safe here mainly because it does very little.** About three
   quarters of garbled terms that had a dictionary target were neither fixed
   nor flagged. All 63 dose/unit errors passed through untouched.
@@ -184,6 +187,62 @@ What this shows, for this backend:
 Other candidates: 240 matched no labeled item (template boilerplate). None
 of them was auto-corrected, under either the new or the legacy thresholds.
 
+## 4a. Larger confirmation set (pre-registered)
+
+**Plan:** `docs/CONFIRMATION_PLAN.md`, committed before the data existed.
+
+**Data:** 1000 new cases from the same generator with a new seed (20261208),
+and ids `conf_*`.
+* Committed and hash-locked before the run.
+* Passes every label check.
+* No transcript is identical to one in DEV or TEST.
+
+**Run:** `final_test_run.py --backend local --split confirm` →
+`final_confirm_local.md` / `.json`. Thresholds frozen at the DEV choice.
+Recorded in the ledger.
+
+*Disclosure:* the first attempt crashed before computing any metric. The
+exact-interval function overflowed for the no-gate variant (about 3900
+decisions). The function was rewritten in log space; it gives identical
+values on all earlier results and has a regression test. The run was then
+started again. Nothing had been computed, shown or recorded by the failed
+attempt.
+
+5887 labeled items, 6279 candidates, 3985 gated decisions:
+
+| operating point | auto-corrected | wrong | auto-correct rate | wrong-AC share (exact 95%) | review rate | recall (correctable) | correctable left silent |
+|---|---|---|---|---|---|---|---|
+| legacy | 270 | 0 | 6.8% [6.0%, 7.6%] | [0.0%, 1.4%] | 5.0% [4.4%, 5.7%] | 14.8% [13.2%, 16.5%] | 77.3% [75.4%, 79.3%] |
+| **new (0.87 / 0.45 / 0.20)** | 303 | 0 | 7.6% [6.8%, 8.4%] | [0.0%, 1.2%] | 4.2% [3.6%, 4.8%] | 16.6% [14.9%, 18.3%] | 77.3% [75.4%, 79.3%] |
+| no gate | 3985 | 2713 | all | 68.1% [66.6%, 69.5%] | 0.0% | 69.7% | n/a |
+| similarity only (0.87) | 326 | 23 | n/a | 7.1% [4.5%, 10.4%] | 3.6% [3.1%, 4.2%] | 16.6% | n/a |
+| similarity only, re-tuned on DEV (0.88) | 288 | 0 | n/a | 0.0% [0.0%, 1.3%] | 4.5% [4.0%, 5.2%] | 15.8% | n/a |
+
+**What it adds:**
+* **Same direction as TEST, with much tighter intervals.**
+  * The new thresholds make more correct auto-corrections than legacy:
+    303 vs 270. The two auto-correct rate intervals still overlap.
+  * The new thresholds send fewer items to review: 4.2% vs 5.0%.
+  * Neither setting made a single wrong auto-correction.
+* **Upper bound on wrong auto-corrections:** 1.2% at the new thresholds,
+  down from 10.3% on TEST.
+* **The no-gate result is confirmed at scale:** 2713 wrong auto-corrections
+  out of 3985 decisions.
+* **The 23 "similarity only" errors are all `seizures` → `Seizure`, the
+  known erratum (§5).** That label is wrong, and the correction is actually
+  right. In the corrected-label re-score (`errata_sensitivity_local.md`):
+  * similarity only makes 326 auto-corrections with 0 wrong, exact upper
+    bound 1.1%;
+  * the full gate makes 303 with 0 wrong.
+  * So, as on TEST, the margin gate shows no benefit here. It costs 23
+    correct fixes.
+* **The weaknesses are unchanged:**
+  * all 541 dose/unit errors pass through unflagged;
+  * 77.3% of correctable items are neither fixed nor flagged;
+  * all 176 look-alike substitutions are left unchanged without review.
+* **Scope:** this narrows sampling uncertainty for *this generator's*
+  distribution only. Same templates and vocabulary; offline backend only.
+
 ## 5. Erratum found after the TEST run (disclosed, primary results unchanged)
 
 **What happened:** after the single TEST run, inspecting the margin gate's
@@ -266,6 +325,7 @@ python scripts/gate_eval/collect_signals.py --backend local   # DEV signals (cac
 python scripts/gate_eval/sweep.py --backend local
 python scripts/gate_eval/ablations.py --backend local
 python scripts/gate_eval/final_test_run.py --backend local --dry-run-on-dev   # rehearsal; does not touch TEST
+python scripts/gate_eval/generate_corpus.py --confirm --check   # confirmation set is byte-identical too
 python scripts/gate_eval/errata_sensitivity.py --backend local
 python scripts/gate_eval/check_results_numbers.py
 pytest backend/

@@ -118,3 +118,11 @@ def test_item_outcomes_cover_every_item(dev_sample):
     assert {o for _, _, o, _ in items} <= {"correct_ac", "wrong_ac", "review", "ignored", "no_change", "not_extracted"}
     # already-correct dictionary terms are identity-protected or not extracted, never changed
     assert all(o in ("no_change", "not_extracted") for _, it, o, _ in items if it["label_type"] == "already_correct")
+
+
+def test_clopper_pearson_large_n_and_known_values():
+    from backend.gate_eval.scoring import clopper_pearson
+    lo, hi = clopper_pearson(0, 34)
+    assert lo == 0.0 and abs(hi - 0.1028) < 1e-3          # 1 - 0.025**(1/34)
+    lo, hi = clopper_pearson(2800, 3900)                   # used to overflow
+    assert 0.70 < lo < 0.718 < hi < 0.74
