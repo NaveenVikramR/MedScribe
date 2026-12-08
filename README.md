@@ -78,8 +78,10 @@ TEST, with thresholds chosen on DEV by a rule fixed in advance and TEST run
 exactly once. In short:
 
 * Those numbers are from the **offline backend** (rule extractor + trigram
-  retriever), not the Groq + MiniLM production stack, which could not be run
-  in the evaluation environment.
+  retriever). The Groq + MiniLM production stack has DEV results only
+  (`docs/RESULTS.md` §9). It used a substitute LLM because the configured
+  model was retired. No threshold setting met the 3% wrong-correction
+  target. The safest made 11 wrong out of 141 auto-corrections on DEV.
 * On TEST the chosen thresholds (0.87 / 0.45 / 0.20) made 34 auto-corrections
   with 0 wrong. The legacy thresholds made 29 with 0 wrong.
 * Recall is low: about three quarters of garbled terms that had a dictionary

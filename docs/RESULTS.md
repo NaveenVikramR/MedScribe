@@ -14,6 +14,8 @@ result is no better than the old one, this document says so.
   wired into the same harness (`--backend production`) but could not be run:
   Groq, Hugging Face and Postgres were unreachable from the build environment.
   **These numbers say nothing about how the production stack performs.**
+  The production stack was later run on DEV only, with a substitute LLM.
+  It behaves very differently. See §9.
 * On the sealed TEST split (120 synthetic cases, 469 gated decisions, run once):
 
   | | legacy (0.90 / 0.70 / 0.05) | new (0.87 / 0.45 / 0.20, fixed logic) |
@@ -232,11 +234,9 @@ They measure different things, on different systems.
 
 ## 7. Limitations
 
-* **Offline backend only.** Production numbers need
-  `collect_signals.py --backend production` and a single run of
-  `final_test_run.py --backend production` on a machine with Groq,
-  Hugging Face and Postgres access. The thresholds chosen here should not
-  be reused for that backend without its own DEV sweep.
+* **Sections 1–6 cover the offline backend only.** The production backend
+  has DEV results but no TEST result (§9). The offline thresholds must not be
+  reused for production.
 * **Synthetic and template-based data.** DEV and TEST share templates and
   vocabulary generators, so TEST measures generalisation to new noise and
   term combinations, not to real clinical speech or real OCR output. The
@@ -275,3 +275,83 @@ The TEST run itself (`final_test_run.py --backend local`) has already been
 made and is recorded in the ledger. Re-running it requires `--force-rerun`.
 Its outputs are deterministic, because the retriever, extractor and
 bootstrap are all seeded or rule-based.
+
+## 9. Production backend: DEV only, TEST incomplete
+
+**Setup**
+* Production stack: Groq LLM extraction, MiniLM embeddings, pgvector
+  retrieval over the committed dictionary (6996 records + 335 aliases,
+  loaded with `python -m backend.rag.ingest`).
+* **Substitute LLM.** The configured Groq model, `llama-3.3-70b-versatile`,
+  has been retired. These runs used `openai/gpt-oss-120b` (`GROQ_MODEL`). The
+  model name is stored in `signals/dev_production.json` and in every
+  final-run output.
+* The extractor runs at temperature 0.1, so re-collecting gives slightly
+  different signals. All numbers below replay the one cached collection.
+* The database was built from git only, so the 6 database-only aliases noted
+  in `docs/AUDIT.md` are absent.
+
+**Status:** DEV signals, sweep and ablations are complete (files ending
+`_production` in `eval_data/gate_eval/results/`).
+
+The TEST run did not finish. The Groq free tier limits this account to 8000
+tokens per minute, and a daily cap slowed it to about one case every 6
+minutes. It stopped after 58 of 120 cases.
+* Those 58 extractions are committed as a resume checkpoint
+  (`eval_data/gate_eval/signals/partial/test_production.json`).
+* **No TEST metric has been computed** from them.
+* No production run is recorded in `results/test_ledger.json`.
+* To finish, run `final_test_run.py --backend production` again. Cases
+  already in the checkpoint are not sent to Groq again.
+
+**Threshold selection (DEV):** the pre-registered rule was **not
+satisfiable**. 0 of 12200 grid points had a bootstrap upper bound of
+wrong-AC share ≤ 3%. As the rule specifies, it fell back to the
+lowest-upper-bound point: **0.92 / 0.85 / 0.00**, with a bootstrap upper
+bound of 12.3%.
+
+DEV operating points (`dev_operating_points_production.md`), 405 gated decisions:
+
+| operating point | sim / conf / margin | auto-corrected | wrong | auto-correct rate | wrong-AC share | exact 95% | review rate | recall (correctable) | correctable left silent |
+|---|---|---|---|---|---|---|---|---|---|
+| legacy | 0.90 / 0.70 / 0.050 | 230 | 45 | 56.8% | 19.6% | [14.6%, 25.3%] | 14.8% | 83.2% | 5.8% |
+| legacy thresholds, fixed logic | 0.90 / 0.70 / 0.050 | 234 | 42 | 57.8% | 17.9% | [13.3%, 23.5%] | 13.8% | 85.9% | 4.2% |
+| chosen (fallback) | 0.92 / 0.85 / 0.000 | 141 | 11 | 34.8% | 7.8% | [4.0%, 13.5%] | 36.8% | 49.2% | 3.7% |
+
+DEV ablations at the chosen point (`dev_ablations_production.md`):
+
+| variant | auto-corrected | wrong | wrong-AC share (exact 95%) | review rate | recall (correctable) |
+|---|---|---|---|---|---|
+| no gate | 405 | 185 | 45.7% [40.8%, 50.7%] | 0.0% | 96.3% |
+| similarity only (0.92) | 255 | 37 | 14.5% [10.4%, 19.4%] | 8.6% | 95.3% |
+| similarity + confidence | 141 | 11 | 7.8% [4.0%, 13.5%] | 36.8% | 49.2% |
+| all three (chosen) | 141 | 11 | 7.8% [4.0%, 13.5%] | 36.8% | 49.2% |
+| chosen thresholds, legacy logic | 141 | 16 | 11.3% [6.6%, 17.8%] | 36.8% | 47.6% |
+
+**What DEV shows (selection-biased, because these thresholds were chosen
+on this data):**
+
+* **The legacy thresholds are unsafe with this stack.** About 1 in 5
+  auto-corrections were wrong.
+* **No setting reached the 3% target.** The safest one still gets roughly
+  1 in 13 wrong, and cuts recall to about half.
+* **Different gates matter than on the offline backend.**
+  * The confidence gate does most of the work: 37 wrong without it, 11 with
+    it.
+  * The margin gate adds nothing.
+  * The logic fixes (ingredient instead of combination product; margin over
+    distinct outputs) remove 5 wrong auto-corrections at the chosen point
+    (16 → 11). The legacy run shows the cause: for example, `lisenopril` was
+    rewritten to `Lisinopril and Hydrochlorothiazide`.
+* **Several kinds of edit count as wrong under the pre-registered
+  definition.** These are examples from the cached DEV signals, not counts:
+  * real wrong-drug or wrong-meaning edits: `Prednisolone` → `Prednisone`,
+    `simbisert` (Symbicort) → `Simvastatin`, `NKDA` → `Drug Allergies`
+    (meaning reversed; legacy only);
+  * correctly spoken brand names rewritten to the generic: `Lasix` →
+    `Furosemide`, `Eliquis` → `Apixaban`;
+  * auto-corrections of deliberately ambiguous blends, which are wrong by
+    definition even when the guess matches.
+* The `seizures` erratum (§5) also appears here.
+
+**Until TEST is complete, none of this is a held-out result.**
