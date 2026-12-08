@@ -97,7 +97,8 @@ def main() -> None:
                for n, v in abl["retuned_configs"].items()}
 
     split_path = DIR / f"{split}.json"
-    sig = collect(split_path, args.backend)
+    tag_split = split + ("_dryrun" if args.dry_run_on_dev else "")
+    sig = collect(split_path, args.backend, checkpoint=DIR / "signals" / "partial" / f"{tag_split}_{args.backend}.json")
     cases = json.loads(split_path.read_text())["cases"]
     signals = sig["cases"]
     if split == "test":

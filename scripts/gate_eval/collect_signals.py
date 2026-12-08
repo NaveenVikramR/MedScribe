@@ -26,7 +26,8 @@ def main() -> None:
     ap.add_argument("--backend", choices=["local", "production"], default="local")
     ap.add_argument("--split", default="dev", choices=["dev"], help="only DEV; TEST is sealed")
     args = ap.parse_args()
-    sig = collect(DIR / f"{args.split}.json", args.backend)
+    sig = collect(DIR / f"{args.split}.json", args.backend,
+                  checkpoint=DIR / "signals" / "partial" / f"{args.split}_{args.backend}.json")
     out = DIR / "signals" / f"{args.split}_{args.backend}.json"
     out.write_text(json.dumps(sig, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     n = sum(len(v) for v in sig["cases"].values())

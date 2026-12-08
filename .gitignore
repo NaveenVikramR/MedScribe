@@ -23,3 +23,6 @@ eval_data/human_reviews.sqlite3
 # OS / editor
 .DS_Store
 .vscode/
+
+# Partial signal collections (resume checkpoints)
+eval_data/gate_eval/signals/partial/

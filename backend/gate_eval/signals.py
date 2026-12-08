@@ -65,15 +65,27 @@ def production_backend():  # pragma: no cover - needs Groq, Postgres and the emb
     from backend.correction.service import _default_retrieve
     from backend.rag.retrieve import term_exists_exact
 
+    import time
+
+    import groq
+
     def extract(text):
-        # The LLM occasionally returns malformed JSON; retry a few times, then fail loudly
-        # (never silently record an empty extraction).
-        for attempt in range(3):
+        # Malformed LLM JSON: retry up to 3 times, then fail loudly (never record an
+        # empty extraction). Rate limits: wait as long as Groq asks, up to 15 minutes;
+        # a longer wait (daily cap) raises, and collect() keeps the finished cases.
+        bad_json = 0
+        while True:
             try:
                 return [(c, None, None) for c in extract_medical_candidates(text)]
             except ValueError:
-                if attempt == 2:
+                bad_json += 1
+                if bad_json == 3:
                     raise
+            except groq.RateLimitError as e:
+                wait = _retry_after(str(e))
+                if wait > 900:
+                    raise
+                time.sleep(wait + 1)
     return extract, term_exists_exact, _default_retrieve
 
 
@@ -85,13 +97,40 @@ def backend_model(backend: str) -> str | None:
     return DEFAULT_MODEL
 
 
+def _retry_after(msg: str) -> float:
+    """Seconds from Groq's 'Please try again in 1h2m3.4s' / '120ms' (60 if absent)."""
+    m = re.search(r"try again in ([\d.hms]+)", msg)
+    parts = re.findall(r"([\d.]+)(ms|h|m|s)", m.group(1)) if m else []
+    if not parts:
+        return 60.0
+    return sum(float(v) * {"h": 3600, "m": 60, "s": 1, "ms": 0.001}[u] for v, u in parts)
+
+
 BACKENDS = {"local": local_backend, "production": production_backend}
 
 
-def collect(split_path: Path, backend: str) -> dict:
+def collect(split_path: Path, backend: str, checkpoint: Path | None = None) -> dict:
+    """With `checkpoint`, finished cases are saved after each case and reused on the
+    next call (same split hash and backend only), so a run cut off by an API quota
+    can resume. Each case is still extracted exactly once."""
     extract, identity, retrieve = BACKENDS[backend]()
     raw = split_path.read_bytes()
     doc = json.loads(raw)
-    cases = {c["case_id"]: collect_case(c["noisy_transcript"], extract, identity, retrieve) for c in doc["cases"]}
+    sha = hashlib.sha256(raw).hexdigest()
+    cases: dict = {}
+    if checkpoint and checkpoint.exists():
+        cp = json.loads(checkpoint.read_text(encoding="utf-8"))
+        if cp["split_sha256"] == sha and cp["backend"] == backend and cp["extractor_model"] == backend_model(backend):
+            cases = cp["cases"]
+    for c in doc["cases"]:
+        if c["case_id"] in cases:
+            continue
+        cases[c["case_id"]] = collect_case(c["noisy_transcript"], extract, identity, retrieve)
+        if checkpoint:
+            checkpoint.parent.mkdir(parents=True, exist_ok=True)
+            checkpoint.write_text(json.dumps(dict(split_sha256=sha, backend=backend,
+                                                  extractor_model=backend_model(backend), cases=cases)),
+                                  encoding="utf-8")
+    cases = {c["case_id"]: cases[c["case_id"]] for c in doc["cases"]}
     return dict(backend=backend, extractor_model=backend_model(backend), split=doc["split"],
-                split_sha256=hashlib.sha256(raw).hexdigest(), top_k=TOP_K, cases=cases)
+                split_sha256=sha, top_k=TOP_K, cases=cases)
