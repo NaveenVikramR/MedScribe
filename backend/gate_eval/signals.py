@@ -66,8 +66,23 @@ def production_backend():  # pragma: no cover - needs Groq, Postgres and the emb
     from backend.rag.retrieve import term_exists_exact
 
     def extract(text):
-        return [(c, None, None) for c in extract_medical_candidates(text)]
+        # The LLM occasionally returns malformed JSON; retry a few times, then fail loudly
+        # (never silently record an empty extraction).
+        for attempt in range(3):
+            try:
+                return [(c, None, None) for c in extract_medical_candidates(text)]
+            except ValueError:
+                if attempt == 2:
+                    raise
     return extract, term_exists_exact, _default_retrieve
+
+
+def backend_model(backend: str) -> str | None:
+    """Which LLM produced the signals (production only); recorded in every output."""
+    if backend != "production":
+        return None
+    from backend.correction.extractor import DEFAULT_MODEL
+    return DEFAULT_MODEL
 
 
 BACKENDS = {"local": local_backend, "production": production_backend}
@@ -78,5 +93,5 @@ def collect(split_path: Path, backend: str) -> dict:
     raw = split_path.read_bytes()
     doc = json.loads(raw)
     cases = {c["case_id"]: collect_case(c["noisy_transcript"], extract, identity, retrieve) for c in doc["cases"]}
-    return dict(backend=backend, split=doc["split"], split_sha256=hashlib.sha256(raw).hexdigest(),
-                top_k=TOP_K, cases=cases)
+    return dict(backend=backend, extractor_model=backend_model(backend), split=doc["split"],
+                split_sha256=hashlib.sha256(raw).hexdigest(), top_k=TOP_K, cases=cases)
