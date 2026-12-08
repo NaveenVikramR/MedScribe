@@ -3,6 +3,7 @@ Generate the synthetic gate-evaluation corpus and split it ONCE into DEV / TEST.
 
     python scripts/gate_eval/generate_corpus.py            # writes dev.json, test.json, split_manifest.json
     python scripts/gate_eval/generate_corpus.py --check    # regenerate in memory, verify byte-identical to committed files
+    python scripts/gate_eval/generate_corpus.py --confirm  # writes the separate confirmation set (docs/CONFIRMATION_PLAN.md)
 
 Everything here is synthetic. No real patient data, no public clinical text
 (MTSamples or otherwise) is used. Drug/condition names come from the committed
@@ -37,6 +38,8 @@ SEED = 20261207
 N_CASES = 240
 DEV_FRACTION = 0.5
 CORPUS_VERSION = "gate-eval-2026-12-v1"
+CONFIRM_SEED = 20261208     # pre-registered in docs/CONFIRMATION_PLAN.md
+N_CONFIRM = 1000
 
 # ── Vocabulary ──────────────────────────────────────────────────────────────
 # spoken form -> (acceptable outputs, doses as (amount, unit)).
@@ -394,7 +397,7 @@ class Generator:
         return name, g, dict(label_type="correctable", gold=name, accept=accept, noise=kind, category="allergy")
 
     # ── case templates ──
-    def case(self, idx: int) -> dict:
+    def case(self, idx: int, prefix: str = "gate") -> dict:
         rng = self.rng
         template = rng.choices(["med_history", "dictation", "scanned_list"], weights=[0.4, 0.3, 0.3])[0]
         modality = "ocr" if template == "scanned_list" else "asr"
@@ -474,10 +477,10 @@ class Generator:
             if label is not None:
                 raw = n.strip()
                 start = len(noisy) + (len(n) - len(n.lstrip()))
-                items.append(dict(item_id=f"{idx:04d}-{len(items):02d}", raw_span=raw, start=start, **label))
+                items.append(dict(item_id=(f"{idx:04d}" if prefix == "gate" else f"{prefix}{idx:04d}") + f"-{len(items):02d}", raw_span=raw, start=start, **label))
             clean += c
             noisy += n
-        return dict(case_id=f"gate_{idx:04d}", template=template, modality=modality,
+        return dict(case_id=f"{prefix}_{idx:04d}", template=template, modality=modality,
                     noisy_transcript=noisy, clean_transcript=clean, items=items)
 
 
@@ -499,6 +502,16 @@ def build() -> tuple[dict, dict, dict]:
     return dev_doc, test_doc, meta
 
 
+def build_confirm() -> dict:
+    """The pre-registered confirmation set: same generator, new seed, new ids."""
+    gen = Generator(Lexicon(load_records()), CONFIRM_SEED)
+    meta = dict(corpus_version=CORPUS_VERSION, seed=CONFIRM_SEED, generator="scripts/gate_eval/generate_corpus.py --confirm",
+                provenance="fully synthetic; no real patient data; no public clinical text used",
+                plan="docs/CONFIRMATION_PLAN.md")
+    return dict(meta, split="confirm", cases=[gen.case(i, prefix="conf") for i in range(N_CONFIRM)],
+                sealed_note="Evaluated once with frozen thresholds via final_test_run.py --split confirm.")
+
+
 def dump(doc: dict) -> str:
     return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 
@@ -506,9 +519,26 @@ def dump(doc: dict) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="verify committed files match a fresh generation")
+    ap.add_argument("--confirm", action="store_true", help="write the confirmation set (confirm.json)")
     args = ap.parse_args()
+    if args.confirm and not args.check:
+        path = OUT_DIR / "confirm.json"
+        if path.exists():
+            print("Refusing to overwrite confirm.json.")
+            sys.exit(2)
+        doc = build_confirm()
+        text = dump(doc)
+        path.write_text(text, encoding="utf-8")
+        manifest = dict({k: v for k, v in doc.items() if k != "cases"}, cases=len(doc["cases"]),
+                        items=sum(len(c["items"]) for c in doc["cases"]),
+                        sha256={"confirm.json": hashlib.sha256(text.encode("utf-8")).hexdigest()})
+        (OUT_DIR / "confirm_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(manifest, indent=2))
+        return
     dev, test, meta = build()
     texts = {"dev.json": dump(dev), "test.json": dump(test)}
+    if args.check and (OUT_DIR / "confirm.json").exists():
+        texts["confirm.json"] = dump(build_confirm())
     if args.check:
         bad = [n for n, t in texts.items() if (OUT_DIR / n).read_text(encoding="utf-8") != t]
         print("MISMATCH: " + ", ".join(bad) if bad else "OK: committed corpus matches generator output")

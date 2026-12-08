@@ -153,6 +153,31 @@ def validate_all() -> tuple[list[str], dict]:
         stats[split] = {"cases": len(doc["cases"]), "items": n_items}
     if ids["dev"] & ids["test"]:
         errors.append("case ids appear in both DEV and TEST")
+    conf = DIR / "confirm.json"
+    if conf.exists():                       # pre-registered confirmation set (docs/CONFIRMATION_PLAN.md)
+        raw = conf.read_bytes()
+        cm = json.loads((DIR / "confirm_manifest.json").read_text(encoding="utf-8"))
+        if hashlib.sha256(raw).hexdigest() != cm["sha256"]["confirm.json"]:
+            errors.append("confirm.json hash does not match confirm_manifest.json")
+        doc = json.loads(raw)
+        errata, known = load_errata(), 0
+        for c in doc["cases"]:
+            by_id = {i["item_id"]: i for i in c["items"]}
+            for e in validate_case(lex, c):
+                item = by_id.get(e.split(":")[0])
+                if item is not None and erratum_for(item, errata):
+                    known += 1
+                else:
+                    errors.append(e)
+        cids = {c["case_id"] for c in doc["cases"]}
+        if cids & (ids["dev"] | ids["test"]):
+            errors.append("confirm case ids overlap DEV/TEST")
+        old = set()
+        for split in ("dev", "test"):
+            old |= {c["noisy_transcript"] for c in json.loads((DIR / f"{split}.json").read_text())["cases"]}
+        stats["known_errata_hits"]["confirm"] = known
+        stats["confirm"] = {"cases": len(doc["cases"]), "items": sum(len(c["items"]) for c in doc["cases"]),
+                            "transcripts_identical_to_dev_or_test": sum(c["noisy_transcript"] in old for c in doc["cases"])}
     return errors, stats
 
 

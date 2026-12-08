@@ -78,3 +78,13 @@ def test_errata_match_only_the_listed_items():
 def test_every_percentage_in_results_doc_is_generated():
     check = _load_script("check_results_numbers")
     assert check.unknown_in(ROOT / "docs" / "RESULTS.md") == []
+
+
+def test_confirmation_set_is_reproducible_and_disjoint():
+    p = ROOT / "eval_data/gate_eval/confirm.json"
+    if not p.exists():
+        return
+    assert generate.dump(generate.build_confirm()) == p.read_text(encoding="utf-8")
+    errors, stats = validate.validate_all()
+    assert errors == [] and stats["confirm"]["cases"] == 1000
+    assert stats["confirm"]["transcripts_identical_to_dev_or_test"] == 0

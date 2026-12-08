@@ -70,6 +70,8 @@ def main() -> None:
     ap.add_argument("--backend", default="local", choices=["local", "production"])
     ap.add_argument("--dry-run-on-dev", action="store_true")
     ap.add_argument("--force-rerun", metavar="REASON")
+    ap.add_argument("--split", default="test", choices=["test", "confirm"],
+                    help="confirm = the pre-registered confirmation set (docs/CONFIRMATION_PLAN.md)")
     args = ap.parse_args()
 
     import importlib.util
@@ -80,12 +82,13 @@ def main() -> None:
     if errors:
         sys.exit(f"label validation failed ({len(errors)} errors); refusing to run")
 
-    split = "dev" if args.dry_run_on_dev else "test"
+    split = "dev" if args.dry_run_on_dev else args.split
+    sealed = split in ("test", "confirm")
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"runs": []}
-    if split == "test":
-        prior = [r for r in ledger["runs"] if r["backend"] == args.backend]
+    if sealed:
+        prior = [r for r in ledger["runs"] if r["backend"] == args.backend and r.get("split", "test") == split]
         if prior and not args.force_rerun:
-            sys.exit(f"TEST already run for backend={args.backend} at {prior[0]['timestamp']}; refusing. "
+            sys.exit(f"{split.upper()} already run for backend={args.backend} at {prior[0]['timestamp']}; refusing. "
                      "Use --force-rerun '<reason>' only with a documented reason.")
 
     sel_path = RES / f"dev_selection_{args.backend}.json"
@@ -101,8 +104,8 @@ def main() -> None:
     sig = collect(split_path, args.backend, checkpoint=DIR / "signals" / "partial" / f"{tag_split}_{args.backend}.json")
     cases = json.loads(split_path.read_text())["cases"]
     signals = sig["cases"]
-    if split == "test":
-        (DIR / "signals" / f"test_{args.backend}.json").write_text(json.dumps(sig, indent=1, ensure_ascii=False) + "\n")
+    if sealed:
+        (DIR / "signals" / f"{split}_{args.backend}.json").write_text(json.dumps(sig, indent=1, ensure_ascii=False) + "\n")
 
     f = features(cases, signals)
     f_legacy = features(cases, signals, use_alias_replacement=False, margin_over_distinct_outputs=False)
@@ -166,9 +169,9 @@ def main() -> None:
                   for x in result["wrong_auto_corrections_legacy"])]
     (RES / f"final_{tag}.md").write_text("\n".join(md))
 
-    if split == "test":
-        ledger["runs"].append(dict(backend=args.backend, extractor_model=result["extractor_model"], timestamp=result["timestamp"], git_head=result["git_head"],
-                                   test_sha256=result["split_sha256"], chosen=asdict(chosen),
+    if sealed:
+        ledger["runs"].append(dict(backend=args.backend, split=split, extractor_model=result["extractor_model"], timestamp=result["timestamp"], git_head=result["git_head"],
+                                   split_sha256=result["split_sha256"], chosen=asdict(chosen),
                                    dev_selection_sha256=result["dev_selection_sha256"],
                                    forced_rerun_reason=args.force_rerun))
         LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")

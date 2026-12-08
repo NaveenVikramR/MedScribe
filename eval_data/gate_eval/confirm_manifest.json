@@ -1,0 +1,14 @@
+{
+  "corpus_version": "gate-eval-2026-12-v1",
+  "seed": 20261208,
+  "generator": "scripts/gate_eval/generate_corpus.py --confirm",
+  "provenance": "fully synthetic; no real patient data; no public clinical text used",
+  "plan": "docs/CONFIRMATION_PLAN.md",
+  "split": "confirm",
+  "sealed_note": "Evaluated once with frozen thresholds via final_test_run.py --split confirm.",
+  "cases": 1000,
+  "items": 5887,
+  "sha256": {
+    "confirm.json": "3f876123cf5b820ab0ea7389858412ae6868e72b4e25cf9d28b43001c860adf1"
+  }
+}
