@@ -25,4 +25,12 @@ eval_data/human_reviews.sqlite3
 .vscode/
 
 # Partial signal collections (resume checkpoints)
-eval_data/gate_eval/signals/partial/
+eval_data/gate_eval/signals/partial/*
+
+# Local databases and dumps anywhere in the tree (may hold note text)
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.dump
+!eval_data/gate_eval/signals/partial/test_production.json

@@ -37,7 +37,8 @@ from backend.soap.models import (
 
 log = logging.getLogger(__name__)
 
-DEFAULT_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+# llama-3.3-70b-versatile (the original default) was retired by Groq; see docs/RESULTS.md §9.
+DEFAULT_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 _SYSTEM_PROMPT = """You are a clinical documentation assistant. Read the \
 doctor-patient conversation transcript below and extract ONLY the \

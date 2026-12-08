@@ -14,7 +14,7 @@ clinician reviews.
 | `PGUSER` | Yes | Postgres user | |
 | `PGPASSWORD` | Yes | Postgres password | Stored in plaintext `.env` — see Known Limitations |
 | `GROQ_API_KEY` | Yes | Extraction + SOAP structuring/generation | Single external provider, no fallback |
-| `GROQ_MODEL` | No | Defaults to `llama-3.3-70b-versatile` | Pin explicitly in production; do not rely on the default tracking Groq's recommendations |
+| `GROQ_MODEL` | No | Defaults to `openai/gpt-oss-120b` (the original `llama-3.3-70b-versatile` was retired by Groq) | Pin explicitly in production; do not rely on the default tracking Groq's recommendations |
 | `HF_TOKEN` | No | Higher HuggingFace rate limits for the embedding model download | Works without it, slower/rate-limited |
 | `HF_HUB_DISABLE_SYMLINKS_WARNING` | No | Cosmetic, suppresses a Windows warning | |
 

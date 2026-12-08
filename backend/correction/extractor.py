@@ -6,7 +6,7 @@ instruction-following — it over-extracted dosage/frequency phrases as
 candidates and occasionally mis-copied raw_term spans — and prompt tuning
 alone didn't fix it (confirmed via the eval framework's baseline diff, which
 caught a regression rather than an improvement). Groq runs much larger
-models (e.g. Llama 3.3 70B) at low latency via a cloud API, trading the
+models (e.g. gpt-oss-120b) at low latency via a cloud API, trading the
 offline property for higher extraction reliability.
 
 Returns a structured candidate per medical term found:
@@ -37,7 +37,8 @@ log = logging.getLogger(__name__)
 
 _VALID_CATEGORIES = {"medication", "disease", "treatment", "unknown"}
 
-DEFAULT_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+# llama-3.3-70b-versatile (the original default) was retired by Groq; see docs/RESULTS.md §9.
+DEFAULT_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 _SYSTEM_PROMPT = """You are a clinical ASR-error correction assistant. For each \
 medical term in the transcript — even if garbled, split across words, or \

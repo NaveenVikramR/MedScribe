@@ -19,9 +19,39 @@ post-hoc check that every structured fact actually made it into the note text
 — see `docs/ARCHITECTURE.md` for the full system diagram and
 `docs/TECHNICAL_DEBT.md` for known limitations.
 
+> **Portfolio / research project.** Not a medical device and not for clinical
+> use. All data in this repo is synthetic: transcripts are generated from
+> templates and the audio is text-to-speech. There is no real patient
+> information. Not HIPAA compliant ([`docs/SAFETY.md`](docs/SAFETY.md)).
+
+## Results at a glance
+
+The auto-correction step is guarded by a confidence gate: it edits a term only
+if similarity, extractor confidence and the margin over the runner-up all
+clear thresholds. Otherwise it holds the term for human review. The gate was
+re-evaluated from scratch (audit → new labelled corpus → DEV-only threshold
+selection → single sealed TEST run → pre-registered 1000-case confirmation).
+
+| Setting (offline backend, synthetic data) | Auto-corrections | Wrong | 95% upper bound on wrong share |
+|---|---|---|---|
+| Sealed TEST, 120 cases | 34 | 0 | 10.3% |
+| Confirmation set, 1000 cases | 303 | 0 | 1.2% |
+| Same 1000 cases, **no gate** | 3985 | 2713 | n/a |
+
+The gate is safe here largely because it is conservative. About three
+quarters of garbled drug names are neither fixed nor flagged, and dose/unit
+errors are not checked at all.
+
+On the Groq + MiniLM production stack, no threshold met the 3% target on DEV.
+The safest setting made 11 wrong out of 141 auto-corrections, and that stack
+has no held-out TEST result yet.
+
+Full write-up and limitations: [`docs/RESULTS.md`](docs/RESULTS.md).
+Audit of the earlier evaluation: [`docs/AUDIT.md`](docs/AUDIT.md).
+
 ## Stack
 
-- **Backend**: Python, FastAPI, FasterWhisper, Groq (Llama 3.3 70B), PostgreSQL + pgvector
+- **Backend**: Python, FastAPI, FasterWhisper, Groq-hosted LLM (default `openai/gpt-oss-120b`), MiniLM embeddings, PostgreSQL + pgvector
 - **Frontend**: React, TypeScript, Vite, Tailwind CSS, React Query
 
 ## Project layout
@@ -34,7 +64,7 @@ etl/            one-time data pipeline: raw sources -> normalized -> the RAG dic
 scripts/        corpus generation + benchmark analysis toolchain (reusable, CLI)
 eval_data/      benchmark corpus, audit logs, review packages
 archive/        historical scripts kept for provenance, not part of the running app
-docs/           architecture, deployment, frontend design docs
+docs/           architecture, deployment, audit, results, safety
 ```
 
 ## Setup
@@ -67,7 +97,8 @@ Open `http://localhost:5173`. Upload a `.wav`/`.mp3`/`.m4a` file, or visit
 pytest backend/
 ```
 
-Each backend subpackage (`correction/`, `rag/`, `soap/`, `coverage/`,
+The suite also passes with only the lightweight evaluation dependencies
+(`pip install -r requirements-eval.txt`; no torch, Groq or Postgres). Each backend subpackage (`correction/`, `rag/`, `soap/`, `coverage/`,
 `evaluation/`, `validation/`) has a colocated `test_*.py` suite.
 
 ## Evaluation

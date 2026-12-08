@@ -1,7 +1,7 @@
 # Experimental: NER-based extraction (not used in production)
 
 `backend.correction.extractor` (the production extraction path used by
-`correct_transcript()`) uses Groq (Llama 3.3 70B) for medical-term
+`correct_transcript()`) uses a Groq-hosted LLM (default `openai/gpt-oss-120b`) for medical-term
 extraction. This folder holds an alternative implementation —
 `MedicalNERExtractor`, backed by the `Clinical-AI-Apollo/Medical-NER`
 transformers model — that was A/B'd against it using the same eval

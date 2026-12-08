@@ -137,12 +137,18 @@ def test_local_only_blocks_groq_clients(monkeypatch):
 
 
 def test_local_only_correction_never_constructs_a_groq_client(monkeypatch):
+    # A stand-in `groq` module whose client constructor fails the test. It replaces
+    # the real package if installed, and also lets the test run without it
+    # (requirements-eval.txt does not install groq).
+    import sys
+    import types
     monkeypatch.setenv("MEDSCRIBE_LOCAL_ONLY", "1")
-    import groq
 
     def boom(*a, **k):
         raise AssertionError("Groq client constructed in local-only mode")
-    monkeypatch.setattr(groq, "Groq", boom)
+    fake = types.ModuleType("groq")
+    fake.Groq = boom
+    monkeypatch.setitem(sys.modules, "groq", fake)
     from backend.correction.service import correct_transcript
     correct_transcript(TRANSCRIPT)
 
