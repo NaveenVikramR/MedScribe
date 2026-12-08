@@ -30,4 +30,4 @@ def test_checkpoint_resume_reuses_finished_cases(tmp_path, monkeypatch):
     monkeypatch.setattr(signals, "collect_case", lambda *a: calls.append(1) or real(*a))
     again = collect(split, "local", checkpoint=cp)
     assert calls == []                       # nothing re-extracted
-    assert again == full
+    assert json.loads(json.dumps(again)) == json.loads(json.dumps(full))
