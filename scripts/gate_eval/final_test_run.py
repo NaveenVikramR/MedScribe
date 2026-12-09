@@ -114,6 +114,24 @@ def main() -> None:
     s_legacy = summarize(f_legacy, LEGACY, w)
     s_legacy_thr = summarize(f, GateConfig(0.90, 0.70, 0.05), w)
     abl_res = summarize_all(f, f_legacy, w, chosen, retuned)
+    # Raw-span gate and baselines, frozen on DEV (docs/RAW_SPAN_GATE_PLAN.md), if selected for this backend.
+    raw_path = RES / f"dev_selection_{args.backend}_rawspan.json"
+    raw_res, raw_items = None, None
+    if raw_path.exists():
+        from backend.gate_eval.baselines import (edit_distance_features, llm_direct_features,
+                                                 llm_direct_on_identity_protected)
+        raw_sel = json.loads(raw_path.read_text())["variants"]
+        f_raw = features(cases, signals, raw_span=True)
+        feats = dict(raw_span_full=f_raw, raw_span_only=f_raw, confidence_only=f,
+                     edit_distance=edit_distance_features(cases, signals))
+        raw_res = {}
+        for name, v in raw_sel.items():
+            if name == "llm_direct":
+                raw_res[name] = summarize(llm_direct_features(cases, signals), GateConfig(0.0, -1.0, -1.0, review=2.0), w)
+                raw_res[name]["identity_protected"] = llm_direct_on_identity_protected(cases, signals)
+            else:
+                raw_res[name] = summarize(feats[name], GateConfig(**v["config"]), w)
+        raw_items = item_outcomes(cases, signals, GateConfig(**raw_sel["raw_span_full"]["config"]))
     items_chosen, spur_chosen = item_outcomes(cases, signals, chosen)
     items_legacy, spur_legacy = item_outcomes(cases, signals, LEGACY)
 
@@ -136,6 +154,9 @@ def main() -> None:
         wrong_auto_corrections_legacy=wrong_list(items_legacy, spur_legacy),
         dose_unit_items=dict(total=len(dose), outcomes=dict(Counter(o for _, _, o in dose))),
     )
+    if raw_res is not None:
+        result.update(dev_selection_rawspan_sha256=sha(raw_path), raw_span_and_baselines=raw_res,
+                      wrong_auto_corrections_raw_span_full=wrong_list(*raw_items))
     tag = f"{split}_{args.backend}" + ("_dryrun" if args.dry_run_on_dev else "")
     (RES / f"final_{tag}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
 
@@ -159,6 +180,15 @@ def main() -> None:
           f"{sum(1 for x in spur_chosen if x[2] == 'wrong_ac')}; legacy: {sum(1 for x in spur_legacy if x[2] == 'wrong_ac')}.\n",
           f"\nDose/unit errors (8 vs 80, mg vs mcg, missing unit): {len(dose)} items; outcomes {dict(Counter(o for _, _, o in dose))}. "
           "The term gate has no dose logic, so these pass through unflagged.\n",
+          *([] if raw_res is None else [
+              "\n## Raw-span gate and baselines (frozen on DEV, docs/RAW_SPAN_GATE_PLAN.md)\n",
+              sweep.table([(n, s) for n, s in raw_res.items()]),
+              f"\nllm_direct on identity-protected candidates: {raw_res['llm_direct']['identity_protected']}\n",
+              "\n## Outcome per labeled item, raw_span_full\n", breakdown_table(raw_items[0]),
+              "\n## Every wrong auto-correction, raw_span_full\n",
+              "| case | span | written | label type | gold |\n|---|---|---|---|---|\n" +
+              "".join(f"| {x['case_id']} | {x['raw']} | {x['written']} | {x['label_type']} | {x['gold']} |\n"
+                      for x in result["wrong_auto_corrections_raw_span_full"])]),
           "\n## Every wrong auto-correction, chosen thresholds\n",
           "| case | span | written | label type | gold |\n|---|---|---|---|---|\n" +
           "".join(f"| {x['case_id']} | {x['raw']} | {x['written']} | {x['label_type']} | {x['gold']} |\n"
@@ -173,6 +203,7 @@ def main() -> None:
         ledger["runs"].append(dict(backend=args.backend, split=split, extractor_model=result["extractor_model"], timestamp=result["timestamp"], git_head=result["git_head"],
                                    split_sha256=result["split_sha256"], chosen=asdict(chosen),
                                    dev_selection_sha256=result["dev_selection_sha256"],
+                                   dev_selection_rawspan_sha256=result.get("dev_selection_rawspan_sha256"),
                                    forced_rerun_reason=args.force_rerun))
         LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
     print("\n".join(md))

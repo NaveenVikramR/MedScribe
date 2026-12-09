@@ -22,6 +22,12 @@ class CorrectionConfig:
     # combinations sharing an ingredient are not ambiguous. False = legacy
     # (runner-up = second hit, whatever it writes; docs/AUDIT.md, G5).
     margin_over_distinct_outputs: bool = True
+    # Raw-span gate (docs/RAW_SPAN_GATE_PLAN.md): the raw transcript span must
+    # itself support the edit, judged on characters alone (backend.correction.
+    # raw_span). A value < 0 disables that part; both default to off, which
+    # reproduces every result published before the gate existed.
+    raw_span_min_sim: float = -1.0
+    raw_span_min_margin: float = -1.0
 
 
 @dataclass
@@ -83,6 +89,8 @@ class CandidateAudit:
     identity_protected: bool = False
     review_required: bool = False
     model: str | None = None  # extractor model identifier, for drift monitoring
+    raw_span_sim: float | None = None      # raw span vs written text (only when the raw-span gate is on)
+    raw_span_margin: float | None = None
 
 
 @dataclass

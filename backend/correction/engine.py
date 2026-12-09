@@ -61,6 +61,10 @@ def runner_up(
     return None
 
 
+def raw_span_gate_on(config: CorrectionConfig) -> bool:
+    return config.raw_span_min_sim >= 0 or config.raw_span_min_margin >= 0
+
+
 def evaluate_candidate(
     candidate: ExtractionCandidate,
     matches: list[MedicalMatch],
@@ -74,7 +78,10 @@ def evaluate_candidate(
     Decision rule:
       1. similarity >= auto_correct_threshold AND confidence >= confidence_threshold
          AND margin (top1 - top2 similarity) >= margin_threshold
+         AND (raw-span gate off, or the raw span supports the edit)
             -> corrected
+      1b. Same as (1) but the raw-span gate rejects it
+            -> review_required (the transcript text does not support the edit)
       2. Same as (1) but margin < margin_threshold
             -> review_required (ambiguous: top1 and top2 are too close to trust)
       3. similarity >= auto_correct_threshold AND confidence < confidence_threshold
@@ -128,6 +135,30 @@ def evaluate_candidate(
     would_auto_correct = (
         sim >= config.auto_correct_threshold and conf >= config.confidence_threshold
     )
+
+    raw_ok = True
+    if would_auto_correct and margin >= config.margin_threshold and raw_span_gate_on(config):
+        from backend.correction.raw_span import raw_span_passes, raw_span_signal
+        rs = raw_span_signal(candidate.raw_term, out_text)
+        raw_ok = raw_span_passes(rs, config.raw_span_min_sim, config.raw_span_min_margin)
+        base_audit_kwargs.update(raw_span_sim=rs.raw_sim, raw_span_margin=rs.raw_margin)
+        if not raw_ok:
+            flag = ReviewFlag(
+                original_term=candidate.raw_term,
+                suggested_term=out_text,
+                category=best["category"],
+                similarity=sim,
+                reason=(
+                    f"The transcript text {candidate.raw_term!r} does not support {out_text!r}: "
+                    f"character similarity {rs.raw_sim:.3f}, margin {rs.raw_margin:.3f} over the "
+                    f"closest different dictionary term ({rs.rival_text!r}). Needs human review."
+                ),
+            )
+            audit = CandidateAudit(
+                action="review_required", similarity=sim, review_required=True,
+                **base_audit_kwargs,
+            )
+            return "review_required", audit, None, flag
 
     if would_auto_correct and margin < config.margin_threshold:
         top2_name = top2["term"] if top2 else "n/a"

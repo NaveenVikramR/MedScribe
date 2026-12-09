@@ -48,6 +48,9 @@ class GateConfig:
     review: float = 0.80
     use_alias_replacement: bool = True
     margin_over_distinct_outputs: bool = True
+    # raw-span gate (backend.correction.raw_span); < 0 = off
+    raw_sim: float = -1.0
+    raw_margin: float = -1.0
 
     def correction_config(self) -> CorrectionConfig:
         return CorrectionConfig(
@@ -55,6 +58,7 @@ class GateConfig:
             confidence_threshold=self.conf, margin_threshold=self.margin,
             use_alias_replacement=self.use_alias_replacement,
             margin_over_distinct_outputs=self.margin_over_distinct_outputs,
+            raw_span_min_sim=self.raw_sim, raw_span_min_margin=self.raw_margin,
         )
 
 
@@ -122,9 +126,14 @@ class Features:
     linked_correctable: np.ndarray  # bool: overlaps a correctable item at all
     n_cases: int
     correctable_per_case: np.ndarray
+    # raw-span signals of the text that would be written (None = not computed)
+    raw_sim: np.ndarray | None = None
+    raw_margin: np.ndarray | None = None
+    raw_abbrev: np.ndarray | None = None
 
 
-def features(cases: list[dict], signals: dict, use_alias_replacement=True, margin_over_distinct_outputs=True) -> Features:
+def features(cases: list[dict], signals: dict, use_alias_replacement=True, margin_over_distinct_outputs=True,
+             raw_span: bool = False) -> Features:
     flags = CorrectionConfig(use_alias_replacement=use_alias_replacement,
                              margin_over_distinct_outputs=margin_over_distinct_outputs)
     rows = []
@@ -145,22 +154,36 @@ def features(cases: list[dict], signals: dict, use_alias_replacement=True, margi
             else:
                 sim, margin, written = 0.0, 0.0, None
             is_corr = bool(item and item["label_type"] == "correctable")
+            if raw_span and written is not None:
+                from backend.correction.raw_span import raw_span_signal
+                rs = raw_span_signal(rec["raw_term"], written)
+                raw = (rs.raw_sim, rs.raw_margin, rs.abbreviation)
+            else:
+                raw = (0.0, 0.0, False)
             rows.append((ci, sim, rec["confidence"], margin, bool(ms), ac_is_correct(rec, item, written),
-                         is_corr and ac_is_correct(rec, item, written), is_corr))
-    a = np.array(rows, dtype=object) if rows else np.zeros((0, 8), dtype=object)
+                         is_corr and ac_is_correct(rec, item, written), is_corr, *raw))
+    a = np.array(rows, dtype=object) if rows else np.zeros((0, 11), dtype=object)
     return Features(
         case_index=a[:, 0].astype(int), sim=a[:, 1].astype(float), conf=a[:, 2].astype(float),
         margin=a[:, 3].astype(float), has_matches=a[:, 4].astype(bool), ac_ok=a[:, 5].astype(bool),
         on_correctable=a[:, 6].astype(bool), linked_correctable=a[:, 7].astype(bool),
         n_cases=len(cases), correctable_per_case=correctable,
+        raw_sim=a[:, 8].astype(float) if raw_span else None,
+        raw_margin=a[:, 9].astype(float) if raw_span else None,
+        raw_abbrev=a[:, 10].astype(bool) if raw_span else None,
     )
 
 
 def actions(f: Features, cfg: GateConfig) -> dict[str, np.ndarray]:
     """Boolean masks per engine branch; mirrors evaluate_candidate exactly."""
     strong = f.has_matches & (f.sim >= cfg.sim) & (f.conf >= cfg.conf)
-    corrected = strong & (f.margin >= cfg.margin)
-    review_required = strong & (f.margin < cfg.margin)
+    passes = f.margin >= cfg.margin
+    if cfg.raw_sim >= 0 or cfg.raw_margin >= 0:
+        if f.raw_sim is None:
+            raise ValueError("raw-span gate requested but features were built without raw_span=True")
+        passes = passes & (f.raw_abbrev | ((f.raw_sim >= cfg.raw_sim) & (f.raw_margin >= cfg.raw_margin)))
+    corrected = strong & passes
+    review_required = strong & ~passes
     flagged = f.has_matches & ~strong & ((f.sim >= cfg.sim) | (f.sim >= cfg.review))
     ignored = ~(corrected | review_required | flagged)
     return dict(corrected=corrected, review_required=review_required, flagged=flagged, ignored=ignored)
