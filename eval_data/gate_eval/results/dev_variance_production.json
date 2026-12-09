@@ -76,5 +76,83 @@
         ]
       }
     }
+  },
+  "qwen-qwen3-8-27b_run1": {
+    "model": "qwen/qwen3.8-27b",
+    "n_candidates": 620,
+    "variants": {
+      "chosen (0.92 / 0.85 / 0.00)": {
+        "ac": 251.0,
+        "wrong": 34.0,
+        "gated": 381.0,
+        "review": 38.0,
+        "fixed_correctable": 178.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.09566618992051173,
+          0.1841145619992644
+        ]
+      },
+      "raw_span_full": {
+        "ac": 117.0,
+        "wrong": 4.0,
+        "gated": 381.0,
+        "review": 172.0,
+        "fixed_correctable": 89.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.009392217342228448,
+          0.08522351922298049
+        ]
+      },
+      "raw_span_only": {
+        "ac": 101.0,
+        "wrong": 4.0,
+        "gated": 381.0,
+        "review": 280.0,
+        "fixed_correctable": 73.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0108944837168104,
+          0.09830501862005897
+        ]
+      },
+      "confidence_only": {
+        "ac": 362.0,
+        "wrong": 144.0,
+        "gated": 381.0,
+        "review": 19.0,
+        "fixed_correctable": 179.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.3470081275039866,
+          0.45025808372207654
+        ]
+      },
+      "edit_distance": {
+        "ac": 52.0,
+        "wrong": 0.0,
+        "gated": 381.0,
+        "review": 0.0,
+        "fixed_correctable": 52.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.06848220870331961
+        ]
+      },
+      "llm_direct": {
+        "ac": 308.0,
+        "wrong": 97.0,
+        "gated": 381.0,
+        "review": 0.0,
+        "fixed_correctable": 180.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.26344049830632577,
+          0.3700325000740913
+        ]
+      }
+    }
   }
 }
