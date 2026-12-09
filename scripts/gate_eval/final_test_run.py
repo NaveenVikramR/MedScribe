@@ -70,7 +70,7 @@ def main() -> None:
     ap.add_argument("--backend", default="local", choices=["local", "production"])
     ap.add_argument("--dry-run-on-dev", action="store_true")
     ap.add_argument("--force-rerun", metavar="REASON")
-    ap.add_argument("--split", default="test", choices=["test", "confirm"],
+    ap.add_argument("--split", default="test", choices=["test", "confirm", "realnoise"],
                     help="confirm = the pre-registered confirmation set (docs/CONFIRMATION_PLAN.md)")
     args = ap.parse_args()
 
@@ -83,7 +83,7 @@ def main() -> None:
         sys.exit(f"label validation failed ({len(errors)} errors); refusing to run")
 
     split = "dev" if args.dry_run_on_dev else args.split
-    sealed = split in ("test", "confirm")
+    sealed = split in ("test", "confirm", "realnoise")
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"runs": []}
     if sealed:
         prior = [r for r in ledger["runs"] if r["backend"] == args.backend and r.get("split", "test") == split]

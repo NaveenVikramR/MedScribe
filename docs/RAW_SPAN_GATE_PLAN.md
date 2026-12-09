@@ -146,3 +146,37 @@ For comparison, `chosen` (0.92 / 0.85 / 0.00) made 141 / 11 on DEV.
 * similarity 1.00 means the retrieved match must be an exact embedding hit.
   In practice that requires the LLM's normalized term to be a dictionary
   surface.
+
+## Addendum: real-system noise set (written before it is evaluated)
+
+**Why:** in the main corpus, one person wrote both the noise models and the
+labels. This set takes its errors from real engines instead.
+
+**Data:** `eval_data/gate_eval/realnoise.json`, built by
+`scripts/gate_eval/real_noise.py`.
+* 100 new generator cases (seed 20261209). Only their clean transcripts are
+  used.
+* 82 spoken cases: espeak-ng TTS → faster-whisper small.en.
+* 18 scanned lists: rendered and degraded page → Tesseract 5.
+* Labels come from automatically aligning each engine's output to the clean
+  script. Doses are excluded.
+* 525 items: 152 correctable (150 ASR, 2 OCR), 256 already correct, 91 out
+  of dictionary, 26 abbreviations.
+* Raw engine outputs are committed in `realnoise_outputs.json`.
+
+**Known weaknesses, stated before scoring:**
+* Tesseract made almost no errors on these renderings, so this set is
+  effectively an ASR set.
+* Automatic alignment sometimes widens a span onto a neighbouring dose
+  (`clonase PAM1MG`), or maps a term onto unrelated words. This can only
+  make a correct auto-correction harder to score (exact span required), not
+  easier.
+* The labels have not been checked by hand.
+
+**Evaluation:** once per backend, with every configuration frozen. Nothing is
+tuned on this set.
+* `final_test_run.py --backend local --split realnoise`: legacy and offline
+  chosen.
+* `final_test_run.py --backend production --split realnoise`: chosen,
+  raw_span_full, the baselines and the ablations.
+* Both runs are ledgered. The same outcomes are reported as on TEST.
