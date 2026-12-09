@@ -33,6 +33,27 @@
       },
       "dev_selection_sha256": "cee33a482334154ea006e6f81daa6f8ff0f34c8fc1faceb374d4ae4ef5fe328e",
       "forced_rerun_reason": null
+    },
+    {
+      "backend": "production",
+      "split": "test",
+      "extractor_model": "openai/gpt-oss-120b",
+      "timestamp": "2026-12-09T10:27:47+00:00",
+      "git_head": "811bc4d9dadb0fd98aa1c9ff04e4a13e95952493",
+      "split_sha256": "fc5cdca81ab323bff1093b6b93b8d745d2a3a9d2a958206d80b151cc35e42b67",
+      "chosen": {
+        "sim": 0.92,
+        "conf": 0.85,
+        "margin": 0.0,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "dev_selection_sha256": "cde613fceb50327f1bf4b7701e1d6a5b55d189997a9a4cfa6c2ddee56c919c2d",
+      "dev_selection_rawspan_sha256": "a2bb2d14c06353603ade909438a9ac8f60ab33ccef6cba2a56b10e8df68e96ad",
+      "forced_rerun_reason": null
     }
   ],
   "post_hoc_analyses": [

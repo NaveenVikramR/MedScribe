@@ -1,0 +1,1668 @@
+{
+  "backend": "production",
+  "extractor_model": "openai/gpt-oss-120b",
+  "split": "test",
+  "split_sha256": "fc5cdca81ab323bff1093b6b93b8d745d2a3a9d2a958206d80b151cc35e42b67",
+  "git_head": "811bc4d9dadb0fd98aa1c9ff04e4a13e95952493",
+  "dev_selection_sha256": "cde613fceb50327f1bf4b7701e1d6a5b55d189997a9a4cfa6c2ddee56c919c2d",
+  "dev_ablations_sha256": "c59cecdf3986d34a3f7c559f4ed0799bbac9d5e5c82d3fba810a9463ad5a214b",
+  "timestamp": "2026-12-09T10:27:47+00:00",
+  "n_cases": 120,
+  "n_items": 704,
+  "n_candidates": 649,
+  "chosen": {
+    "config": {
+      "sim": 0.92,
+      "conf": 0.85,
+      "margin": 0.0,
+      "review": 0.8,
+      "use_alias_replacement": true,
+      "margin_over_distinct_outputs": true,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 393.0,
+      "ac": 137.0,
+      "correct": 118.0,
+      "wrong": 19.0,
+      "review": 144.0,
+      "ignored": 112.0,
+      "fixed_correctable": 90.0,
+      "reviewed_correctable": 91.0,
+      "correctable": 196.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.3486005089058524,
+      "wrong_ac_rate": 0.04834605597964377,
+      "wrong_ac_share": 0.1386861313868613,
+      "precision": 0.8613138686131386,
+      "review_rate": 0.366412213740458,
+      "ignored_rate": 0.28498727735368956,
+      "recall_correctable": 0.45918367346938777,
+      "correctable_left_silent": 0.07653061224489799
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.295390264076338,
+        0.40056438097402314
+      ],
+      "wrong_ac_rate": [
+        0.02763819095477387,
+        0.07200412371134018
+      ],
+      "wrong_ac_share": [
+        0.08196721311475409,
+        0.1971854939158762
+      ],
+      "precision": [
+        0.8028145060841239,
+        0.9180327868852459
+      ],
+      "review_rate": [
+        0.3161886607556364,
+        0.42195351429320743
+      ],
+      "ignored_rate": [
+        0.24365319536639335,
+        0.3307706766917293
+      ],
+      "recall_correctable": [
+        0.37809820577961256,
+        0.5392796584959542
+      ],
+      "correctable_left_silent": [
+        0.0412318265926513,
+        0.1164021164021164
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.08560994564532914,
+      0.208075508543821
+    ]
+  },
+  "legacy": {
+    "config": {
+      "sim": 0.9,
+      "conf": 0.7,
+      "margin": 0.05,
+      "review": 0.8,
+      "use_alias_replacement": false,
+      "margin_over_distinct_outputs": false,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 393.0,
+      "ac": 225.0,
+      "correct": 181.0,
+      "wrong": 44.0,
+      "review": 56.0,
+      "ignored": 112.0,
+      "fixed_correctable": 152.0,
+      "reviewed_correctable": 28.0,
+      "correctable": 196.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.5725190839694656,
+      "wrong_ac_rate": 0.11195928753180662,
+      "wrong_ac_share": 0.19555555555555557,
+      "precision": 0.8044444444444444,
+      "review_rate": 0.14249363867684478,
+      "ignored_rate": 0.28498727735368956,
+      "recall_correctable": 0.7755102040816326,
+      "correctable_left_silent": 0.08163265306122447
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.5234539084539085,
+        0.6195426703481545
+      ],
+      "wrong_ac_rate": [
+        0.0816313104189044,
+        0.145
+      ],
+      "wrong_ac_share": [
+        0.14422965116279068,
+        0.2520342283254765
+      ],
+      "precision": [
+        0.7479657716745234,
+        0.8557703488372093
+      ],
+      "review_rate": [
+        0.10885807339757579,
+        0.17980909831841116
+      ],
+      "ignored_rate": [
+        0.24365319536639335,
+        0.3307706766917293
+      ],
+      "recall_correctable": [
+        0.710894459547237,
+        0.8359810044236273
+      ],
+      "correctable_left_silent": [
+        0.04493962770417575,
+        0.1236572996341869
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.14583378819432175,
+      0.25349004643346873
+    ]
+  },
+  "legacy_thresholds_fixed_logic": {
+    "config": {
+      "sim": 0.9,
+      "conf": 0.7,
+      "margin": 0.05,
+      "review": 0.8,
+      "use_alias_replacement": true,
+      "margin_over_distinct_outputs": true,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 393.0,
+      "ac": 228.0,
+      "correct": 184.0,
+      "wrong": 44.0,
+      "review": 53.0,
+      "ignored": 112.0,
+      "fixed_correctable": 152.0,
+      "reviewed_correctable": 28.0,
+      "correctable": 196.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.5801526717557252,
+      "wrong_ac_rate": 0.11195928753180662,
+      "wrong_ac_share": 0.19298245614035087,
+      "precision": 0.8070175438596491,
+      "review_rate": 0.13486005089058525,
+      "ignored_rate": 0.28498727735368956,
+      "recall_correctable": 0.7755102040816326,
+      "correctable_left_silent": 0.08163265306122447
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.5319627596531721,
+        0.6259351620947631
+      ],
+      "wrong_ac_rate": [
+        0.0816313104189044,
+        0.145
+      ],
+      "wrong_ac_share": [
+        0.14285714285714285,
+        0.24795673534676455
+      ],
+      "precision": [
+        0.7520432646532353,
+        0.8571428571428571
+      ],
+      "review_rate": [
+        0.10218739251729278,
+        0.1715112306339219
+      ],
+      "ignored_rate": [
+        0.24365319536639335,
+        0.3307706766917293
+      ],
+      "recall_correctable": [
+        0.710894459547237,
+        0.8359810044236273
+      ],
+      "correctable_left_silent": [
+        0.04493962770417575,
+        0.1236572996341869
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.1438626023511746,
+      0.2502755028491107
+    ]
+  },
+  "ablations": {
+    "at_operating_point": [
+      [
+        "no gate (auto-correct every retrieved match)",
+        {
+          "config": {
+            "sim": 0.0,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 393.0,
+            "ac": 393.0,
+            "correct": 209.0,
+            "wrong": 184.0,
+            "review": 0.0,
+            "ignored": 0.0,
+            "fixed_correctable": 177.0,
+            "reviewed_correctable": 0.0,
+            "correctable": 196.0
+          },
+          "rates": {
+            "auto_correct_rate": 1.0,
+            "wrong_ac_rate": 0.4681933842239186,
+            "wrong_ac_share": 0.4681933842239186,
+            "precision": 0.5318066157760815,
+            "review_rate": 0.0,
+            "ignored_rate": 0.0,
+            "recall_correctable": 0.9030612244897959,
+            "correctable_left_silent": 0.09693877551020413
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              1.0,
+              1.0
+            ],
+            "wrong_ac_rate": [
+              0.42193614688955877,
+              0.5182481210443036
+            ],
+            "wrong_ac_share": [
+              0.42193614688955877,
+              0.5182481210443036
+            ],
+            "precision": [
+              0.4817518789556962,
+              0.5780638531104411
+            ],
+            "review_rate": [
+              0.0,
+              0.0
+            ],
+            "ignored_rate": [
+              0.0,
+              0.0
+            ],
+            "recall_correctable": [
+              0.8564095744680851,
+              0.9441694867456288
+            ],
+            "correctable_left_silent": [
+              0.05583051325437107,
+              0.14359042553191492
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.4179895783100457,
+            0.518879690190071
+          ]
+        }
+      ],
+      [
+        "similarity only",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 393.0,
+            "ac": 246.0,
+            "correct": 206.0,
+            "wrong": 40.0,
+            "review": 35.0,
+            "ignored": 112.0,
+            "fixed_correctable": 174.0,
+            "reviewed_correctable": 4.0,
+            "correctable": 196.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.6259541984732825,
+            "wrong_ac_rate": 0.10178117048346055,
+            "wrong_ac_share": 0.16260162601626016,
+            "precision": 0.8373983739837398,
+            "review_rate": 0.089058524173028,
+            "ignored_rate": 0.28498727735368956,
+            "recall_correctable": 0.8877551020408163,
+            "correctable_left_silent": 0.09183673469387754
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.5756075330284552,
+              0.6723377014376878
+            ],
+            "wrong_ac_rate": [
+              0.07304327050871486,
+              0.13383941877794336
+            ],
+            "wrong_ac_share": [
+              0.11969111969111969,
+              0.2107486441115702
+            ],
+            "precision": [
+              0.7892513558884298,
+              0.8803088803088803
+            ],
+            "review_rate": [
+              0.0651015625,
+              0.11688392453317825
+            ],
+            "ignored_rate": [
+              0.24365319536639335,
+              0.3307706766917293
+            ],
+            "recall_correctable": [
+              0.8402055971378807,
+              0.9313725490196079
+            ],
+            "correctable_left_silent": [
+              0.050761421319796995,
+              0.13793579729472283
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.11877751406969334,
+            0.21476680314484514
+          ]
+        }
+      ],
+      [
+        "similarity + confidence",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 393.0,
+            "ac": 137.0,
+            "correct": 118.0,
+            "wrong": 19.0,
+            "review": 144.0,
+            "ignored": 112.0,
+            "fixed_correctable": 90.0,
+            "reviewed_correctable": 91.0,
+            "correctable": 196.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.3486005089058524,
+            "wrong_ac_rate": 0.04834605597964377,
+            "wrong_ac_share": 0.1386861313868613,
+            "precision": 0.8613138686131386,
+            "review_rate": 0.366412213740458,
+            "ignored_rate": 0.28498727735368956,
+            "recall_correctable": 0.45918367346938777,
+            "correctable_left_silent": 0.07653061224489799
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.295390264076338,
+              0.40056438097402314
+            ],
+            "wrong_ac_rate": [
+              0.02763819095477387,
+              0.07200412371134018
+            ],
+            "wrong_ac_share": [
+              0.08196721311475409,
+              0.1971854939158762
+            ],
+            "precision": [
+              0.8028145060841239,
+              0.9180327868852459
+            ],
+            "review_rate": [
+              0.3161886607556364,
+              0.42195351429320743
+            ],
+            "ignored_rate": [
+              0.24365319536639335,
+              0.3307706766917293
+            ],
+            "recall_correctable": [
+              0.37809820577961256,
+              0.5392796584959542
+            ],
+            "correctable_left_silent": [
+              0.0412318265926513,
+              0.1164021164021164
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.08560994564532914,
+            0.208075508543821
+          ]
+        }
+      ],
+      [
+        "similarity + confidence + margin (chosen)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": 0.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 393.0,
+            "ac": 137.0,
+            "correct": 118.0,
+            "wrong": 19.0,
+            "review": 144.0,
+            "ignored": 112.0,
+            "fixed_correctable": 90.0,
+            "reviewed_correctable": 91.0,
+            "correctable": 196.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.3486005089058524,
+            "wrong_ac_rate": 0.04834605597964377,
+            "wrong_ac_share": 0.1386861313868613,
+            "precision": 0.8613138686131386,
+            "review_rate": 0.366412213740458,
+            "ignored_rate": 0.28498727735368956,
+            "recall_correctable": 0.45918367346938777,
+            "correctable_left_silent": 0.07653061224489799
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.295390264076338,
+              0.40056438097402314
+            ],
+            "wrong_ac_rate": [
+              0.02763819095477387,
+              0.07200412371134018
+            ],
+            "wrong_ac_share": [
+              0.08196721311475409,
+              0.1971854939158762
+            ],
+            "precision": [
+              0.8028145060841239,
+              0.9180327868852459
+            ],
+            "review_rate": [
+              0.3161886607556364,
+              0.42195351429320743
+            ],
+            "ignored_rate": [
+              0.24365319536639335,
+              0.3307706766917293
+            ],
+            "recall_correctable": [
+              0.37809820577961256,
+              0.5392796584959542
+            ],
+            "correctable_left_silent": [
+              0.0412318265926513,
+              0.1164021164021164
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.08560994564532914,
+            0.208075508543821
+          ]
+        }
+      ],
+      [
+        "chosen thresholds, legacy logic (combination insert, raw margin)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": 0.0,
+            "review": 0.8,
+            "use_alias_replacement": false,
+            "margin_over_distinct_outputs": false,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 393.0,
+            "ac": 137.0,
+            "correct": 115.0,
+            "wrong": 22.0,
+            "review": 144.0,
+            "ignored": 112.0,
+            "fixed_correctable": 90.0,
+            "reviewed_correctable": 91.0,
+            "correctable": 196.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.3486005089058524,
+            "wrong_ac_rate": 0.05597964376590331,
+            "wrong_ac_share": 0.16058394160583941,
+            "precision": 0.8394160583941606,
+            "review_rate": 0.366412213740458,
+            "ignored_rate": 0.28498727735368956,
+            "recall_correctable": 0.45918367346938777,
+            "correctable_left_silent": 0.07653061224489799
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.295390264076338,
+              0.40056438097402314
+            ],
+            "wrong_ac_rate": [
+              0.03342173129394667,
+              0.08257225632889562
+            ],
+            "wrong_ac_share": [
+              0.0979020979020979,
+              0.22758620689655173
+            ],
+            "precision": [
+              0.7724137931034483,
+              0.9020979020979021
+            ],
+            "review_rate": [
+              0.3161886607556364,
+              0.42195351429320743
+            ],
+            "ignored_rate": [
+              0.24365319536639335,
+              0.3307706766917293
+            ],
+            "recall_correctable": [
+              0.37809820577961256,
+              0.5392796584959542
+            ],
+            "correctable_left_silent": [
+              0.0412318265926513,
+              0.1164021164021164
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.10345828494009529,
+            0.2329712326678292
+          ]
+        }
+      ]
+    ],
+    "retuned": [
+      [
+        "similarity only (re-tuned on DEV)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 393.0,
+            "ac": 246.0,
+            "correct": 206.0,
+            "wrong": 40.0,
+            "review": 35.0,
+            "ignored": 112.0,
+            "fixed_correctable": 174.0,
+            "reviewed_correctable": 4.0,
+            "correctable": 196.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.6259541984732825,
+            "wrong_ac_rate": 0.10178117048346055,
+            "wrong_ac_share": 0.16260162601626016,
+            "precision": 0.8373983739837398,
+            "review_rate": 0.089058524173028,
+            "ignored_rate": 0.28498727735368956,
+            "recall_correctable": 0.8877551020408163,
+            "correctable_left_silent": 0.09183673469387754
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.5756075330284552,
+              0.6723377014376878
+            ],
+            "wrong_ac_rate": [
+              0.07304327050871486,
+              0.13383941877794336
+            ],
+            "wrong_ac_share": [
+              0.11969111969111969,
+              0.2107486441115702
+            ],
+            "precision": [
+              0.7892513558884298,
+              0.8803088803088803
+            ],
+            "review_rate": [
+              0.0651015625,
+              0.11688392453317825
+            ],
+            "ignored_rate": [
+              0.24365319536639335,
+              0.3307706766917293
+            ],
+            "recall_correctable": [
+              0.8402055971378807,
+              0.9313725490196079
+            ],
+            "correctable_left_silent": [
+              0.050761421319796995,
+              0.13793579729472283
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.11877751406969334,
+            0.21476680314484514
+          ]
+        }
+      ],
+      [
+        "similarity + confidence (re-tuned on DEV)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 393.0,
+            "ac": 137.0,
+            "correct": 118.0,
+            "wrong": 19.0,
+            "review": 144.0,
+            "ignored": 112.0,
+            "fixed_correctable": 90.0,
+            "reviewed_correctable": 91.0,
+            "correctable": 196.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.3486005089058524,
+            "wrong_ac_rate": 0.04834605597964377,
+            "wrong_ac_share": 0.1386861313868613,
+            "precision": 0.8613138686131386,
+            "review_rate": 0.366412213740458,
+            "ignored_rate": 0.28498727735368956,
+            "recall_correctable": 0.45918367346938777,
+            "correctable_left_silent": 0.07653061224489799
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.295390264076338,
+              0.40056438097402314
+            ],
+            "wrong_ac_rate": [
+              0.02763819095477387,
+              0.07200412371134018
+            ],
+            "wrong_ac_share": [
+              0.08196721311475409,
+              0.1971854939158762
+            ],
+            "precision": [
+              0.8028145060841239,
+              0.9180327868852459
+            ],
+            "review_rate": [
+              0.3161886607556364,
+              0.42195351429320743
+            ],
+            "ignored_rate": [
+              0.24365319536639335,
+              0.3307706766917293
+            ],
+            "recall_correctable": [
+              0.37809820577961256,
+              0.5392796584959542
+            ],
+            "correctable_left_silent": [
+              0.0412318265926513,
+              0.1164021164021164
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.08560994564532914,
+            0.208075508543821
+          ]
+        }
+      ],
+      [
+        "similarity + confidence + margin (chosen)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": 0.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 393.0,
+            "ac": 137.0,
+            "correct": 118.0,
+            "wrong": 19.0,
+            "review": 144.0,
+            "ignored": 112.0,
+            "fixed_correctable": 90.0,
+            "reviewed_correctable": 91.0,
+            "correctable": 196.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.3486005089058524,
+            "wrong_ac_rate": 0.04834605597964377,
+            "wrong_ac_share": 0.1386861313868613,
+            "precision": 0.8613138686131386,
+            "review_rate": 0.366412213740458,
+            "ignored_rate": 0.28498727735368956,
+            "recall_correctable": 0.45918367346938777,
+            "correctable_left_silent": 0.07653061224489799
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.295390264076338,
+              0.40056438097402314
+            ],
+            "wrong_ac_rate": [
+              0.02763819095477387,
+              0.07200412371134018
+            ],
+            "wrong_ac_share": [
+              0.08196721311475409,
+              0.1971854939158762
+            ],
+            "precision": [
+              0.8028145060841239,
+              0.9180327868852459
+            ],
+            "review_rate": [
+              0.3161886607556364,
+              0.42195351429320743
+            ],
+            "ignored_rate": [
+              0.24365319536639335,
+              0.3307706766917293
+            ],
+            "recall_correctable": [
+              0.37809820577961256,
+              0.5392796584959542
+            ],
+            "correctable_left_silent": [
+              0.0412318265926513,
+              0.1164021164021164
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.08560994564532914,
+            0.208075508543821
+          ]
+        }
+      ]
+    ]
+  },
+  "wrong_auto_corrections_chosen": [
+    {
+      "case_id": "gate_0001",
+      "raw": "seizures",
+      "written": "Seizure",
+      "label_type": "out_of_dictionary",
+      "gold": "seizures"
+    },
+    {
+      "case_id": "gate_0003",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Quetiapine"
+    },
+    {
+      "case_id": "gate_0004",
+      "raw": "seizures",
+      "written": "Seizure",
+      "label_type": "out_of_dictionary",
+      "gold": "seizures"
+    },
+    {
+      "case_id": "gate_0019",
+      "raw": "hydrozine",
+      "written": "Hydroxyzine",
+      "label_type": "ambiguous",
+      "gold": "Hydralazine"
+    },
+    {
+      "case_id": "gate_0023",
+      "raw": "glipiride",
+      "written": "Glipizide",
+      "label_type": "ambiguous",
+      "gold": "Glipizide"
+    },
+    {
+      "case_id": "gate_0034",
+      "raw": "amlodarone",
+      "written": "Amlodipine Besylate",
+      "label_type": "ambiguous",
+      "gold": "Amlodipine"
+    },
+    {
+      "case_id": "gate_0034",
+      "raw": "hydrochloroquine",
+      "written": "Hydroxychloroquine",
+      "label_type": "ambiguous",
+      "gold": "Hydroxychloroquine"
+    },
+    {
+      "case_id": "gate_0037",
+      "raw": "Xanax",
+      "written": "Alprazolam",
+      "label_type": "out_of_dictionary",
+      "gold": "Xanax"
+    },
+    {
+      "case_id": "gate_0037",
+      "raw": "trazodol",
+      "written": "Trazodone",
+      "label_type": "ambiguous",
+      "gold": "Tramadol"
+    },
+    {
+      "case_id": "gate_0039",
+      "raw": "Predniso1one",
+      "written": "Prednisone",
+      "label_type": "out_of_dictionary",
+      "gold": "Prednisolone"
+    },
+    {
+      "case_id": "gate_0046",
+      "raw": "trazodol",
+      "written": "Trazodone",
+      "label_type": "ambiguous",
+      "gold": "Trazodone"
+    },
+    {
+      "case_id": "gate_0055",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Olanzapine"
+    },
+    {
+      "case_id": "gate_0069",
+      "raw": "Zoloft",
+      "written": "Sertraline Hcl",
+      "label_type": "out_of_dictionary",
+      "gold": "Zoloft"
+    },
+    {
+      "case_id": "gate_0088",
+      "raw": "glipiride",
+      "written": "Glipizide",
+      "label_type": "ambiguous",
+      "gold": "Glimepiride"
+    },
+    {
+      "case_id": "gate_0093",
+      "raw": "Xanax",
+      "written": "Alprazolam",
+      "label_type": "out_of_dictionary",
+      "gold": "Xanax"
+    },
+    {
+      "case_id": "gate_0100",
+      "raw": "hydrozine",
+      "written": "Hydroxyzine",
+      "label_type": "ambiguous",
+      "gold": "Hydroxyzine"
+    },
+    {
+      "case_id": "gate_0107",
+      "raw": "cartopril",
+      "written": "Captopril",
+      "label_type": "ambiguous",
+      "gold": "Captopril"
+    },
+    {
+      "case_id": "gate_0107",
+      "raw": "hydrochloroquine",
+      "written": "Hydroxychloroquine",
+      "label_type": "ambiguous",
+      "gold": "Hydrochlorothiazide"
+    },
+    {
+      "case_id": "gate_0126",
+      "raw": "cartopril",
+      "written": "Captopril",
+      "label_type": "ambiguous",
+      "gold": "Carvedilol"
+    }
+  ],
+  "wrong_auto_corrections_legacy": [
+    {
+      "case_id": "gate_0001",
+      "raw": "seizures",
+      "written": "Seizure",
+      "label_type": "out_of_dictionary",
+      "gold": "seizures"
+    },
+    {
+      "case_id": "gate_0003",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Quetiapine"
+    },
+    {
+      "case_id": "gate_0004",
+      "raw": "seizures",
+      "written": "Seizure",
+      "label_type": "out_of_dictionary",
+      "gold": "seizures"
+    },
+    {
+      "case_id": "gate_0007",
+      "raw": "hydrochloroquine",
+      "written": "Hydroxychloroquine",
+      "label_type": "ambiguous",
+      "gold": "Hydrochlorothiazide"
+    },
+    {
+      "case_id": "gate_0019",
+      "raw": "hydrozine",
+      "written": "Hydroxyzine",
+      "label_type": "ambiguous",
+      "gold": "Hydralazine"
+    },
+    {
+      "case_id": "gate_0023",
+      "raw": "glipiride",
+      "written": "Glipizide",
+      "label_type": "ambiguous",
+      "gold": "Glipizide"
+    },
+    {
+      "case_id": "gate_0031",
+      "raw": "glipiride",
+      "written": "Glipizide",
+      "label_type": "ambiguous",
+      "gold": "Glipizide"
+    },
+    {
+      "case_id": "gate_0032",
+      "raw": "Prednisolone",
+      "written": "Prednisone",
+      "label_type": "out_of_dictionary",
+      "gold": "Prednisolone"
+    },
+    {
+      "case_id": "gate_0032",
+      "raw": "glypizide",
+      "written": "Glipizide",
+      "label_type": "ambiguous",
+      "gold": "Glyburide"
+    },
+    {
+      "case_id": "gate_0034",
+      "raw": "amlodarone",
+      "written": "Amlodipine Besylate",
+      "label_type": "ambiguous",
+      "gold": "Amlodipine"
+    },
+    {
+      "case_id": "gate_0034",
+      "raw": "hydrochloroquine",
+      "written": "Hydroxychloroquine",
+      "label_type": "ambiguous",
+      "gold": "Hydroxychloroquine"
+    },
+    {
+      "case_id": "gate_0037",
+      "raw": "Xanax",
+      "written": "Alprazolam",
+      "label_type": "out_of_dictionary",
+      "gold": "Xanax"
+    },
+    {
+      "case_id": "gate_0037",
+      "raw": "trazodol",
+      "written": "Trazodone",
+      "label_type": "ambiguous",
+      "gold": "Tramadol"
+    },
+    {
+      "case_id": "gate_0039",
+      "raw": "Predniso1one",
+      "written": "Prednisone",
+      "label_type": "out_of_dictionary",
+      "gold": "Prednisolone"
+    },
+    {
+      "case_id": "gate_0039",
+      "raw": "sertrazine",
+      "written": "Sertraline Hcl",
+      "label_type": "ambiguous",
+      "gold": "Cetirizine"
+    },
+    {
+      "case_id": "gate_0043",
+      "raw": "trazodol",
+      "written": "Trazodone",
+      "label_type": "ambiguous",
+      "gold": "Tramadol"
+    },
+    {
+      "case_id": "gate_0046",
+      "raw": "trazodol",
+      "written": "Trazodone",
+      "label_type": "ambiguous",
+      "gold": "Trazodone"
+    },
+    {
+      "case_id": "gate_0052",
+      "raw": "hydrochloroquine",
+      "written": "Hydroxychloroquine",
+      "label_type": "ambiguous",
+      "gold": "Hydroxychloroquine"
+    },
+    {
+      "case_id": "gate_0055",
+      "raw": "olprazo1am",
+      "written": "Olanzapine",
+      "label_type": "correctable",
+      "gold": "Alprazolam"
+    },
+    {
+      "case_id": "gate_0055",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Olanzapine"
+    },
+    {
+      "case_id": "gate_0069",
+      "raw": "Zoloft",
+      "written": "Sertraline Hcl",
+      "label_type": "out_of_dictionary",
+      "gold": "Zoloft"
+    },
+    {
+      "case_id": "gate_0074",
+      "raw": "clonating",
+      "written": "Clonidine",
+      "label_type": "ambiguous",
+      "gold": "Clonidine"
+    },
+    {
+      "case_id": "gate_0088",
+      "raw": "glipiride",
+      "written": "Glipizide",
+      "label_type": "ambiguous",
+      "gold": "Glimepiride"
+    },
+    {
+      "case_id": "gate_0093",
+      "raw": "Xanax",
+      "written": "Alprazolam",
+      "label_type": "out_of_dictionary",
+      "gold": "Xanax"
+    },
+    {
+      "case_id": "gate_0100",
+      "raw": "hydrozine",
+      "written": "Hydroxyzine",
+      "label_type": "ambiguous",
+      "gold": "Hydroxyzine"
+    },
+    {
+      "case_id": "gate_0104",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Olanzapine"
+    },
+    {
+      "case_id": "gate_0107",
+      "raw": "cartopril",
+      "written": "Captopril",
+      "label_type": "ambiguous",
+      "gold": "Captopril"
+    },
+    {
+      "case_id": "gate_0107",
+      "raw": "hydrochloroquine",
+      "written": "Hydroxychloroquine",
+      "label_type": "ambiguous",
+      "gold": "Hydrochlorothiazide"
+    },
+    {
+      "case_id": "gate_0126",
+      "raw": "cartopril",
+      "written": "Captopril",
+      "label_type": "ambiguous",
+      "gold": "Carvedilol"
+    },
+    {
+      "case_id": "gate_0135",
+      "raw": "hydrochloroquine",
+      "written": "Hydroxychloroquine",
+      "label_type": "ambiguous",
+      "gold": "Hydroxychloroquine"
+    },
+    {
+      "case_id": "gate_0151",
+      "raw": "glipiride",
+      "written": "Glipizide",
+      "label_type": "ambiguous",
+      "gold": "Glipizide"
+    },
+    {
+      "case_id": "gate_0158",
+      "raw": "trazodol",
+      "written": "Trazodone",
+      "label_type": "ambiguous",
+      "gold": "Tramadol"
+    },
+    {
+      "case_id": "gate_0161",
+      "raw": "glypizide",
+      "written": "Glipizide",
+      "label_type": "ambiguous",
+      "gold": "Glipizide"
+    },
+    {
+      "case_id": "gate_0180",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Olanzapine"
+    },
+    {
+      "case_id": "gate_0202",
+      "raw": "Prednisolone",
+      "written": "Prednisone",
+      "label_type": "out_of_dictionary",
+      "gold": "Prednisolone"
+    },
+    {
+      "case_id": "gate_0217",
+      "raw": "clonating",
+      "written": "Clonidine",
+      "label_type": "ambiguous",
+      "gold": "Clonidine"
+    },
+    {
+      "case_id": "gate_0226",
+      "raw": "sertrazine",
+      "written": "Sertraline Hcl",
+      "label_type": "ambiguous",
+      "gold": "Sertraline"
+    },
+    {
+      "case_id": "gate_0015",
+      "raw": "NKDA",
+      "written": "Drug Allergies",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "gate_0017",
+      "raw": "NKDA",
+      "written": "Drug Allergies",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "gate_0048",
+      "raw": "NKDA",
+      "written": "Drug Allergies",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "gate_0069",
+      "raw": "NKDA",
+      "written": "Drug Allergies",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "gate_0084",
+      "raw": "NKDA",
+      "written": "Drug Allergies",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "gate_0133",
+      "raw": "NKDA",
+      "written": "Drug Allergies",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "gate_0217",
+      "raw": "NKDA",
+      "written": "Drug Allergies",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    }
+  ],
+  "dose_unit_items": {
+    "total": 63,
+    "outcomes": {
+      "not_extracted": 63
+    }
+  },
+  "dev_selection_rawspan_sha256": "a2bb2d14c06353603ade909438a9ac8f60ab33ccef6cba2a56b10e8df68e96ad",
+  "raw_span_and_baselines": {
+    "raw_span_full": {
+      "config": {
+        "sim": 1.0,
+        "conf": 0.75,
+        "margin": 0.03,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": 0.9,
+        "raw_margin": 0.05
+      },
+      "counts": {
+        "gated": 393.0,
+        "ac": 102.0,
+        "correct": 98.0,
+        "wrong": 4.0,
+        "review": 179.0,
+        "ignored": 112.0,
+        "fixed_correctable": 70.0,
+        "reviewed_correctable": 111.0,
+        "correctable": 196.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.2595419847328244,
+        "wrong_ac_rate": 0.010178117048346057,
+        "wrong_ac_share": 0.0392156862745098,
+        "precision": 0.9607843137254902,
+        "review_rate": 0.455470737913486,
+        "ignored_rate": 0.28498727735368956,
+        "recall_correctable": 0.35714285714285715,
+        "correctable_left_silent": 0.07653061224489799
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.21409921671018275,
+          0.3053506743343634
+        ],
+        "wrong_ac_rate": [
+          0.0024689837620872103,
+          0.02083469321148824
+        ],
+        "wrong_ac_share": [
+          0.009345794392523364,
+          0.08247659131750684
+        ],
+        "precision": [
+          0.9175234086824932,
+          0.9906542056074766
+        ],
+        "review_rate": [
+          0.4030405597993387,
+          0.508646328948596
+        ],
+        "ignored_rate": [
+          0.24365319536639335,
+          0.3307706766917293
+        ],
+        "recall_correctable": [
+          0.2835030872705221,
+          0.43350193525686137
+        ],
+        "correctable_left_silent": [
+          0.0412318265926513,
+          0.1164021164021164
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.010786651332694464,
+        0.09737096247713412
+      ]
+    },
+    "raw_span_only": {
+      "config": {
+        "sim": 0.0,
+        "conf": -1.0,
+        "margin": -1.0,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": 0.9,
+        "raw_margin": 0.2
+      },
+      "counts": {
+        "gated": 393.0,
+        "ac": 101.0,
+        "correct": 92.0,
+        "wrong": 9.0,
+        "review": 292.0,
+        "ignored": 0.0,
+        "fixed_correctable": 64.0,
+        "reviewed_correctable": 130.0,
+        "correctable": 196.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.25699745547073793,
+        "wrong_ac_rate": 0.022900763358778626,
+        "wrong_ac_share": 0.0891089108910891,
+        "precision": 0.9108910891089109,
+        "review_rate": 0.7430025445292621,
+        "ignored_rate": 0.0,
+        "recall_correctable": 0.32653061224489793,
+        "correctable_left_silent": 0.010204081632653073
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.2141057934508816,
+          0.29947981126237627
+        ],
+        "wrong_ac_rate": [
+          0.010101010101010102,
+          0.03825171462027434
+        ],
+        "wrong_ac_share": [
+          0.04,
+          0.14942797292942314
+        ],
+        "precision": [
+          0.8505720270705768,
+          0.96
+        ],
+        "review_rate": [
+          0.7005201887376238,
+          0.7858942065491183
+        ],
+        "ignored_rate": [
+          0.0,
+          0.0
+        ],
+        "recall_correctable": [
+          0.25806451612903225,
+          0.39691276574754597
+        ],
+        "correctable_left_silent": [
+          0.0,
+          0.025513474620617434
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.04155947027919754,
+        0.16242560904806885
+      ]
+    },
+    "confidence_only": {
+      "config": {
+        "sim": 0.0,
+        "conf": 0.71,
+        "margin": -1.0,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "counts": {
+        "gated": 393.0,
+        "ac": 299.0,
+        "correct": 167.0,
+        "wrong": 132.0,
+        "review": 94.0,
+        "ignored": 0.0,
+        "fixed_correctable": 135.0,
+        "reviewed_correctable": 57.0,
+        "correctable": 196.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.7608142493638677,
+        "wrong_ac_rate": 0.33587786259541985,
+        "wrong_ac_share": 0.4414715719063545,
+        "precision": 0.5585284280936454,
+        "review_rate": 0.23918575063613232,
+        "ignored_rate": 0.0,
+        "recall_correctable": 0.6887755102040817,
+        "correctable_left_silent": 0.020408163265306145
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.7192083312173074,
+          0.7980301559335036
+        ],
+        "wrong_ac_rate": [
+          0.29198966408268734,
+          0.38630945765725716
+        ],
+        "wrong_ac_share": [
+          0.3888888888888889,
+          0.5
+        ],
+        "precision": [
+          0.5,
+          0.6111111111111112
+        ],
+        "review_rate": [
+          0.20196984406649648,
+          0.28079166878269257
+        ],
+        "ignored_rate": [
+          0.0,
+          0.0
+        ],
+        "recall_correctable": [
+          0.6192605941459152,
+          0.7540128868238801
+        ],
+        "correctable_left_silent": [
+          0.004830917874396157,
+          0.0414561744386874
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.38434244453256394,
+        0.4997719982363843
+      ]
+    },
+    "edit_distance": {
+      "config": {
+        "sim": 0.92,
+        "conf": -1.0,
+        "margin": 0.05,
+        "review": 2.0,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "counts": {
+        "gated": 393.0,
+        "ac": 46.0,
+        "correct": 46.0,
+        "wrong": 0.0,
+        "review": 0.0,
+        "ignored": 347.0,
+        "fixed_correctable": 46.0,
+        "reviewed_correctable": 0.0,
+        "correctable": 196.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.11704834605597965,
+        "wrong_ac_rate": 0.0,
+        "wrong_ac_share": 0.0,
+        "precision": 1.0,
+        "review_rate": 0.0,
+        "ignored_rate": 0.8829516539440203,
+        "recall_correctable": 0.23469387755102042,
+        "correctable_left_silent": 0.7653061224489796
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.082926197396689,
+          0.15459061706260271
+        ],
+        "wrong_ac_rate": [
+          0.0,
+          0.0
+        ],
+        "wrong_ac_share": [
+          0.0,
+          0.0
+        ],
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "review_rate": [
+          0.0,
+          0.0
+        ],
+        "ignored_rate": [
+          0.8454093829373973,
+          0.9170738026033111
+        ],
+        "recall_correctable": [
+          0.17142857142857143,
+          0.3000117370892018
+        ],
+        "correctable_left_silent": [
+          0.6999882629107981,
+          0.8285714285714285
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.0,
+        0.07706182705190073
+      ]
+    },
+    "llm_direct": {
+      "config": {
+        "sim": 0.0,
+        "conf": -1.0,
+        "margin": -1.0,
+        "review": 2.0,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "counts": {
+        "gated": 393.0,
+        "ac": 304.0,
+        "correct": 206.0,
+        "wrong": 98.0,
+        "review": 0.0,
+        "ignored": 89.0,
+        "fixed_correctable": 174.0,
+        "reviewed_correctable": 0.0,
+        "correctable": 196.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.7735368956743003,
+        "wrong_ac_rate": 0.24936386768447838,
+        "wrong_ac_share": 0.3223684210526316,
+        "precision": 0.6776315789473685,
+        "review_rate": 0.0,
+        "ignored_rate": 0.22646310432569974,
+        "recall_correctable": 0.8877551020408163,
+        "correctable_left_silent": 0.11224489795918369
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.7311411331267738,
+          0.8158633807262912
+        ],
+        "wrong_ac_rate": [
+          0.20929935927859517,
+          0.2953976328437317
+        ],
+        "wrong_ac_share": [
+          0.27364864864864863,
+          0.3758945063966614
+        ],
+        "precision": [
+          0.6241054936033386,
+          0.7263513513513513
+        ],
+        "review_rate": [
+          0.0,
+          0.0
+        ],
+        "ignored_rate": [
+          0.18413661927370883,
+          0.26885886687322613
+        ],
+        "recall_correctable": [
+          0.8402055971378807,
+          0.9313725490196079
+        ],
+        "correctable_left_silent": [
+          0.06862745098039214,
+          0.15979440286211927
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.27014427198770286,
+        0.37809605488671527
+      ],
+      "identity_protected": {
+        "identity_protected": 256,
+        "llm_would_change": 25,
+        "of_which_acceptable": 0
+      }
+    }
+  },
+  "wrong_auto_corrections_raw_span_full": [
+    {
+      "case_id": "gate_0003",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Quetiapine"
+    },
+    {
+      "case_id": "gate_0055",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Olanzapine"
+    },
+    {
+      "case_id": "gate_0104",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Olanzapine"
+    },
+    {
+      "case_id": "gate_0180",
+      "raw": "quetapine",
+      "written": "Quetiapine",
+      "label_type": "ambiguous",
+      "gold": "Olanzapine"
+    }
+  ]
+}
