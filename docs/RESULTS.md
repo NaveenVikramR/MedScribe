@@ -14,8 +14,10 @@ result is no better than the old one, this document says so.
   wired into the same harness (`--backend production`) but could not be run:
   Groq, Hugging Face and Postgres were unreachable from the build environment.
   **These numbers say nothing about how the production stack performs.**
-  The production stack was later run on DEV only, with a substitute LLM.
-  It behaves very differently. See §9.
+  The production stack was later run on DEV and then once on TEST, with a
+  substitute LLM and a pre-registered raw-span gate. It behaves very
+  differently. See §9–§10: 102 auto-corrections with 4 wrong on TEST (exact
+  upper bound 9.7%), so the 3% target is not met there.
 * On the sealed TEST split (120 synthetic cases, 469 gated decisions, run once):
 
   | | legacy (0.90 / 0.70 / 0.05) | new (0.87 / 0.45 / 0.20, fixed logic) |
@@ -294,12 +296,14 @@ They measure different things, on different systems.
 ## 7. Limitations
 
 * **Sections 1–6 cover the offline backend only.** The production backend
-  has DEV results but no TEST result (§9). The offline thresholds must not be
-  reused for production.
+  is covered by §9–§10. The offline thresholds must not be reused for
+  production.
 * **Synthetic and template-based data.** DEV and TEST share templates and
   vocabulary generators, so TEST measures generalisation to new noise and
   term combinations, not to real clinical speech or real OCR output. The
-  noise models were written by the same author as the labels.
+  noise models were written by the same author as the labels. §11 adds
+  errors from real ASR/OCR engines, with labels from automatic alignment.
+  The independent label check (§15) is still pending.
 * **Small counts.** 29–36 auto-corrections per split. Exact intervals on the
   error share are about ±10 percentage points wide.
 * **Low recall.** About 76% of correctable terms are neither fixed nor sent
