@@ -37,7 +37,8 @@ def load_knowledge(path: Path) -> list[dict[str, Any]]:
     return data
 
 
-def ingest(path: Path = DEFAULT_DATA_PATH, batch_size: int = DEFAULT_BATCH_SIZE) -> None:
+def ingest(path: Path = DEFAULT_DATA_PATH, batch_size: int = DEFAULT_BATCH_SIZE,
+           manual_aliases: bool = True) -> None:
     t_start = time.perf_counter()
 
     init_db()
@@ -75,6 +76,7 @@ def ingest(path: Path = DEFAULT_DATA_PATH, batch_size: int = DEFAULT_BATCH_SIZE)
     log.info("DB upsert completed in %.1fs", time.perf_counter() - t_db)
 
     ingest_aliases(records, batch_size=batch_size)
+    sync_manual_aliases(manual_aliases, batch_size=batch_size)
 
     log.info(
         "Ingestion complete: %d records in %.1fs total.",
@@ -133,6 +135,33 @@ def ingest_aliases(records: list[dict[str, Any]], batch_size: int = DEFAULT_BATC
     )
 
 
+def sync_manual_aliases(enabled: bool, batch_size: int = DEFAULT_BATCH_SIZE) -> None:
+    """Upsert etl/output/manual_aliases.json, or remove those rows when disabled
+    (so a database can be returned to the state every published evaluation used)."""
+    from backend.gate_eval.lexicon import load_manual_aliases
+    manual = load_manual_aliases()
+    if not manual:
+        return
+    with db_cursor(commit=True) as cur:
+        if not enabled:
+            for a in manual:
+                cur.execute("DELETE FROM medical_term_aliases WHERE medical_term_id = %s AND alias_term = %s AND alias_type = %s",
+                            (a["term_id"], a["alias"], a.get("kind", "manual")))
+            log.info("Manual aliases disabled: removed %d row(s) if present.", len(manual))
+            return
+        embeddings = embed_batch([a["alias"] for a in manual], batch_size=batch_size)
+        for a, emb in zip(manual, embeddings):
+            cur.execute(
+                """
+                INSERT INTO medical_term_aliases (medical_term_id, alias_term, alias_type, embedding)
+                VALUES (%s, %s, %s, %s::vector)
+                ON CONFLICT (medical_term_id, alias_term, alias_type) DO UPDATE SET embedding = EXCLUDED.embedding;
+                """,
+                (a["term_id"], a["alias"], a.get("kind", "manual"), vec_to_pg(emb)),
+            )
+    log.info("Manual aliases: %d upserted.", len(manual))
+
+
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Ingest medical knowledge into PostgreSQL + pgvector")
     parser.add_argument(
@@ -148,6 +177,12 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         dest="batch_size",
         help="Embedding + DB batch size (default: 128)",
     )
+    parser.add_argument(
+        "--no-manual-aliases",
+        action="store_false",
+        dest="manual_aliases",
+        help="Leave out etl/output/manual_aliases.json (the state every published evaluation used)",
+    )
     return parser.parse_args(argv)
 
 
@@ -159,7 +194,7 @@ if __name__ == "__main__":
     )
     args = _parse_args()
     try:
-        ingest(path=args.path, batch_size=args.batch_size)
+        ingest(path=args.path, batch_size=args.batch_size, manual_aliases=args.manual_aliases)
     except Exception as exc:
         log.error("Ingestion failed: %s", exc)
         sys.exit(1)

@@ -54,6 +54,27 @@
       "dev_selection_sha256": "cde613fceb50327f1bf4b7701e1d6a5b55d189997a9a4cfa6c2ddee56c919c2d",
       "dev_selection_rawspan_sha256": "a2bb2d14c06353603ade909438a9ac8f60ab33ccef6cba2a56b10e8df68e96ad",
       "forced_rerun_reason": null
+    },
+    {
+      "backend": "local",
+      "split": "realnoise",
+      "extractor_model": null,
+      "timestamp": "2026-12-09T10:32:37+00:00",
+      "git_head": "cab4c9ee469c6867d1471267901e496a5146ddc4",
+      "split_sha256": "1f5f2c5be7536184c8cb2c41bb3a4896c4589e686e9d45403da0985737b22953",
+      "chosen": {
+        "sim": 0.87,
+        "conf": 0.45,
+        "margin": 0.2,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "dev_selection_sha256": "cee33a482334154ea006e6f81daa6f8ff0f34c8fc1faceb374d4ae4ef5fe328e",
+      "dev_selection_rawspan_sha256": null,
+      "forced_rerun_reason": null
     }
   ],
   "post_hoc_analyses": [

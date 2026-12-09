@@ -88,3 +88,12 @@ def test_confirmation_set_is_reproducible_and_disjoint():
     errors, stats = validate.validate_all()
     assert errors == [] and stats["confirm"]["cases"] == 1000
     assert stats["confirm"]["transcripts_identical_to_dev_or_test"] == 0
+
+
+def test_manual_aliases_resolve_and_are_off_for_evaluation():
+    from backend.gate_eval.lexicon import Lexicon, get_lexicon, load_manual_aliases, load_records
+    manual = load_manual_aliases()
+    assert len(manual) == 6
+    lex = Lexicon(load_records(), manual)          # raises if a target id is unknown
+    assert lex.exact_ids("Prozac") == {"MED00368"}
+    assert not get_lexicon().exact("Prozac")        # evaluation lexicon: as published, without them

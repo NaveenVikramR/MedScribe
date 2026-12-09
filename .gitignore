@@ -34,3 +34,4 @@ eval_data/gate_eval/signals/partial/*
 *.sql
 *.dump
 !eval_data/gate_eval/signals/partial/test_production.json
+eval_data/gate_eval/signals/variance/partial/
