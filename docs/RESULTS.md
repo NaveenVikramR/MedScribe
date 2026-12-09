@@ -520,7 +520,7 @@ TEST**.
 | production, legacy | 108 | 34 | 31.5% [22.9%, 41.1%] | 15.2% | 38.8% | 50.7% |
 | production, chosen (0.92 / 0.85 / 0.00) | 71 | 12 | 16.9% [9.0%, 27.7%] | 28.9% | 27.0% | 40.8% |
 | **production, raw_span_full** | 38 | 2 | 5.3% [0.6%, 17.7%] | 41.1% | 13.8% | 38.2% |
-| production, edit-distance corrector | 9 | 1 | 11.1% [0.3%, 48.2%] | 0.0% | 4.6% | 95.4% |
+| production, edit-distance corrector | 8 | 0 | 0.0% [0.0%, 36.9%] | 0.0% | 4.6% | 95.4% |
 | production, LLM corrects directly | 164 | 78 | 47.6% [39.7%, 55.5%] | 0.0% | 45.4% | 54.6% |
 | production, LLM confidence only | 159 | 87 | 54.7% [46.6%, 62.6%] | 41.1% | 34.2% | 21.1% |
 
@@ -545,6 +545,18 @@ TEST**.
   terms on production are neither fixed nor sent to review, against 7.7% on
   TEST. Real ASR mangles words more heavily (`boolock setting` for
   Duloxetine), so many fall below the review threshold.
+* **Correction (disclosed).** The edit-distance row was first recorded as 9
+  auto-corrections with 1 wrong.
+  * The production run started before `etl/output/manual_aliases.json` was
+    added to the repository.
+  * The run built that baseline's dictionary at its very end, with code
+    that still loaded manual aliases by default, so that one baseline saw 6
+    extra aliases.
+  * Replaying the same cached signals with the dictionary as evaluated gives
+    8 with 0 wrong. That replay is logged in the ledger
+    (`post_hoc_analyses`).
+  * No other row changed. Runs now record which dictionary they scored with
+    (`evaluation_lexicon`).
 * **Caveats:**
   * TTS speech is not clinical speech.
   * OCR contributed only 2 errors, so this is effectively an ASR set.

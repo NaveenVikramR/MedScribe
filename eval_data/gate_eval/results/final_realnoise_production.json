@@ -10,6 +10,11 @@
   "n_cases": 100,
   "n_items": 525,
   "n_candidates": 527,
+  "evaluation_lexicon": {
+    "dictionary_sha256": "0d7ac066ae2f88329359b92ea8f79927d382f6fe054561580a7eacc2269ac361",
+    "surfaces": 7331,
+    "manual_aliases": false
+  },
   "chosen": {
     "config": {
       "sim": 0.92,
@@ -1379,40 +1384,40 @@
       },
       "counts": {
         "gated": 270.0,
-        "ac": 9.0,
+        "ac": 8.0,
         "correct": 8.0,
-        "wrong": 1.0,
+        "wrong": 0.0,
         "review": 0.0,
-        "ignored": 261.0,
+        "ignored": 262.0,
         "fixed_correctable": 7.0,
         "reviewed_correctable": 0.0,
         "correctable": 152.0
       },
       "rates": {
-        "auto_correct_rate": 0.03333333333333333,
-        "wrong_ac_rate": 0.003703703703703704,
-        "wrong_ac_share": 0.1111111111111111,
-        "precision": 0.8888888888888888,
+        "auto_correct_rate": 0.02962962962962963,
+        "wrong_ac_rate": 0.0,
+        "wrong_ac_share": 0.0,
+        "precision": 1.0,
         "review_rate": 0.0,
-        "ignored_rate": 0.9666666666666667,
+        "ignored_rate": 0.9703703703703703,
         "recall_correctable": 0.046052631578947366,
         "correctable_left_silent": 0.9539473684210527
       },
       "ci95": {
         "auto_correct_rate": [
-          0.011809865678554887,
-          0.058823529411764705
+          0.011318634725461097,
+          0.05118833950903192
         ],
         "wrong_ac_rate": [
           0.0,
-          0.01149535809018567
+          0.0
         ],
         "wrong_ac_share": [
           0.0,
-          0.3
+          0.0
         ],
         "precision": [
-          0.7,
+          1.0,
           1.0
         ],
         "review_rate": [
@@ -1420,8 +1425,8 @@
           0.0
         ],
         "ignored_rate": [
-          0.9411764705882353,
-          0.9881901343214451
+          0.948811660490968,
+          0.9886813652745389
         ],
         "recall_correctable": [
           0.015616054389312978,
@@ -1433,8 +1438,8 @@
         ]
       },
       "wrong_ac_share_clopper_pearson95": [
-        0.0028091367465991612,
-        0.4824965149173369
+        0.0,
+        0.3694166475528192
       ]
     },
     "llm_direct": {

@@ -50,6 +50,13 @@ def git_head() -> str:
         return "unknown"
 
 
+def _lexicon_fingerprint() -> dict:
+    """Which dictionary the scoring, raw-span rival index and baselines used."""
+    from backend.gate_eval.lexicon import DICTIONARY_PATH, get_lexicon
+    lex = get_lexicon()
+    return dict(dictionary_sha256=sha(DICTIONARY_PATH), surfaces=len(lex.surfaces), manual_aliases=False)
+
+
 def breakdown_table(rows) -> str:
     by = defaultdict(Counter)
     for _, it, o, _ in rows:
@@ -159,6 +166,7 @@ def main() -> None:
         timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         n_cases=len(cases), n_items=sum(len(c["items"]) for c in cases),
         n_candidates=sum(len(v) for v in signals.values()),
+        evaluation_lexicon=_lexicon_fingerprint(),
         chosen=s_chosen, legacy=s_legacy, legacy_thresholds_fixed_logic=s_legacy_thr, ablations=abl_res,
         wrong_auto_corrections_chosen=wrong_list(items_chosen, spur_chosen),
         wrong_auto_corrections_legacy=wrong_list(items_legacy, spur_legacy),
@@ -170,7 +178,9 @@ def main() -> None:
     tag = f"{split}_{args.backend}" + ("_dryrun" if args.dry_run_on_dev else "")
     if args.replay:
         orig = json.loads((RES / f"final_{tag}.json").read_text())
-        result["timestamp"], result["git_head"] = orig["timestamp"], orig["git_head"]
+        for k in ("timestamp", "git_head", "dev_selection_sha256", "dev_ablations_sha256", "dev_selection_rawspan_sha256"):
+            if k in orig:
+                result[k] = orig[k]
     (RES / f"final_{tag}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
 
     import importlib.util as iu

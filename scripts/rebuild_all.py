@@ -42,7 +42,6 @@ STEPS = [
     [f"{GE}/sweep.py", "--backend", "production"],
     [f"{GE}/ablations.py", "--backend", "production"],
     [f"{GE}/sweep_raw_span.py", "--backend", "production"],
-    [f"{GE}/final_test_run.py", "--backend", "local", "--dry-run-on-dev"],
     [f"{GE}/final_test_run.py", "--backend", "local", "--split", "test", "--replay"],
     [f"{GE}/final_test_run.py", "--backend", "local", "--split", "confirm", "--replay"],
     [f"{GE}/final_test_run.py", "--backend", "production", "--split", "test", "--replay"],
@@ -54,7 +53,7 @@ STEPS = [
     [f"{GE}/check_results_numbers.py"],
 ]
 IGNORED_OFF_KEYS = {"raw_sim", "raw_margin"}
-VOLATILE = {"git_head"}  # dev_selection_*_rawspan.json records the HEAD it was generated at
+VOLATILE = {"git_head", "evaluation_lexicon"}  # evaluation_lexicon: added after some runs  # dev_selection_*_rawspan.json records the HEAD it was generated at
 
 
 def same(a, b, path="") -> list[str]:
@@ -65,7 +64,7 @@ def same(a, b, path="") -> list[str]:
                 continue
             if k not in a or k not in b:
                 v = a.get(k, b.get(k))
-                if k in IGNORED_OFF_KEYS and v == -1.0:
+                if (k in IGNORED_OFF_KEYS and v == -1.0) or v is None:
                     continue
                 out.append(f"{path}/{k}: only in {'new' if k in a else 'committed'}")
                 continue

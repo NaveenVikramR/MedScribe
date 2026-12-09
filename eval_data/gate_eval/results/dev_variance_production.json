@@ -1,0 +1,80 @@
+{
+  "original collection": {
+    "model": "openai/gpt-oss-120b",
+    "n_candidates": 646,
+    "variants": {
+      "chosen (0.92 / 0.85 / 0.00)": {
+        "ac": 141.0,
+        "wrong": 11.0,
+        "gated": 405.0,
+        "review": 149.0,
+        "fixed_correctable": 94.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.03958721327798359,
+          0.13530078657851147
+        ]
+      },
+      "raw_span_full": {
+        "ac": 105.0,
+        "wrong": 0.0,
+        "gated": 405.0,
+        "review": 185.0,
+        "fixed_correctable": 82.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.034522214126505635
+        ]
+      },
+      "raw_span_only": {
+        "ac": 100.0,
+        "wrong": 2.0,
+        "gated": 405.0,
+        "review": 305.0,
+        "fixed_correctable": 75.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0024313368239423094,
+          0.0703839324710695
+        ]
+      },
+      "confidence_only": {
+        "ac": 318.0,
+        "wrong": 137.0,
+        "gated": 405.0,
+        "review": 87.0,
+        "fixed_correctable": 145.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.37568837392199594,
+          0.48724769754085206
+        ]
+      },
+      "edit_distance": {
+        "ac": 53.0,
+        "wrong": 0.0,
+        "gated": 405.0,
+        "review": 0.0,
+        "fixed_correctable": 53.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.06723454630630116
+        ]
+      },
+      "llm_direct": {
+        "ac": 310.0,
+        "wrong": 100.0,
+        "gated": 405.0,
+        "review": 0.0,
+        "fixed_correctable": 182.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.27084776103382613,
+          0.37774411701528343
+        ]
+      }
+    }
+  }
+}

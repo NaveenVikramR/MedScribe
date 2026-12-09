@@ -125,6 +125,13 @@
         "test"
       ],
       "note": "re-scored cached signals with label_errata.json applied; no thresholds changed"
+    },
+    {
+      "backend": "production",
+      "split": "realnoise",
+      "script": "scripts/gate_eval/final_test_run.py --replay",
+      "timestamp": "2026-12-09T11:01:14+00:00",
+      "note": "Correction, not a re-run: the original realnoise/production run (10:33Z) built the edit-distance baseline's dictionary at the end of the run, after etl/output/manual_aliases.json had been added to the working tree while the run's code still loaded manual aliases by default. That one baseline therefore used 6 extra aliases (9 auto-corrections, 1 wrong). Replayed from the same cached signals with the as-evaluated dictionary: 8, 0 wrong. All other variants identical. No extraction repeated, no threshold changed."
     }
   ]
 }
