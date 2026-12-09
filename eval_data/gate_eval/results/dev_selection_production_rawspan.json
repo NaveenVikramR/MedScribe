@@ -2,7 +2,7 @@
   "backend": "production",
   "rule": "maximise DEV auto_correct_rate subject to upper 95% bootstrap bound of wrong_ac_share <= 3%; ties -> stricter thresholds; if none qualifies -> lowest upper bound",
   "plan": "docs/RAW_SPAN_GATE_PLAN.md",
-  "git_head": "bb3b974b86611ce009fb0490e9bf60ac8c18ee71",
+  "git_head": "5718966ccc930dde11a0772943a4bc7391b31eae",
   "grids": {
     "sim": [
       0.4,
@@ -472,7 +472,7 @@
     "confidence_only": {
       "config": {
         "sim": 0.0,
-        "conf": 1.0,
+        "conf": 0.71,
         "margin": -1.0,
         "review": 0.8,
         "use_alias_replacement": true,
@@ -480,14 +480,14 @@
         "raw_sim": -1.0,
         "raw_margin": -1.0
       },
-      "rule_satisfied": true,
-      "upper95_wrong_ac_share": 0.0,
-      "n_configs": 101,
-      "configs_satisfying_rule": 1,
+      "rule_satisfied": false,
+      "upper95_wrong_ac_share": 0.48378080129623413,
+      "n_configs": 100,
+      "configs_satisfying_rule": 0,
       "dev": {
         "config": {
           "sim": 0.0,
-          "conf": 1.0,
+          "conf": 0.71,
           "margin": -1.0,
           "review": 0.8,
           "use_alias_replacement": true,
@@ -497,53 +497,53 @@
         },
         "counts": {
           "gated": 405.0,
-          "ac": 0.0,
-          "correct": 0.0,
-          "wrong": 0.0,
-          "review": 405.0,
+          "ac": 318.0,
+          "correct": 181.0,
+          "wrong": 137.0,
+          "review": 87.0,
           "ignored": 0.0,
-          "fixed_correctable": 0.0,
-          "reviewed_correctable": 191.0,
+          "fixed_correctable": 145.0,
+          "reviewed_correctable": 46.0,
           "correctable": 191.0
         },
         "rates": {
-          "auto_correct_rate": 0.0,
-          "wrong_ac_rate": 0.0,
-          "wrong_ac_share": 0.0,
-          "precision": 0.0,
-          "review_rate": 1.0,
+          "auto_correct_rate": 0.7851851851851852,
+          "wrong_ac_rate": 0.33827160493827163,
+          "wrong_ac_share": 0.4308176100628931,
+          "precision": 0.5691823899371069,
+          "review_rate": 0.21481481481481482,
           "ignored_rate": 0.0,
-          "recall_correctable": 0.0,
+          "recall_correctable": 0.7591623036649214,
           "correctable_left_silent": 0.0
         },
         "ci95": {
           "auto_correct_rate": [
-            0.0,
-            0.0
+            0.7499846437346437,
+            0.8208269601134485
           ],
           "wrong_ac_rate": [
-            0.0,
-            0.0
+            0.29032075195669665,
+            0.3846200980392157
           ],
           "wrong_ac_share": [
-            0.0,
-            0.0
+            0.3767090775099705,
+            0.48378077490356247
           ],
           "precision": [
-            0.0,
-            0.0
+            0.5162192250964375,
+            0.6232909224900295
           ],
           "review_rate": [
-            1.0,
-            1.0
+            0.17917303988655153,
+            0.2500153562653562
           ],
           "ignored_rate": [
             0.0,
             0.0
           ],
           "recall_correctable": [
-            0.0,
-            0.0
+            0.7010842924126173,
+            0.8162162162162162
           ],
           "correctable_left_silent": [
             0.0,
@@ -551,8 +551,8 @@
           ]
         },
         "wrong_ac_share_clopper_pearson95": [
-          0.0,
-          1.0
+          0.37568837392199594,
+          0.48724769754085206
         ]
       }
     },

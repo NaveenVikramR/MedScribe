@@ -182,7 +182,9 @@ def main() -> None:
           "The term gate has no dose logic, so these pass through unflagged.\n",
           *([] if raw_res is None else [
               "\n## Raw-span gate and baselines (frozen on DEV, docs/RAW_SPAN_GATE_PLAN.md)\n",
-              sweep.table([(n, s) for n, s in raw_res.items()]),
+              sweep.table([(n + (f" (raw_sim {s['config']['raw_sim']:.2f}, raw_margin {s['config']['raw_margin']:.2f})"
+                                 if s["config"].get("raw_sim", -1) >= 0 or s["config"].get("raw_margin", -1) >= 0 else ""), s)
+                           for n, s in raw_res.items()]),
               f"\nllm_direct on identity-protected candidates: {raw_res['llm_direct']['identity_protected']}\n",
               "\n## Outcome per labeled item, raw_span_full\n", breakdown_table(raw_items[0]),
               "\n## Every wrong auto-correction, raw_span_full\n",
