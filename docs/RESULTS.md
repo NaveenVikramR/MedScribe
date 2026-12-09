@@ -336,7 +336,7 @@ made and is recorded in the ledger. Re-running it requires `--force-rerun`.
 Its outputs are deterministic, because the retriever, extractor and
 bootstrap are all seeded or rule-based.
 
-## 9. Production backend: DEV only, TEST incomplete
+## 9. Production backend: DEV results
 
 **Setup**
 * Production stack: Groq LLM extraction, MiniLM embeddings, pgvector
@@ -351,18 +351,10 @@ bootstrap are all seeded or rule-based.
 * The database was built from git only, so the 6 database-only aliases noted
   in `docs/AUDIT.md` are absent.
 
-**Status:** DEV signals, sweep and ablations are complete (files ending
-`_production` in `eval_data/gate_eval/results/`).
-
-The TEST run did not finish. The Groq free tier limits this account to 8000
-tokens per minute, and a daily cap slowed it to about one case every 6
-minutes. It stopped after 58 of 120 cases.
-* Those 58 extractions are committed as a resume checkpoint
-  (`eval_data/gate_eval/signals/partial/test_production.json`).
-* **No TEST metric has been computed** from them.
-* No production run is recorded in `results/test_ledger.json`.
-* To finish, run `final_test_run.py --backend production` again. Cases
-  already in the checkpoint are not sent to Groq again.
+**Status:** DEV signals, sweep and ablations are below. The held-out TEST
+run is complete; see §10. (An earlier version of this section reported it
+stopped at 58 of 120 cases because of the Groq free-tier quota. It was
+resumed from that checkpoint, and the first 58 cases were not re-sent.)
 
 **Threshold selection (DEV):** the pre-registered rule was **not
 satisfiable**. 0 of 12200 grid points had a bootstrap upper bound of
@@ -414,4 +406,147 @@ on this data):**
     definition even when the guess matches.
 * The `seizures` erratum (§5) also appears here.
 
-**Until TEST is complete, none of this is a held-out result.**
+**These DEV figures are in-sample. The held-out result is §10.**
+
+## 10. Production backend on TEST, with the raw-span gate and baselines (pre-registered)
+
+**Plan:** `docs/RAW_SPAN_GATE_PLAN.md`.
+* The plan was committed (bb3b974) before any raw-span threshold was
+  selected and before the TEST run was resumed.
+* One amendment was made before TEST: zero-auto-correction configurations
+  are excluded from selection.
+* The frozen DEV selection (811bc4d) is hash-locked in the ledger.
+
+**Run:** `final_test_run.py --backend production` →
+`final_test_production.md` / `.json`.
+* Run once, at 2026-12-09T10:27:47Z.
+* It resumed from the 58-case checkpoint and extracted the remaining 62
+  cases with the same model (`openai/gpt-oss-120b`).
+* The rebuilt retrieval stack reproduced all 405 cached DEV retrievals
+  exactly.
+* 120 cases, 704 labelled items, 649 candidates, 393 gated decisions.
+
+**The raw-span gate** (`backend/correction/raw_span.py`) asks whether the
+text actually in the transcript supports the edit, using characters only. It
+addresses audit finding G2: the similarity gate scores the LLM's guess,
+never the transcript. It checks:
+* character similarity between the raw span and the text to be written;
+* the margin over the closest dictionary entry that would write
+  *something else*;
+* for short forms, a Schwartz & Hearst (2003) abbreviation match instead.
+
+A candidate it rejects goes to review; it is never silently dropped.
+
+| variant (all frozen on DEV) | auto-corrected | wrong | wrong-AC share | exact 95% | review rate | recall (correctable) | correctable left silent |
+|---|---|---|---|---|---|---|---|
+| legacy (0.90 / 0.70 / 0.05) | 225 | 44 | 19.6% | [14.6%, 25.3%] | 14.2% | 77.6% | 8.2% |
+| chosen (0.92 / 0.85 / 0.00) | 137 | 19 | 13.9% | [8.6%, 20.8%] | 36.6% | 45.9% | 7.7% |
+| **raw_span_full** (1.00 / 0.75 / 0.03 + raw 0.90 / 0.05) | 102 | 4 | 3.9% | [1.1%, 9.7%] | 45.5% | 35.7% | 7.7% |
+| raw_span_only (raw 0.90 / 0.20) | 101 | 9 | 8.9% | [4.2%, 16.2%] | 74.3% | 32.7% | 1.0% |
+| baseline: edit-distance corrector (0.92, margin 0.05) | 46 | 0 | 0.0% | [0.0%, 7.7%] | 0.0% | 23.5% | 76.5% |
+| baseline: LLM corrects directly | 304 | 98 | 32.2% | [27.0%, 37.8%] | 0.0% | 88.8% | 11.2% |
+| baseline: LLM confidence only (0.71) | 299 | 132 | 44.1% | [38.4%, 50.0%] | 23.9% | 68.9% | 2.0% |
+| no gate | 393 | 184 | 46.8% | [41.8%, 51.9%] | 0.0% | 90.3% | n/a |
+
+**Primary outcome:** raw_span_full made 4 wrong auto-corrections out of
+102. The exact upper bound is 9.7%, so **the 3% target is not met on
+TEST**.
+
+**What it shows:**
+* **The raw-span gate removes most wrong edits.** It removed 15 of the 19
+  that `chosen` made:
+  * every brand→generic rewrite (`Xanax` → `Alprazolam`, `Zoloft` →
+    `Sertraline Hcl`);
+  * the wrong-drug edit `Predniso1one` → `Prednisone`;
+  * 9 of the 13 edits of ambiguous blends;
+  * the two `seizures` → `Seizure` edits. These are the known erratum (§5),
+    so with corrected labels they were correct edits that the gate gave up.
+* **Its cost:** 20 fewer correct auto-corrections (98 vs 118). The review
+  rate rises from 36.6% to 45.5%, and recall falls from 45.9% to 35.7%.
+  Those candidates go to review, not into silence: "correctable left silent"
+  is 7.7% for both.
+* **All 4 remaining errors are one span, `quetapine` → `Quetiapine`.** The
+  corpus labels this an ambiguous blend of Quetiapine and Olanzapine, so any
+  edit counts as wrong. By characters it is one edit from Quetiapine and far
+  from Olanzapine. That label is a judgement call, so it has been sent for
+  independent review (§15). The primary result above uses the frozen labels
+  and will not be re-scored on TEST to make it look better.
+* **DEV was optimistic.** The same configuration made 0 wrong out of 105 on
+  DEV. The selection rule picks the most permissive zero-error point, and
+  TEST shows the cost of that.
+* **Baselines:**
+  * A plain *edit-distance corrector* over the same dictionary made no wrong
+    auto-corrections. But it fixed less than half as many terms (46 vs 98),
+    has no review queue, and left 76.5% of correctable terms silently wrong.
+    It is safer per edit but does much less.
+  * *Letting the LLM correct directly* fixes the most (88.8% recall), but
+    32.2% of its edits are wrong. On the 256 candidates that identity
+    protection leaves alone, it would also have rewritten 25 correct terms,
+    none of them acceptably.
+  * *Self-reported confidence alone* is the worst option: 44.1% of its
+    auto-corrections are wrong. On DEV, no confidence threshold met the
+    rule.
+* The offline backend's TEST result (§4) remains the other comparison
+  point: 34 auto-corrections, 0 wrong, 17.3% recall.
+
+## 13. Case study: "Atorvastatin" heard as "a torvostat and"
+
+`scripts/gate_eval/torvostat_case.py` → `torvostat_case_production.md`, `torvostat_case_local.md`.
+
+**Setup:** two legacy TTS recordings (`eval_data/corpus_audio/`) were
+re-transcribed with the repo's transcription defaults (faster-whisper
+`base`, beam 5, VAD). Both reproduce the legacy error character for
+character: "I take **a torvostat and** 20 milligrams", and "**a torvostat
+and** 40". Whisper `small` makes the same error in the first recording and
+gets the second one right.
+
+**What happens next:**
+* The legacy run fixed this to `Atorvastatin`, and it was scored as a
+  success.
+* With today's extractor (`openai/gpt-oss-120b`), the first recording's
+  `torvostat` is guessed as **rosuvastatin**, a different statin. Retrieval
+  then confirms that guess at similarity 1.000.
+* The legacy thresholds would therefore auto-correct to **Rosuvastatin**: a
+  wrong-drug edit, scored by every similarity signal as a perfect match.
+* The legacy success depended on which LLM happened to guess. The gate
+  never looked at the transcript text.
+* The raw-span signal does look at it. `torvostat` is closer to
+  Atorvastatin than to Rosuvastatin (raw_sim 0.5, margin −0.167, rival
+  Atorvastatin).
+* Both current configurations send it to review rather than writing either
+  drug. On the offline backend, the rule extractor does not extract
+  `torvostat` at all.
+
+This is the motivating failure in one example: a confident LLM guess
+confirmed by a retriever that searches on the guess.
+
+## 14. Out of scope: dose and unit errors
+
+The gate judges **term identity only**. It has no logic for amounts or
+units, so "8 vs 80", "mg vs mcg" and missing units are out of scope for
+this work, and none is caught:
+* 63 of 63 on offline TEST pass through unflagged;
+* 541 of 541 on the confirmation set;
+* 63 of 63 on production TEST (none of them is even extracted as a
+  candidate).
+
+A dose error after a correctly named drug is arguably the more dangerous
+error. Checking doses needs a different mechanism (dose-range tables per
+drug and unit normalisation) and is left to future work. It is not claimed
+here.
+
+## 15. Independent label check (pending a second person)
+
+The noise models and the labels were written by the same author, and one
+label error (`seizures`, §5) has already been found.
+* `scripts/gate_eval/label_review.py sample` drew 100 DEV/TEST items
+  uniformly at random (seed 20261210) into
+  `eval_data/gate_eval/label_review/sheet.csv`, with reviewer instructions
+  in the same folder.
+* A second person fills it in, and `label_review.py score` reports the
+  label-error rate with an exact 95% interval.
+* A separate, deliberately chosen sheet asks the reviewer whether each of
+  the 12 "ambiguous blend" definitions is really ambiguous (see §10,
+  `quetapine`). It is not part of the error rate.
+* **Status: not yet reviewed.** No label-error rate can be reported until
+  it is.
