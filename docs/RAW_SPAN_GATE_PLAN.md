@@ -92,6 +92,21 @@ the extra comparison point. It is already published and is not re-run.
 * If the quota stops the run again, finished cases are checkpointed and
   nothing is computed until all 120 are done.
 
+**Amendment 1 (before TEST; made after the first DEV selection run)**
+
+On the first run of `sweep_raw_span.py` (commit bb3b974), confidence_only
+selected threshold 1.00, which makes **no** auto-corrections. No threshold
+below 1.00 had an upper bound ≤ 3%. A configuration with zero auto-corrections
+has a wrong-AC share of 0, so it trivially satisfies the rule. A baseline that
+never corrects says nothing on TEST. So configurations with zero DEV
+auto-corrections are now excluded before the rule is applied, for every
+variant in this script.
+* The other variants' selections were unaffected: their winners all had more
+  than 0 auto-corrections.
+* The original selection rule in `selection.py` is unchanged. None of the
+  earlier selections had 0 auto-corrections.
+* TEST had not been touched when this amendment was made.
+
 **Afterwards**
 
 * Nothing is re-tuned on TEST.

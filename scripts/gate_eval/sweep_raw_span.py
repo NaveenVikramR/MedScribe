@@ -60,9 +60,16 @@ def load(split: str, backend: str):
     return json.loads(raw)["cases"], sig["cases"]
 
 
+def nonzero(rows, ubs):
+    """Amendment 1 (docs/RAW_SPAN_GATE_PLAN.md): a configuration that makes no DEV
+    auto-correction has wrong-AC share 0 and would trivially satisfy the rule."""
+    keep = [i for i, r in enumerate(rows) if r[1]["ac"] > 0]
+    return [rows[i] for i in keep], ubs[keep]
+
+
 def best(f, configs, w):
     """Apply the pre-registered rule; returns (config, rule satisfied, bootstrap upper bound, grid size)."""
-    rows, ubs = evaluate_grid(f, configs, w)
+    rows, ubs = nonzero(*evaluate_grid(f, configs, w))
     i, ok = select(rows, ubs)
     return rows[i][0], ok, float(ubs[i]), len(rows), int((ubs <= 0.03).sum())
 
@@ -79,7 +86,7 @@ def select_all(cases, signals) -> dict:
     for rs, rm in pairs:
         cfgs = [GateConfig(float(s), float(c), float(m), raw_sim=rs, raw_margin=rm)
                 for s in SIM_GRID for c in CONF_GRID for m in MARGIN_GRID]
-        rows, ubs = evaluate_grid(f, cfgs, w)
+        rows, ubs = nonzero(*evaluate_grid(f, cfgs, w))
         n_total += len(rows)
         n_ok += int((ubs <= 0.03).sum())
         i, _ = select(rows, ubs)
