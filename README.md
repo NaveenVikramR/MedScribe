@@ -143,6 +143,7 @@ python scripts/gate_eval/validate_labels.py
 python scripts/gate_eval/sweep.py --backend local
 python scripts/gate_eval/ablations.py --backend local
 python scripts/gate_eval/check_results_numbers.py
+python scripts/rebuild_all.py      # rebuild every table/figure and check it against git
 ```
 
 The full reproduction steps are in `docs/RESULTS.md` §8, and the corpus is

@@ -335,6 +335,19 @@ python scripts/gate_eval/check_results_numbers.py
 pytest backend/
 ```
 
+**One command for everything:** `python scripts/rebuild_all.py` reruns all
+of the above, plus the production sweeps, the raw-span selection and every
+ledgered sealed run. It replays sealed runs from their cached signals with
+`final_test_run.py --replay`, which writes no ledger entry and repeats no
+extraction. It then checks every regenerated result file against git:
+counts must be identical and floats equal to within 1e-9. It needs no
+network, Groq, Postgres or audio models.
+
+To rebuild the production database exactly as evaluated, run
+`python -m backend.rag.ingest --no-manual-aliases`. Without the flag, the 6
+aliases in `etl/output/manual_aliases.json` are loaded too. No published
+figure used them.
+
 The TEST run itself (`final_test_run.py --backend local`) has already been
 made and is recorded in the ledger. Re-running it requires `--force-rerun`.
 Its outputs are deterministic, because the retriever, extractor and
