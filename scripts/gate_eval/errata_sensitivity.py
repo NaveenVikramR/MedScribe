@@ -72,8 +72,14 @@ def main():
         f_leg = features(fixed, signals, use_alias_replacement=False, margin_over_distinct_outputs=False)
         w = bootstrap_weights(f.n_cases, sweep.N_BOOT, sweep.BOOT_SEED)
         md.append(f"\n## {split.upper()} ({n} item(s) relabelled)\n")
-        md.append(sweep.table([("legacy (legacy logic + 0.90 / 0.70 / 0.05)", summarize(f_leg, LEGACY, w)),
-                               ("new: DEV-chosen thresholds, fixed logic", summarize(f, chosen, w))]))
+        rows = [("legacy (legacy logic + 0.90 / 0.70 / 0.05)", summarize(f_leg, LEGACY, w)),
+                ("new: DEV-chosen thresholds, fixed logic", summarize(f, chosen, w))]
+        raw_sel = RES / f"dev_selection_{args.backend}_rawspan.json"
+        if raw_sel.exists():
+            rc = json.loads(raw_sel.read_text())["variants"]["raw_span_full"]["config"]
+            rows.append((f"raw_span_full (raw {rc['raw_sim']:.2f} / {rc['raw_margin']:.2f})",
+                         summarize(features(fixed, signals, raw_span=True), GateConfig(**rc), w)))
+        md.append(sweep.table(rows))
         res = summarize_all(f, f_leg, w, chosen, retuned)
         md.append("\n### Ablations (a): gates removed from the chosen operating point\n")
         md.append(ablation_table(res["at_operating_point"]))

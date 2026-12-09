@@ -36,3 +36,20 @@ For each row fill in:
 Judge each row on its own, without checking how the system did on it.
 When done, run `python scripts/gate_eval/label_review.py score`. It writes
 `result.json` with the label-error rate and its exact 95% interval.
+
+## Second, targeted sheet (not part of the random sample)
+
+`targeted_ambiguous_blends.csv` lists the 12 "ambiguous blend" definitions
+the generator uses. Each blend is labelled `ambiguous`, so **any**
+auto-correction of it counts as wrong. Why this sheet exists is explained in
+`docs/RESULTS.md`; please fill it in before reading that section, so your
+judgement is independent.
+
+For each row, say whether a careful transcriptionist would call the blend
+genuinely ambiguous (`agree`), or would read it as one specific drug
+(`disagree`, and name it in the notes).
+
+This sheet is chosen deliberately, not at random, so its result is
+**not** part of the label-error rate. If it shows labelling errors, they go
+into `label_errata.json` and a post-hoc sensitivity analysis, as with
+`seizures`. The frozen labels stay the primary result.
