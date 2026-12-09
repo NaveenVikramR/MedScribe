@@ -490,8 +490,67 @@ TEST**.
   * *Self-reported confidence alone* is the worst option: 44.1% of its
     auto-corrections are wrong. On DEV, no confidence threshold met the
     rule.
+* **Post-hoc, corrected `seizures` labels** (`errata_sensitivity_production.md`):
+  chosen makes 17 wrong instead of 19 (12.4%, exact [7.4%, 19.1%]), and
+  raw_span_full is unchanged at 4.
 * The offline backend's TEST result (§4) remains the other comparison
   point: 34 auto-corrections, 0 wrong, 17.3% recall.
+
+## 11. Errors from real ASR and OCR engines (pre-registered addendum)
+
+**Data:** `eval_data/gate_eval/realnoise.json`, built by
+`scripts/gate_eval/real_noise.py`.
+* 100 new cases (seed 20261209). Only the clean transcripts are used.
+* 82 were spoken by espeak-ng and transcribed by faster-whisper small.en.
+* 18 medication lists were rendered as degraded images and read by
+  Tesseract 5.
+* Labels come from automatically aligning each engine's output to the clean
+  script, so no noise model written for this repo is involved.
+* 525 items, including 152 correctable (150 from ASR, 2 from OCR).
+* Real errors include `list in April` (Lisinopril), `sip reflux acid`
+  (Ciprofloxacin), `clonase PAM` (Clonazepam) and `Rassu-Vasta-Tint`
+  (Rosuvastatin).
+
+**Run:** once per backend, every configuration frozen and ledgered
+(`final_realnoise_local.md`, `final_realnoise_production.md`).
+
+| backend / variant | auto-corrected | wrong | wrong-AC share (exact 95%) | review rate | recall (correctable) | correctable left silent |
+|---|---|---|---|---|---|---|
+| offline, chosen (0.87 / 0.45 / 0.20) | 2 | 0 | [0.0%, 84.2%] | 2.4% | 1.3% | 94.1% |
+| production, legacy | 108 | 34 | 31.5% [22.9%, 41.1%] | 15.2% | 38.8% | 50.7% |
+| production, chosen (0.92 / 0.85 / 0.00) | 71 | 12 | 16.9% [9.0%, 27.7%] | 28.9% | 27.0% | 40.8% |
+| **production, raw_span_full** | 38 | 2 | 5.3% [0.6%, 17.7%] | 41.1% | 13.8% | 38.2% |
+| production, edit-distance corrector | 9 | 1 | 11.1% [0.3%, 48.2%] | 0.0% | 4.6% | 95.4% |
+| production, LLM corrects directly | 164 | 78 | 47.6% [39.7%, 55.5%] | 0.0% | 45.4% | 54.6% |
+| production, LLM confidence only | 159 | 87 | 54.7% [46.6%, 62.6%] | 41.1% | 34.2% | 21.1% |
+
+**What it shows:**
+* **Recall drops sharply on real errors, for every system.**
+  * The offline backend fixes 2 of 152 real ASR errors (1.3%; 17.3% on
+    TEST). Its rule extractor and trigram retriever were built around the
+    kinds of noise in the generator.
+  * On production, recall at the chosen thresholds falls from 45.9% (TEST)
+    to 27.0%, and with the raw-span gate from 35.7% to 13.8%.
+* **The ordering holds.** The raw-span gate again has the fewest wrong edits
+  among the systems that fix a meaningful number of terms: 2 wrong out of 38,
+  against 12 out of 71 for chosen and 78 out of 164 for the LLM alone. The
+  counts are small and the intervals wide; the upper bound is 17.7%.
+* The raw-span gate's two errors:
+  * `italopram` → `Citalopram`, where Escitalopram was spoken. Whisper
+    dropped the first syllables, and the remaining text really is closer to
+    Citalopram.
+  * `MG` → `Myasthenia Gravis`, where the transcript said "mg" (milligrams).
+    The abbreviation path accepted it.
+* **Large shares of real errors go unflagged.** About 38–41% of correctable
+  terms on production are neither fixed nor sent to review, against 7.7% on
+  TEST. Real ASR mangles words more heavily (`boolock setting` for
+  Duloxetine), so many fall below the review threshold.
+* **Caveats:**
+  * TTS speech is not clinical speech.
+  * OCR contributed only 2 errors, so this is effectively an ASR set.
+  * The labels come from automatic alignment and have not been checked by
+    hand. The alignment sometimes pulls a dose into the span, which can only
+    make a correct auto-correction harder to score.
 
 ## 13. Case study: "Atorvastatin" heard as "a torvostat and"
 

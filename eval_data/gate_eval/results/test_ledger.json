@@ -115,6 +115,16 @@
         "confirm"
       ],
       "note": "re-scored cached signals with label_errata.json applied; no thresholds changed"
+    },
+    {
+      "backend": "production",
+      "script": "scripts/gate_eval/errata_sensitivity.py",
+      "timestamp": "2026-12-09T10:57:28+00:00",
+      "splits": [
+        "dev",
+        "test"
+      ],
+      "note": "re-scored cached signals with label_errata.json applied; no thresholds changed"
     }
   ]
 }
