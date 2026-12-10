@@ -595,10 +595,8 @@ TEST**.
   collection; nothing is re-tuned per run.
 * These are in-sample figures for the thresholds. Read the spread, not the
   level.
-* **Planned vs done:** the plan was three gpt-oss extractions. Two were
-  completed, the original collection and one fresh run. Groq throttled the
-  account to about 10 cases an hour, and the build container restarted
-  twice, so a third run was not completed.
+* Three gpt-oss extractions in total: the original collection and two
+  fresh runs.
 * A local Ollama model was considered as the second extractor, but no
   Ollama server was reachable from the build environment. A second hosted
   model was used instead.
@@ -606,27 +604,30 @@ TEST**.
 | collection | candidates | chosen (0.92 / 0.85 / 0.00) | raw_span_full | raw_span_only | edit-distance | LLM direct | confidence only |
 |---|---|---|---|---|---|---|---|
 | gpt-oss-120b, original | 646 | 141 / 11 | 105 / 0 | 100 / 2 | 53 / 0 | 310 / 100 | 318 / 137 |
-| gpt-oss-120b, fresh run | 643 | 145 / 14 | 107 / 2 | 101 / 2 | 53 / 0 | 312 / 101 | 319 / 135 |
+| gpt-oss-120b, fresh run 1 | 643 | 145 / 14 | 107 / 2 | 101 / 2 | 53 / 0 | 312 / 101 | 319 / 135 |
+| gpt-oss-120b, fresh run 2 | 649 | 151 / 16 | 105 / 1 | 101 / 2 | 53 / 0 | 312 / 101 | 328 / 145 |
 | qwen3.8-27b | 620 | **251 / 34** | **117 / 4** | 101 / 4 | 52 / 0 | 308 / 97 | 362 / 144 |
 
 (auto-corrections / wrong)
 
 **What it shows:**
 * **Re-extraction with the same model moves the counts by a few edits.**
-  * Chosen: 11 → 14 wrong (7.8% → 9.7%).
-  * raw_span_full: 0 → 2 wrong (0.0% → 1.9%).
+  * Across the three gpt-oss runs, chosen makes 11–16 wrong
+    (7.8%–10.6%).
+  * raw_span_full makes 0–2 wrong (0.0%–1.9%).
   * The "0 wrong" seen on DEV for raw_span_full was partly luck of one
     extraction.
-* raw_span_full's two errors in the fresh run:
+* raw_span_full's errors in the fresh runs (2, then 1):
   * `quetapine` → Quetiapine. This is the same ambiguous blend as all 4 TEST
     errors (§10).
   * `torvastatin` → Atorvastatin. The drug is right, but the extractor took
     the span without the leading "a" of the labelled "a torvastatin". The
     edit would therefore leave "a Atorvastatin", and the strict span rule
     scores it as wrong.
+  * Fresh run 2's single error is `quetapine` again.
 * **The confidence-tuned thresholds do not transfer to another LLM.**
   * With qwen, chosen auto-corrects 251 terms and gets 34 wrong (13.5%),
-    against 141 / 11 with the model it was tuned on.
+    against 141–151 with 11–16 wrong with the model it was tuned on.
   * qwen reports higher confidences, so many more candidates clear the 0.85
     confidence threshold.
 * **The raw-span gate is much less sensitive to the extractor.**
@@ -638,8 +639,8 @@ TEST**.
     do not use the LLM's confidence at all.
 * **LLM-only baselines are stable and stay bad:** about 32% of direct LLM
   corrections are wrong, and about 40–43% of confidence-only corrections,
-  for both models and both runs.
-* **Caveat:** DEV only, two runs of one model and one run of another.
+  for both models and all runs.
+* **Caveat:** DEV only, three runs of one model and one run of another.
   Nothing here changes the sealed TEST figures in §10.
 
 ## 13. Case study: "Atorvastatin" heard as "a torvostat and"

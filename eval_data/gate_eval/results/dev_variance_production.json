@@ -155,6 +155,84 @@
       }
     }
   },
+  "openai-gpt-oss-120b_run2": {
+    "model": "openai/gpt-oss-120b",
+    "n_candidates": 649,
+    "variants": {
+      "chosen (0.92 / 0.85 / 0.00)": {
+        "ac": 151.0,
+        "wrong": 16.0,
+        "gated": 404.0,
+        "review": 141.0,
+        "fixed_correctable": 98.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.06179006009262539,
+          0.16636569193661416
+        ]
+      },
+      "raw_span_full": {
+        "ac": 105.0,
+        "wrong": 1.0,
+        "gated": 404.0,
+        "review": 187.0,
+        "fixed_correctable": 80.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0002410929132343198,
+          0.05192238284091638
+        ]
+      },
+      "raw_span_only": {
+        "ac": 101.0,
+        "wrong": 2.0,
+        "gated": 404.0,
+        "review": 303.0,
+        "fixed_correctable": 75.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.002407172909258126,
+          0.06970508979492435
+        ]
+      },
+      "confidence_only": {
+        "ac": 328.0,
+        "wrong": 145.0,
+        "gated": 404.0,
+        "review": 76.0,
+        "fixed_correctable": 145.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.3875402335212853,
+          0.4976615731778623
+        ]
+      },
+      "edit_distance": {
+        "ac": 53.0,
+        "wrong": 0.0,
+        "gated": 404.0,
+        "review": 0.0,
+        "fixed_correctable": 53.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.06723454630630116
+        ]
+      },
+      "llm_direct": {
+        "ac": 312.0,
+        "wrong": 101.0,
+        "gated": 404.0,
+        "review": 0.0,
+        "fixed_correctable": 181.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.2720910140165921,
+          0.3787312019131309
+        ]
+      }
+    }
+  },
   "qwen-qwen3-8-27b_run1": {
     "model": "qwen/qwen3.8-27b",
     "n_candidates": 620,
