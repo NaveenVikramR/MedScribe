@@ -1,3 +1,22 @@
 n,item_id,raw_span,label_type,gold,accept,model_verdict,model_label_type,model_accept,model_notes
 1,0155-05,AFib,abbreviation,AFib,Atrial Fibrillation,agree,,,"AFib is an abbreviation for Atrial Fibrillation, so the label is correct."
 2,0224-03,trazodol,ambiguous,Trazodone,,disagree,correctable,Trazodone,"trazodol is a garbled form of Trazodone, not an ambiguous case"
+3,0104-02,hidrokortisone,out_of_dictionary,Hydrocortisone,,disagree,correctable,Hydrocortisone,"Span is a misspelling of Hydrocortisone, which exists in the dictionary"
+4,0094-01,UTI,already_correct,UTI,UTI,agree,,,Span matches gold and dictionary entry
+5,0184-04,HTN,abbreviation,HTN,Hypertension,agree,,,"HTN is a standard abbreviation for hypertension, label correct."
+6,0110-04,rheumatoid ertritis,correctable,rheumatoid arthritis,Rheumatoid Arthritis,agree,,,Label correctly identifies a misspelled dictionary term.
+7,0057-03,rheumatoid arthritis,already_correct,rheumatoid arthritis,Rheumatoid Arthritis,agree,,,Span matches gold term; already correct.
+8,0232-00,gout,already_correct,gout,Gout,agree,,,The span 'gout' matches the dictionary term and needs no correction.
+9,0209-01,Levetiracetam,already_correct,Levetiracetam,Levetiracetam,agree,,,Span matches gold and dictionary entry
+10,0085-06,alpraso lam,correctable,Alprazolam,Alprazolam,agree,,,Label correctly identifies a garbled drug name needing correction.
+11,0022-04,MTX,abbreviation,MTX,Methotrexate,agree,,,Correct label
+12,0148-03,kafalexin,correctable,Cephalexin,Cephalexin,agree,,,Label correctly identifies a garbled Cephalexin.
+13,0099-02,100 mcg,dose_unit,100 mg,100 mg,agree,,,Correctly labeled as dose unit error
+14,0211-05,sulfa,out_of_dictionary,sulfa,,agree,,,Label correctly identifies span as out-of-dictionary term.
+15,0231-02,Sertralinc,correctable,Sertraline,Sertraline | Sertraline Hcl,agree,,,Label correctly identified as a correctable misspelling.
+16,0121-00,heart failure,already_correct,heart failure,Heart Failure,agree,,,Span matches dictionary term heart failure
+17,0082-01,DVT,already_correct,DVT,DVT,agree,,,Span matches dictionary entry DVT
+18,0151-02,glipiride,ambiguous,Glipizide,,agree,,,"Span could refer to either Glipizide or Glimepiride, making ambiguous appropriate."
+19,0168-03,eczema,out_of_dictionary,eczema,,agree,,,Label correctly identifies eczema as a real term not in the dictionary.
+20,0049-04,hyperlipidemia,already_correct,hyperlipidemia,Hyperlipidemia,agree,,,Span matches dictionary term; already_correct is appropriate.
+21,0122-01,BPH,already_correct,BPH,BPH,agree,,,Span matches gold term BPH and is correct
