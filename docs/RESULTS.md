@@ -317,6 +317,10 @@ They measure different things, on different systems.
   either.
 * **A label error got through.** One label error was found only after the
   TEST run (§5). Others may remain.
+* **Extractor dependence (production).** Re-extracting DEV moves the
+  production counts by a few edits. The confidence-tuned thresholds roughly
+  triple their wrong edits with a different LLM. The raw-span gate is much
+  less affected (§12).
 
 ## 8. Reproduce
 
@@ -576,6 +580,67 @@ TEST**.
   * The labels come from automatic alignment and have not been checked by
     hand. The alignment sometimes pulls a dose into the span, which can only
     make a correct auto-correction harder to score.
+
+## 12. Extractor run-to-run variance and a second extractor model (DEV)
+
+`scripts/gate_eval/variance.py` → `dev_variance_production.md`.
+
+**Setup:**
+* The production extractor samples at temperature 0.1, so extracting the
+  same transcripts again gives slightly different candidates and
+  confidences.
+* DEV was extracted again from scratch with `openai/gpt-oss-120b`, and once
+  with a second Groq model, `qwen/qwen3.8-27b`.
+* Every configuration stays frozen at what was selected on the original DEV
+  collection; nothing is re-tuned per run.
+* These are in-sample figures for the thresholds. Read the spread, not the
+  level.
+* **Planned vs done:** the plan was three gpt-oss extractions. Two were
+  completed, the original collection and one fresh run. Groq throttled the
+  account to about 10 cases an hour, and the build container restarted
+  twice, so a third run was not completed.
+* A local Ollama model was considered as the second extractor, but no
+  Ollama server was reachable from the build environment. A second hosted
+  model was used instead.
+
+| collection | candidates | chosen (0.92 / 0.85 / 0.00) | raw_span_full | raw_span_only | edit-distance | LLM direct | confidence only |
+|---|---|---|---|---|---|---|---|
+| gpt-oss-120b, original | 646 | 141 / 11 | 105 / 0 | 100 / 2 | 53 / 0 | 310 / 100 | 318 / 137 |
+| gpt-oss-120b, fresh run | 643 | 145 / 14 | 107 / 2 | 101 / 2 | 53 / 0 | 312 / 101 | 319 / 135 |
+| qwen3.8-27b | 620 | **251 / 34** | **117 / 4** | 101 / 4 | 52 / 0 | 308 / 97 | 362 / 144 |
+
+(auto-corrections / wrong)
+
+**What it shows:**
+* **Re-extraction with the same model moves the counts by a few edits.**
+  * Chosen: 11 → 14 wrong (7.8% → 9.7%).
+  * raw_span_full: 0 → 2 wrong (0.0% → 1.9%).
+  * The "0 wrong" seen on DEV for raw_span_full was partly luck of one
+    extraction.
+* raw_span_full's two errors in the fresh run:
+  * `quetapine` → Quetiapine. This is the same ambiguous blend as all 4 TEST
+    errors (§10).
+  * `torvastatin` → Atorvastatin. The drug is right, but the extractor took
+    the span without the leading "a" of the labelled "a torvastatin". The
+    edit would therefore leave "a Atorvastatin", and the strict span rule
+    scores it as wrong.
+* **The confidence-tuned thresholds do not transfer to another LLM.**
+  * With qwen, chosen auto-corrects 251 terms and gets 34 wrong (13.5%),
+    against 141 / 11 with the model it was tuned on.
+  * qwen reports higher confidences, so many more candidates clear the 0.85
+    confidence threshold.
+* **The raw-span gate is much less sensitive to the extractor.**
+  * With qwen it makes 117 auto-corrections with 4 wrong (3.4%).
+  * Those 4 are all ambiguous blends: `amlodarone` → Amiodarone (twice;
+    labelled Amlodipine), `sertrazine` → Sertraline (labelled Cetirizine),
+    and `quetapine` → Quetiapine.
+  * raw_span_only and the edit-distance corrector barely move, because they
+    do not use the LLM's confidence at all.
+* **LLM-only baselines are stable and stay bad:** about 32% of direct LLM
+  corrections are wrong, and about 40–43% of confidence-only corrections,
+  for both models and both runs.
+* **Caveat:** DEV only, two runs of one model and one run of another.
+  Nothing here changes the sealed TEST figures in §10.
 
 ## 13. Case study: "Atorvastatin" heard as "a torvostat and"
 
