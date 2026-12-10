@@ -1,0 +1,13 @@
+blend,drug_a,drug_b,model_verdict,model_notes
+hydrozine,Hydralazine,Hydroxyzine,disagree,"It reads as Hydroxyzine because the suffix '-zine' is characteristic of that drug name, whereas Hydralazine ends in '-lazine'."
+clonating,Clonidine,Clonazepam,disagree,"It reads as Clonazepam because the suffix '-ating' is a common phonetic or typographical error for '-azepam' in this context, whereas Clonidine has a distinct ending."
+trazodol,Tramadol,Trazodone,disagree,"It reads as Trazodone because the prefix 'trazo' is unique to that drug, whereas Tramadol starts with 'tram'."
+glipiride,Glipizide,Glimepiride,disagree,"It reads as Glipizide because the string 'glipiride' is a direct anagram/typo of 'glipizide' (swapping 'z' for 'r' and dropping 'z' or similar minor edits), whereas 'glimepiride' requires inserting 'me' and is structurally distinct."
+amlodarone,Amiodarone,Amlodipine,disagree,"It reads as Amiodarone because the suffix '-darone' is unique to that drug, whereas Amlodipine ends in '-dipine'."
+loprazolam,Lorazepam,Alprazolam,disagree,"It reads as Alprazolam because the suffix '-azolam' is the distinct pharmacological ending for that drug class, whereas Lorazepam ends in '-azepam'."
+hydrochloroquine,Hydroxychloroquine,Hydrochlorothiazide,disagree,"It reads as Hydroxychloroquine because the suffix '-oquine' is specific to that class of drugs, whereas Hydrochlorothiazide ends in '-thiazide'."
+cartopril,Carvedilol,Captopril,disagree,"It reads as Captopril, as the suffix '-pril' is specific to ACE inhibitors and Carvedilol is a beta-blocker ending in '-ol'."
+sertrazine,Sertraline,Cetirizine,disagree,It reads as Sertraline because the prefix 'ser-' and the suffix '-trazine' (a common typo for '-traline' or confusion with tricyclics) align more closely with Sertraline's phonetics and structure than Cetirizine.
+glypizide,Glipizide,Glyburide,disagree,"It reads as Glipizide because the suffix '-izide' is specific to that drug, whereas Glyburide ends in '-uride'."
+quetapine,Quetiapine,Olanzapine,disagree,"It reads as Quetiapine because the string 'quetapine' is a direct misspelling of 'quetiapine' (missing the 'i'), whereas 'olanzapine' shares no significant prefix or structural similarity."
+predazone,Prednisone,Prednisolone,disagree,"It reads as Prednisone, as the 'a' is a common typo for 'i' in this context and Prednisone is the more frequently prescribed corticosteroid."

@@ -701,5 +701,37 @@ label error (`seizures`, §5) has already been found.
 * A separate, deliberately chosen sheet asks the reviewer whether each of
   the 12 "ambiguous blend" definitions is really ambiguous (see §10,
   `quetapine`). It is not part of the error rate.
-* **Status: not yet reviewed.** No label-error rate can be reported until
-  it is.
+* **Status: the human review has not been done.** No human-measured
+  label-error rate can be reported until it is.
+
+**Automated stand-in (not the human review).**
+`scripts/gate_eval/label_review_model.py` had an LLM that did not write the
+labels (`qwen/qwen3.8-27b`, temperature 0) judge the same 100 items and the 12
+blends. It was given the reviewer instructions and real dictionary lookups, and
+never saw how any system scored an item. Results: `model_result.json`, with
+every disagreement checked in `model_review_adjudication.md`.
+* **The reviewer disagreed with 9 of 100 labels.** Exact 95% interval: 4 to
+  16 of 100.
+* **None of the 9 is a confirmed label error outside the ambiguous blends.**
+  * 4 are the reviewer's own mistakes:
+    * it called two `out_of_dictionary` terms in-dictionary (Zolpidem and
+      Oxcarbazepine are not in the dictionary);
+    * it misread two `lookalike_substitution` items.
+  * The other 5 are ambiguous-blend items. They stand or fall with the blend
+    definitions.
+* **The reviewer read every one of the 12 blends as one specific drug.**
+  * Some of these readings rest on clear character evidence. Examples:
+    `quetapine` → Quetiapine (one letter dropped), `amlodarone` →
+    Amiodarone, `cartopril` → Captopril.
+  * Others are weak. Example: `clonating` → Clonazepam.
+  * It disagreed with every row, so the verdict is not decisive on its own.
+* **What hangs on this:**
+  * All 4 of raw_span_full's TEST errors are `quetapine` → Quetiapine (§10).
+  * If a human agrees that `quetapine` reads as Quetiapine, those 4 become
+    correct auto-corrections: 102 with 0 wrong.
+  * That would be a post-hoc relabelling, reported like the `seizures`
+    erratum. It would not replace the frozen result.
+* **Caveat on the sheet itself:** the random sheet shows only one drug per
+  blend (`gold`), so a reviewer of that sheet, human or not, cannot see that
+  a blend has two sources. The targeted blend sheet is where that question
+  is decided.
