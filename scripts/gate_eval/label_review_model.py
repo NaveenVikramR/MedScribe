@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT))
 OUT = ROOT / "eval_data" / "gate_eval" / "label_review"
 SHEET, BLENDS = OUT / "sheet.csv", OUT / "targeted_ambiguous_blends.csv"
 MODEL_SHEET, MODEL_BLENDS = OUT / "model_review.csv", OUT / "model_review_blends.csv"
-REVIEWER = os.getenv("REVIEW_MODEL", "openai/gpt-oss-120b")
+REVIEWER = os.getenv("REVIEW_MODEL", "qwen/qwen3.8-27b")
 
 LABEL_TABLE = """label types:
 - correctable: the span is a garbled form of `gold`, and `gold` is in the dictionary; every string in `accept` is an acceptable fix, and nothing outside `accept` is.
