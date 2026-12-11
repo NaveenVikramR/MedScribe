@@ -32,6 +32,23 @@ clear thresholds. Otherwise it holds the term for human review. The gate was
 re-evaluated from scratch (audit → new labelled corpus → DEV-only threshold
 selection → single sealed TEST run → pre-registered 1000-case confirmation).
 
+Main result, on the Groq + MiniLM production stack (sealed TEST, 120 synthetic
+cases, thresholds frozen on DEV before the run):
+
+| Production setting | Auto-corrections | Wrong | 95% upper bound |
+|---|---|---|---|
+| Confidence gate, DEV-chosen thresholds | 137 | 19 | 20.8% |
+| **+ raw-span gate** (checks the transcript text itself; pre-registered) | 102 | 4 | 9.7% |
+| Baseline: LLM corrects directly | 304 | 98 | 37.8% |
+| Baseline: edit-distance corrector | 46 | 0 | 7.7% |
+
+The raw-span gate removes most wrong edits but still misses the 3% target.
+All 4 remaining errors are one span whose "ambiguous" label is under
+independent review.
+
+Earlier result, on the offline backend (rule extractor + trigram retriever),
+kept for comparison:
+
 | Setting (offline backend, synthetic data) | Auto-corrections | Wrong | 95% upper bound on wrong share |
 |---|---|---|---|
 | Sealed TEST, 120 cases | 34 | 0 | 10.3% |
@@ -40,11 +57,8 @@ selection → single sealed TEST run → pre-registered 1000-case confirmation).
 
 The gate is safe here largely because it is conservative. About three
 quarters of garbled drug names are neither fixed nor flagged, and dose/unit
-errors are not checked at all.
-
-On the Groq + MiniLM production stack, no threshold met the 3% target on DEV.
-The safest setting made 11 wrong out of 141 auto-corrections, and that stack
-has no held-out TEST result yet.
+errors are not checked at all. On real ASR errors (Whisper on TTS
+audio) it fixes almost nothing: see `docs/RESULTS.md` §11.
 
 Full write-up and limitations: [`docs/RESULTS.md`](docs/RESULTS.md).
 Audit of the earlier evaluation: [`docs/AUDIT.md`](docs/AUDIT.md).
@@ -109,10 +123,10 @@ TEST, with thresholds chosen on DEV by a rule fixed in advance and TEST run
 exactly once. In short:
 
 * Those numbers are from the **offline backend** (rule extractor + trigram
-  retriever). The Groq + MiniLM production stack has DEV results only
-  (`docs/RESULTS.md` §9). It used a substitute LLM because the configured
-  model was retired. No threshold setting met the 3% wrong-correction
-  target. The safest made 11 wrong out of 141 auto-corrections on DEV.
+  retriever). The Groq + MiniLM production stack now has a held-out TEST
+  result, with a pre-registered raw-span gate and baselines
+  (`docs/RESULTS.md` §10). It makes 102 auto-corrections with 4 wrong; the
+  3% target is not met.
 * On TEST the chosen thresholds (0.87 / 0.45 / 0.20) made 34 auto-corrections
   with 0 wrong. The legacy thresholds made 29 with 0 wrong.
 * A pre-registered 1000-case confirmation set gave 303 auto-corrections with
@@ -132,6 +146,7 @@ python scripts/gate_eval/validate_labels.py
 python scripts/gate_eval/sweep.py --backend local
 python scripts/gate_eval/ablations.py --backend local
 python scripts/gate_eval/check_results_numbers.py
+python scripts/rebuild_all.py      # rebuild every table/figure and check it against git
 ```
 
 The full reproduction steps are in `docs/RESULTS.md` §8, and the corpus is

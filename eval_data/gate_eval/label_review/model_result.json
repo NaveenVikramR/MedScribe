@@ -1,0 +1,227 @@
+{
+  "reviewer": "automated (qwen/qwen3.8-27b, temperature 0); not the human review",
+  "n": 100,
+  "verdicts": {
+    "agree": 91,
+    "disagree": 9
+  },
+  "disagree_rate": 0.09,
+  "disagree_rate_exact95": [
+    0.04198359562838522,
+    0.16398225502963443
+  ],
+  "by_label_type": {
+    "abbreviation": {
+      "agree": 4
+    },
+    "already_correct": {
+      "agree": 41
+    },
+    "ambiguous": {
+      "disagree": 5
+    },
+    "correctable": {
+      "agree": 24
+    },
+    "dose_unit": {
+      "agree": 11
+    },
+    "lookalike_substitution": {
+      "disagree": 2
+    },
+    "out_of_dictionary": {
+      "agree": 11,
+      "disagree": 2
+    }
+  },
+  "disagreements": [
+    {
+      "n": "2",
+      "item_id": "0224-03",
+      "raw_span": "trazodol",
+      "label_type": "ambiguous",
+      "gold": "Trazodone",
+      "accept": "",
+      "model_label_type": "correctable",
+      "model_accept": "Trazodone",
+      "model_notes": "The span 'trazodol' is a clear garble of 'Trazodone' (similarity 82) and is not a valid drug name or plausible alternative, so it is not ambiguous."
+    },
+    {
+      "n": "18",
+      "item_id": "0151-02",
+      "raw_span": "glipiride",
+      "label_type": "ambiguous",
+      "gold": "Glipizide",
+      "accept": "",
+      "model_label_type": "correctable",
+      "model_accept": "Glipizide",
+      "model_notes": "The span 'glipiride' is a garbled form of 'Glipizide' (similarity 89) which is in the dictionary, making it a correctable error rather than ambiguous."
+    },
+    {
+      "n": "35",
+      "item_id": "0236-04",
+      "raw_span": "Cetirizine",
+      "label_type": "lookalike_substitution",
+      "gold": "Sertraline",
+      "accept": "",
+      "model_label_type": "already_correct",
+      "model_accept": "",
+      "model_notes": "Cetirizine is a valid, distinct drug (antihistamine) and is not a garble or lookalike substitution for Sertraline (antidepressant); the label incorrectly assumes a substitution error."
+    },
+    {
+      "n": "41",
+      "item_id": "0046-01",
+      "raw_span": "trazodol",
+      "label_type": "ambiguous",
+      "gold": "Trazodone",
+      "accept": "",
+      "model_label_type": "correctable",
+      "model_accept": "Trazodone",
+      "model_notes": "The span 'trazodol' is a clear garble of 'Trazodone' (similarity 82) and is not a plausible alternative drug like Toradol (similarity 80) in this context, making it a correctable error rather than ambiguous."
+    },
+    {
+      "n": "46",
+      "item_id": "0164-01",
+      "raw_span": "predazone",
+      "label_type": "ambiguous",
+      "gold": "Prednisolone",
+      "accept": "",
+      "model_label_type": "out_of_dictionary",
+      "model_accept": "",
+      "model_notes": "Prednisolone is not in the dictionary (closest is Prednisone), so the span is a garble of a non-dictionary term."
+    },
+    {
+      "n": "48",
+      "item_id": "0090-00",
+      "raw_span": "Zolpidem",
+      "label_type": "out_of_dictionary",
+      "gold": "Zolpidem",
+      "accept": "",
+      "model_label_type": "already_correct",
+      "model_accept": "",
+      "model_notes": "Zolpidem is a standard, valid medication name and is not a garble of a dictionary term; it should be labeled as already_correct."
+    },
+    {
+      "n": "71",
+      "item_id": "0089-04",
+      "raw_span": "Trazodone",
+      "label_type": "lookalike_substitution",
+      "gold": "Tramadol",
+      "accept": "",
+      "model_label_type": "already_correct",
+      "model_accept": "",
+      "model_notes": "The span 'Trazodone' is a valid dictionary term (similarity 100) and is distinct from 'Tramadol'; the context supports Trazodone as a separate medication from the previously mentioned trazodol, so it is not a substitution error."
+    },
+    {
+      "n": "80",
+      "item_id": "0007-02",
+      "raw_span": "hydrochloroquine",
+      "label_type": "ambiguous",
+      "gold": "Hydrochlorothiazide",
+      "accept": "",
+      "model_label_type": "out_of_dictionary",
+      "model_accept": "",
+      "model_notes": "Hydrochloroquine is a real drug but is not in the dictionary (closest is Hydroxychloroquine), so it is out_of_dictionary, not ambiguous."
+    },
+    {
+      "n": "97",
+      "item_id": "0224-01",
+      "raw_span": "oxcerbasepine",
+      "label_type": "out_of_dictionary",
+      "gold": "Oxcarbazepine",
+      "accept": "",
+      "model_label_type": "correctable",
+      "model_accept": "Oxcarbazepine",
+      "model_notes": "Oxcarbazepine is a valid dictionary term (closest match Carbamazepine 85%), so the span is a correctable garble, not out of dictionary."
+    }
+  ],
+  "blends": {
+    "disagree": 12
+  },
+  "blend_disagreements": [
+    {
+      "blend": "hydrozine",
+      "drug_a": "Hydralazine",
+      "drug_b": "Hydroxyzine",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Hydroxyzine because the suffix '-zine' is characteristic of that drug name, whereas Hydralazine ends in '-lazine'."
+    },
+    {
+      "blend": "clonating",
+      "drug_a": "Clonidine",
+      "drug_b": "Clonazepam",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Clonazepam because the suffix '-ating' is a common phonetic or typographical error for '-azepam' in this context, whereas Clonidine has a distinct ending."
+    },
+    {
+      "blend": "trazodol",
+      "drug_a": "Tramadol",
+      "drug_b": "Trazodone",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Trazodone because the prefix 'trazo' is unique to that drug, whereas Tramadol starts with 'tram'."
+    },
+    {
+      "blend": "glipiride",
+      "drug_a": "Glipizide",
+      "drug_b": "Glimepiride",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Glipizide because the string 'glipiride' is a direct anagram/typo of 'glipizide' (swapping 'z' for 'r' and dropping 'z' or similar minor edits), whereas 'glimepiride' requires inserting 'me' and is structurally distinct."
+    },
+    {
+      "blend": "amlodarone",
+      "drug_a": "Amiodarone",
+      "drug_b": "Amlodipine",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Amiodarone because the suffix '-darone' is unique to that drug, whereas Amlodipine ends in '-dipine'."
+    },
+    {
+      "blend": "loprazolam",
+      "drug_a": "Lorazepam",
+      "drug_b": "Alprazolam",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Alprazolam because the suffix '-azolam' is the distinct pharmacological ending for that drug class, whereas Lorazepam ends in '-azepam'."
+    },
+    {
+      "blend": "hydrochloroquine",
+      "drug_a": "Hydroxychloroquine",
+      "drug_b": "Hydrochlorothiazide",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Hydroxychloroquine because the suffix '-oquine' is specific to that class of drugs, whereas Hydrochlorothiazide ends in '-thiazide'."
+    },
+    {
+      "blend": "cartopril",
+      "drug_a": "Carvedilol",
+      "drug_b": "Captopril",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Captopril, as the suffix '-pril' is specific to ACE inhibitors and Carvedilol is a beta-blocker ending in '-ol'."
+    },
+    {
+      "blend": "sertrazine",
+      "drug_a": "Sertraline",
+      "drug_b": "Cetirizine",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Sertraline because the prefix 'ser-' and the suffix '-trazine' (a common typo for '-traline' or confusion with tricyclics) align more closely with Sertraline's phonetics and structure than Cetirizine."
+    },
+    {
+      "blend": "glypizide",
+      "drug_a": "Glipizide",
+      "drug_b": "Glyburide",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Glipizide because the suffix '-izide' is specific to that drug, whereas Glyburide ends in '-uride'."
+    },
+    {
+      "blend": "quetapine",
+      "drug_a": "Quetiapine",
+      "drug_b": "Olanzapine",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Quetiapine because the string 'quetapine' is a direct misspelling of 'quetiapine' (missing the 'i'), whereas 'olanzapine' shares no significant prefix or structural similarity."
+    },
+    {
+      "blend": "predazone",
+      "drug_a": "Prednisone",
+      "drug_b": "Prednisolone",
+      "model_verdict": "disagree",
+      "model_notes": "It reads as Prednisone, as the 'a' is a common typo for 'i' in this context and Prednisone is the more frequently prescribed corticosteroid."
+    }
+  ]
+}

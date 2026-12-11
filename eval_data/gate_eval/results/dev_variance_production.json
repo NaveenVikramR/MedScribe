@@ -1,0 +1,314 @@
+{
+  "original collection": {
+    "model": "openai/gpt-oss-120b",
+    "n_candidates": 646,
+    "variants": {
+      "chosen (0.92 / 0.85 / 0.00)": {
+        "ac": 141.0,
+        "wrong": 11.0,
+        "gated": 405.0,
+        "review": 149.0,
+        "fixed_correctable": 94.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.03958721327798359,
+          0.13530078657851147
+        ]
+      },
+      "raw_span_full": {
+        "ac": 105.0,
+        "wrong": 0.0,
+        "gated": 405.0,
+        "review": 185.0,
+        "fixed_correctable": 82.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.034522214126505635
+        ]
+      },
+      "raw_span_only": {
+        "ac": 100.0,
+        "wrong": 2.0,
+        "gated": 405.0,
+        "review": 305.0,
+        "fixed_correctable": 75.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0024313368239423094,
+          0.0703839324710695
+        ]
+      },
+      "confidence_only": {
+        "ac": 318.0,
+        "wrong": 137.0,
+        "gated": 405.0,
+        "review": 87.0,
+        "fixed_correctable": 145.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.37568837392199594,
+          0.48724769754085206
+        ]
+      },
+      "edit_distance": {
+        "ac": 53.0,
+        "wrong": 0.0,
+        "gated": 405.0,
+        "review": 0.0,
+        "fixed_correctable": 53.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.06723454630630116
+        ]
+      },
+      "llm_direct": {
+        "ac": 310.0,
+        "wrong": 100.0,
+        "gated": 405.0,
+        "review": 0.0,
+        "fixed_correctable": 182.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.27084776103382613,
+          0.37774411701528343
+        ]
+      }
+    }
+  },
+  "openai-gpt-oss-120b_run1": {
+    "model": "openai/gpt-oss-120b",
+    "n_candidates": 643,
+    "variants": {
+      "chosen (0.92 / 0.85 / 0.00)": {
+        "ac": 145.0,
+        "wrong": 14.0,
+        "gated": 401.0,
+        "review": 146.0,
+        "fixed_correctable": 94.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.053797269272365555,
+          0.15669025219245675
+        ]
+      },
+      "raw_span_full": {
+        "ac": 107.0,
+        "wrong": 2.0,
+        "gated": 401.0,
+        "review": 184.0,
+        "fixed_correctable": 82.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0022717083704144048,
+          0.0658918969924322
+        ]
+      },
+      "raw_span_only": {
+        "ac": 101.0,
+        "wrong": 2.0,
+        "gated": 401.0,
+        "review": 300.0,
+        "fixed_correctable": 75.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.002407172909258126,
+          0.06970508979492435
+        ]
+      },
+      "confidence_only": {
+        "ac": 319.0,
+        "wrong": 135.0,
+        "gated": 401.0,
+        "review": 82.0,
+        "fixed_correctable": 146.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.36834934572874134,
+          0.4794853020201125
+        ]
+      },
+      "edit_distance": {
+        "ac": 53.0,
+        "wrong": 0.0,
+        "gated": 401.0,
+        "review": 0.0,
+        "fixed_correctable": 53.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.06723454630630116
+        ]
+      },
+      "llm_direct": {
+        "ac": 312.0,
+        "wrong": 101.0,
+        "gated": 401.0,
+        "review": 0.0,
+        "fixed_correctable": 180.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.2720910140165921,
+          0.3787312019131309
+        ]
+      }
+    }
+  },
+  "openai-gpt-oss-120b_run2": {
+    "model": "openai/gpt-oss-120b",
+    "n_candidates": 649,
+    "variants": {
+      "chosen (0.92 / 0.85 / 0.00)": {
+        "ac": 151.0,
+        "wrong": 16.0,
+        "gated": 404.0,
+        "review": 141.0,
+        "fixed_correctable": 98.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.06179006009262539,
+          0.16636569193661416
+        ]
+      },
+      "raw_span_full": {
+        "ac": 105.0,
+        "wrong": 1.0,
+        "gated": 404.0,
+        "review": 187.0,
+        "fixed_correctable": 80.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0002410929132343198,
+          0.05192238284091638
+        ]
+      },
+      "raw_span_only": {
+        "ac": 101.0,
+        "wrong": 2.0,
+        "gated": 404.0,
+        "review": 303.0,
+        "fixed_correctable": 75.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.002407172909258126,
+          0.06970508979492435
+        ]
+      },
+      "confidence_only": {
+        "ac": 328.0,
+        "wrong": 145.0,
+        "gated": 404.0,
+        "review": 76.0,
+        "fixed_correctable": 145.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.3875402335212853,
+          0.4976615731778623
+        ]
+      },
+      "edit_distance": {
+        "ac": 53.0,
+        "wrong": 0.0,
+        "gated": 404.0,
+        "review": 0.0,
+        "fixed_correctable": 53.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.06723454630630116
+        ]
+      },
+      "llm_direct": {
+        "ac": 312.0,
+        "wrong": 101.0,
+        "gated": 404.0,
+        "review": 0.0,
+        "fixed_correctable": 181.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.2720910140165921,
+          0.3787312019131309
+        ]
+      }
+    }
+  },
+  "qwen-qwen3-8-27b_run1": {
+    "model": "qwen/qwen3.8-27b",
+    "n_candidates": 620,
+    "variants": {
+      "chosen (0.92 / 0.85 / 0.00)": {
+        "ac": 251.0,
+        "wrong": 34.0,
+        "gated": 381.0,
+        "review": 38.0,
+        "fixed_correctable": 178.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.09566618992051173,
+          0.1841145619992644
+        ]
+      },
+      "raw_span_full": {
+        "ac": 117.0,
+        "wrong": 4.0,
+        "gated": 381.0,
+        "review": 172.0,
+        "fixed_correctable": 89.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.009392217342228448,
+          0.08522351922298049
+        ]
+      },
+      "raw_span_only": {
+        "ac": 101.0,
+        "wrong": 4.0,
+        "gated": 381.0,
+        "review": 280.0,
+        "fixed_correctable": 73.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0108944837168104,
+          0.09830501862005897
+        ]
+      },
+      "confidence_only": {
+        "ac": 362.0,
+        "wrong": 144.0,
+        "gated": 381.0,
+        "review": 19.0,
+        "fixed_correctable": 179.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.3470081275039866,
+          0.45025808372207654
+        ]
+      },
+      "edit_distance": {
+        "ac": 52.0,
+        "wrong": 0.0,
+        "gated": 381.0,
+        "review": 0.0,
+        "fixed_correctable": 52.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.0,
+          0.06848220870331961
+        ]
+      },
+      "llm_direct": {
+        "ac": 308.0,
+        "wrong": 97.0,
+        "gated": 381.0,
+        "review": 0.0,
+        "fixed_correctable": 180.0,
+        "correctable": 191.0,
+        "exact95": [
+          0.26344049830632577,
+          0.3700325000740913
+        ]
+      }
+    }
+  }
+}

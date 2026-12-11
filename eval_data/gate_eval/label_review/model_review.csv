@@ -1,0 +1,101 @@
+n,item_id,raw_span,label_type,gold,accept,model_verdict,model_label_type,model_accept,model_notes
+1,0155-05,AFib,abbreviation,AFib,Atrial Fibrillation,agree,,,"AFib is a standard abbreviation for Atrial Fibrillation, which is in the dictionary, so the label is correct."
+2,0224-03,trazodol,ambiguous,Trazodone,,disagree,correctable,Trazodone,"The span 'trazodol' is a clear garble of 'Trazodone' (similarity 82) and is not a valid drug name or plausible alternative, so it is not ambiguous."
+3,0104-02,hidrokortisone,out_of_dictionary,Hydrocortisone,,agree,,,"Hydrocortisone is not in the dictionary (closest is Fludrocortisone), so the span is a garble of a real term not in the dictionary."
+4,0094-01,UTI,already_correct,UTI,UTI,agree,,,"UTI is a standard medical abbreviation for Urinary Tract Infection and is present in the dictionary, so the label is correct."
+5,0184-04,HTN,abbreviation,HTN,Hypertension,agree,,,"HTN is a standard abbreviation for Hypertension, which is in the dictionary, so the label is correct."
+6,0110-04,rheumatoid ertritis,correctable,rheumatoid arthritis,Rheumatoid Arthritis,agree,,,"The span 'rheumatoid ertritis' is a clear garble of 'rheumatoid arthritis', which is in the dictionary, making 'correctable' the appropriate label."
+7,0057-03,rheumatoid arthritis,already_correct,rheumatoid arthritis,Rheumatoid Arthritis,agree,,,"The span 'rheumatoid arthritis' is a valid medical term present in the dictionary (case-insensitive match), so it is already correct."
+8,0232-00,gout,already_correct,gout,Gout,agree,,,"The span 'gout' is a valid medical term present in the dictionary, so the label 'already_correct' is appropriate."
+9,0209-01,Levetiracetam,already_correct,Levetiracetam,Levetiracetam,agree,,,The span 'Levetiracetam' is a valid dictionary term and matches the gold label exactly.
+10,0085-06,alpraso lam,correctable,Alprazolam,Alprazolam,agree,,,"The span 'alpraso lam' is a clear garble of 'Alprazolam', which is in the dictionary, making 'correctable' the appropriate label."
+11,0022-04,MTX,abbreviation,MTX,Methotrexate,agree,,,"MTX is a standard abbreviation for Methotrexate, which is in the dictionary, so the label is correct."
+12,0148-03,kafalexin,correctable,Cephalexin,Cephalexin,agree,,,"The span 'kafalexin' is a clear garble of 'Cephalexin', which is in the dictionary, making the 'correctable' label appropriate."
+13,0099-02,100 mcg,dose_unit,100 mg,100 mg,agree,,,"Sertraline is typically dosed in milligrams (mg), not micrograms (mcg); 100 mg is a standard dose, making the label correct."
+14,0211-05,sulfa,out_of_dictionary,sulfa,,agree,,,"Sulfa is a class of drugs, not a specific dictionary entry, so it is correctly labeled as out_of_dictionary."
+15,0231-02,Sertralinc,correctable,Sertraline,Sertraline | Sertraline Hcl,agree,,,"The span 'Sertralinc' is a clear typo for 'Sertraline', which is in the dictionary (as Sertraline Hcl), making it a correctable error."
+16,0121-00,heart failure,already_correct,heart failure,Heart Failure,agree,,,"The span 'heart failure' is a correct dictionary term (case-insensitive match to 'Heart Failure'), so the label 'already_correct' is appropriate."
+17,0082-01,DVT,already_correct,DVT,DVT,agree,,,"DVT is a standard medical abbreviation for Deep Vein Thrombosis and is present in the dictionary, so the label is correct."
+18,0151-02,glipiride,ambiguous,Glipizide,,disagree,correctable,Glipizide,"The span 'glipiride' is a garbled form of 'Glipizide' (similarity 89) which is in the dictionary, making it a correctable error rather than ambiguous."
+19,0168-03,eczema,out_of_dictionary,eczema,,agree,,,"The term 'eczema' is not present in the provided dictionary entries (closest is 'Edema'), so the label 'out_of_dictionary' is correct."
+20,0049-04,hyperlipidemia,already_correct,hyperlipidemia,Hyperlipidemia,agree,,,"The span 'hyperlipidemia' is a correct dictionary term (case-insensitive match to 'Hyperlipidemia'), so the label 'already_correct' is appropriate."
+21,0122-01,BPH,already_correct,BPH,BPH,agree,,,"BPH is a standard medical abbreviation for Benign Prostatic Hyperplasia and is present in the dictionary, so the label is correct."
+22,0157-02,otorvastatm,correctable,Atorvastatin,Atorvastatin,agree,,,"The span 'otorvastatm' is a clear garble of 'Atorvastatin', which is in the dictionary, making 'correctable' the appropriate label."
+23,0225-03,Azithromycin,already_correct,Azithromycin,Azithromycin,agree,,,The span 'Azithromycin' is a valid dictionary term and matches the gold label exactly.
+24,0051-02,Famotidine,out_of_dictionary,Famotidine,,agree,,,"The span 'Famotidine' is not in the dictionary (closest match is 'Famotidine Injection' or 'Nizatidine'), so the label 'out_of_dictionary' is correct."
+25,0179-04,GERD,already_correct,GERD,GERD,agree,,,The span 'GERD' is a correct dictionary term and matches the gold label.
+26,0093-00,allergic rhenitis,correctable,allergic rhinitis,Allergic Rhinitis,agree,,,"The span 'allergic rhenitis' is a clear typo for 'allergic rhinitis', which is in the dictionary, making 'correctable' the appropriate label."
+27,0085-01,CHF,already_correct,CHF,CHF,agree,,,"CHF is a standard abbreviation for Congestive Heart Failure and is present in the dictionary, so the label is correct."
+28,0004-03,hypothyroidism,already_correct,hypothyroidism,Hypothyroidism,agree,,,The span 'hypothyroidism' is a correct dictionary term and matches the gold standard.
+29,0036-02,75 mg,dose_unit,750 mg,750 mg,agree,,,"Levetiracetam is typically dosed in 250 mg increments (e.g., 250, 500, 750, 1000 mg); 75 mg is not a standard dose, making 750 mg the plausible intended value."
+30,0098-05,30 mg,dose_unit,300 mg,300 mg,agree,,,"Gabapentin is typically dosed at 300 mg, making the transcribed 30 mg a likely dose error."
+31,0006-07,MI,already_correct,MI,MI,agree,,,"MI is a standard medical abbreviation for Myocardial Infarction and is present in the dictionary, so the label is correct."
+32,0037-00,insomnia,already_correct,insomnia,Insomnia,agree,,,The span 'insomnia' is a valid dictionary term (case-insensitive match to 'Insomnia') and is correctly labeled as already_correct.
+33,0165-02,5 mg,dose_unit,50 mg,50 mg,agree,,,"Tramadol is typically dosed in 50 mg increments; 5 mg is an implausible dose, making 50 mg the correct intended value."
+34,0036-04,hypertension,already_correct,hypertension,Hypertension,agree,,,"The span 'hypertension' is a valid medical term present in the dictionary, so the label 'already_correct' is appropriate."
+35,0236-04,Cetirizine,lookalike_substitution,Sertraline,,disagree,already_correct,,"Cetirizine is a valid, distinct drug (antihistamine) and is not a garble or lookalike substitution for Sertraline (antidepressant); the label incorrectly assumes a substitution error."
+36,0069-04,BPH,already_correct,BPH,BPH,agree,,,"BPH is a standard medical abbreviation for Benign Prostatic Hyperplasia and is present in the dictionary, so the label is correct."
+37,0201-02,heert failure,correctable,heart failure,Heart Failure,agree,,,"The span 'heert failure' is a clear garble of 'heart failure', which is in the dictionary, making 'correctable' the appropriate label."
+38,0056-00,hypothyroidism,already_correct,hypothyroidism,Hypothyroidism,agree,,,The span 'hypothyroidism' is a correct dictionary term and matches the gold standard.
+39,0239-00,Clonidine,already_correct,Clonidine,Clonidine,agree,,,The span 'Clonidine' is a valid dictionary term and matches the gold label exactly.
+40,0170-00,Clonazepam,already_correct,Clonazepam,Clonazepam,agree,,,The span 'Clonazepam' is a valid dictionary term and matches the gold label exactly.
+41,0046-01,trazodol,ambiguous,Trazodone,,disagree,correctable,Trazodone,"The span 'trazodol' is a clear garble of 'Trazodone' (similarity 82) and is not a plausible alternative drug like Toradol (similarity 80) in this context, making it a correctable error rather than ambiguous."
+42,0026-04,stroke,out_of_dictionary,stroke,,agree,,,"The term 'stroke' is not in the dictionary (closest matches are 'Heat Stroke' and 'Mini-Stroke'), so the label out_of_dictionary is correct."
+43,0014-01,Simvastatin,already_correct,Simvastatin,Simvastatin,agree,,,The span 'Simvastatin' is a valid dictionary term and matches the gold label exactly.
+44,0032-04,gout,already_correct,gout,Gout,agree,,,"The span 'gout' is a valid medical term present in the dictionary, so the label 'already_correct' is appropriate."
+45,0182-01,Hydroxychloroquine,already_correct,Hydroxychloroquine,Hydroxychloroquine,agree,,,"The span is an exact match for the dictionary entry and the gold label, so it is already correct."
+46,0164-01,predazone,ambiguous,Prednisolone,,disagree,out_of_dictionary,,"Prednisolone is not in the dictionary (closest is Prednisone), so the span is a garble of a non-dictionary term."
+47,0145-03,lumotrigeen,correctable,Lamotrigine,Lamotrigine,agree,,,"The span 'lumotrigeen' is a clear garble of 'Lamotrigine', which is in the dictionary, making 'correctable' the appropriate label."
+48,0090-00,Zolpidem,out_of_dictionary,Zolpidem,,disagree,already_correct,,"Zolpidem is a standard, valid medication name and is not a garble of a dictionary term; it should be labeled as already_correct."
+49,0094-02,Eliquis,out_of_dictionary,Eliquis,,agree,,,"Eliquis (apixaban) is not in the provided dictionary entries, so the out_of_dictionary label is correct."
+50,0196-03,Diltiazem,already_correct,Diltiazem,Diltiazem,agree,,,The span 'Diltiazem' is a valid dictionary term and matches the gold label exactly.
+51,0008-05,Olanzapine,already_correct,Olanzapine,Olanzapine,agree,,,The span 'Olanzapine' is a valid dictionary term and matches the gold label exactly.
+52,0078-00,atrial fibrillation,already_correct,atrial fibrillation,Atrial Fibrillation,agree,,,"The span 'atrial fibrillation' is a correct dictionary term, and the label 'already_correct' is appropriate."
+53,0195-02,diltiasem,correctable,Diltiazem,Diltiazem,agree,,,"The span 'diltiasem' is a clear garble of 'Diltiazem', which is in the dictionary, making 'correctable' the appropriate label."
+54,0110-01,Trazodone,already_correct,Trazodone,Trazodone,agree,,,The span 'Trazodone' is a valid dictionary term and matches the gold label exactly.
+55,0074-05,pcnlcillin,correctable,penicillin,Penicillin,agree,,,"The span 'pcnlcillin' is a clear garble of 'penicillin', which is in the dictionary, making 'correctable' the appropriate label."
+56,0013-03,heert failure,correctable,heart failure,Heart Failure,agree,,,"The span 'heert failure' is a clear garble of 'heart failure', which is in the dictionary, making 'correctable' the appropriate label."
+57,0042-00,Tramadol,already_correct,Tramadol,Tramadol,agree,,,Tramadol is a valid dictionary term (matched via Tramadol Hcl) and the span is correct.
+58,0096-01,Allopurinol,already_correct,Allopurinol,Allopurinol,agree,,,The span 'Allopurinol' is a correct dictionary term and matches the gold label exactly.
+59,0071-00,hyperlipide mia,correctable,hyperlipidemia,Hyperlipidemia,agree,,,"The span 'hyperlipide mia' is a clear garble of 'hyperlipidemia', which is in the dictionary, making 'correctable' the appropriate label."
+60,0055-03,10,dose_unit,10 mg,10 mg,agree,,,"The span '10' is missing the unit 'mg' which is present in the surrounding context and required for a valid dose, making 'dose_unit' the correct label."
+61,0088-01,Hydrocortisone,out_of_dictionary,Hydrocortisone,,agree,,,"The span 'Hydrocortisone' is not in the dictionary (closest is Fludrocortisone), so the label 'out_of_dictionary' is correct."
+62,0144-01,Diltiazem,already_correct,Diltiazem,Diltiazem,agree,,,The span 'Diltiazem' is a valid dictionary term and matches the gold label exactly.
+63,0136-01,50 mg,dose_unit,50 mcg,50 mcg,agree,,,"Fluticasone nasal spray is typically dosed in micrograms (mcg), not milligrams (mg), so the unit correction is medically accurate."
+64,0018-00,Bupropion,already_correct,Bupropion,Bupropion,agree,,,The span 'Bupropion' is a valid dictionary term and matches the gold label exactly.
+65,0097-05,kodeeen,correctable,codeine,Codeine,agree,,,"The span 'kodeeen' is a clear garble of 'codeine', which is in the dictionary, making 'correctable' the appropriate label."
+66,0109-04,asthma,out_of_dictionary,asthma,,agree,,,"Asthma is a valid medical condition but is not a drug, so it is correctly labeled as out_of_dictionary in a drug dictionary context."
+67,0112-03,type 2 diabetes,already_correct,type 2 diabetes,Type 2 Diabetes,agree,,,"The span 'type 2 diabetes' is a correct dictionary term (case-insensitive match to 'Type 2 Diabetes'), so the label 'already_correct' is appropriate."
+68,0195-03,anksieti,correctable,anxiety,Anxiety,agree,,,"The span 'anksieti' is a clear garble of 'anxiety', which is in the dictionary, making 'correctable' the appropriate label."
+69,0077-02,4 mg,dose_unit,40 mg,40 mg,agree,,,"Omeprazole is typically dosed at 20-40 mg; 4 mg is an implausible dose, making 40 mg the correct intended value."
+70,0116-01,Escitalopram,already_correct,Escitalopram,Escitalopram,agree,,,The span 'Escitalopram' is a valid dictionary term and matches the gold label exactly.
+71,0089-04,Trazodone,lookalike_substitution,Tramadol,,disagree,already_correct,,"The span 'Trazodone' is a valid dictionary term (similarity 100) and is distinct from 'Tramadol'; the context supports Trazodone as a separate medication from the previously mentioned trazodol, so it is not a substitution error."
+72,0000-00,Famotidine,out_of_dictionary,Famotidine,,agree,,,"The span 'Famotidine' is not in the dictionary (closest match is 'Famotidine Injection' or 'Nizatidine'), so the label 'out_of_dictionary' is correct."
+73,0045-02,ksanaks,out_of_dictionary,Xanax,,agree,,,"The span 'ksanaks' is a garble of 'Xanax', which is not present in the provided dictionary lookups, making 'out_of_dictionary' the correct label."
+74,0047-05,T2DM,abbreviation,T2DM,Type 2 Diabetes,agree,,,"T2DM is a standard abbreviation for Type 2 Diabetes, and the label correctly identifies it as an abbreviation with the correct expansion."
+75,0122-05,250 mg,dose_unit,25 mg,25 mg,agree,,,"Benzonatate is typically dosed at 25 mg, so 250 mg is a plausible dose error (10x) and the label correctly identifies it as a dose_unit issue."
+76,0068-03,80 mcg,dose_unit,80 mg,80 mg,agree,,,"The label correctly identifies a dose unit error where 'mcg' should be 'mg' for the drug Torvastatin (likely a garble of Torvastatin or similar statin, though the context mentions 'torvostatinol' which is likely a garble of Torvastatin or Atorvastatin, but the specific error flagged is the unit)."
+77,0208-07,osteoperosis,correctable,osteoporosis,Osteoporosis,agree,,,"The span 'osteoperosis' is a clear typo for 'osteoporosis', which is in the dictionary, making 'correctable' the appropriate label."
+78,0222-03,omepra zole,correctable,Omeprazole,Omeprazole,agree,,,"The span 'omepra zole' is a clear garble of 'Omeprazole', which is in the dictionary, making 'correctable' the appropriate label."
+79,0152-00,osteopo rosis,correctable,osteoporosis,Osteoporosis,agree,,,"The span 'osteopo rosis' is a clear garble of 'osteoporosis', which is in the dictionary, making 'correctable' the appropriate label."
+80,0007-02,hydrochloroquine,ambiguous,Hydrochlorothiazide,,disagree,out_of_dictionary,,"Hydrochloroquine is a real drug but is not in the dictionary (closest is Hydroxychloroquine), so it is out_of_dictionary, not ambiguous."
+81,0103-04,10 mg,dose_unit,100 mg,100 mg,agree,,,"The label correctly identifies a dose error where '10 mg' is likely a transcription error for '100 mg' (a common dose for Losartan), and the gold/accept values are consistent."
+82,0081-03,salloft,out_of_dictionary,Zoloft,,agree,,,"Zoloft is not in the dictionary, so the span is correctly labeled as out_of_dictionary."
+83,0016-03,40 mcg,dose_unit,40 mg,40 mg,agree,,,"Pantoprazole is typically dosed in milligrams (mg), not micrograms (mcg); 40 mg is the standard dose, making the label correct."
+84,0179-01,Glipizide,already_correct,Glipizide,Glipizide,agree,,,The span 'Glipizide' is a valid dictionary term and matches the gold label exactly.
+85,0110-05,morphine,already_correct,morphine,Morphine,agree,,,"The span 'morphine' is a valid dictionary term and matches the gold standard, so the label 'already_correct' is appropriate."
+86,0174-02,Pravastafin,correctable,Pravastatin,Pravastatin,agree,,,"The span 'Pravastafin' is a clear garble of 'Pravastatin', which is in the dictionary, making 'correctable' the appropriate label."
+87,0106-02,bupro pion,correctable,Bupropion,Bupropion,agree,,,"The span 'bupro pion' is a clear garble of 'Bupropion', which is in the dictionary, making 'correctable' the appropriate label."
+88,0114-03,Gabapentin,already_correct,Gabapentin,Gabapentin,agree,,,The span 'Gabapentin' is a valid dictionary term and matches the gold label exactly.
+89,0109-01,Celecoxib,already_correct,Celecoxib,Celecoxib,agree,,,The span 'Celecoxib' is a valid dictionary term and matches the gold label exactly.
+90,0130-01,panto prazole,correctable,Pantoprazole,Pantoprazole,agree,,,"The span 'panto prazole' is a clear garble of 'Pantoprazole', which is in the dictionary, making 'correctable' the appropriate label."
+91,0208-02,Tramadol,already_correct,Tramadol,Tramadol,agree,,,Tramadol is a valid dictionary term (as Tramadol Hcl) and the span is correctly identified as already correct.
+92,0084-04,qout,correctable,gout,Gout,agree,,,"The span 'qout' is a clear garble of 'gout' (likely a typo where 'g' was replaced by 'q'), and 'Gout' is a valid dictionary term."
+93,0144-02,atrial flbrillafion,correctable,atrial fibrillation,Atrial Fibrillation,agree,,,"The span is a clear garble of 'Atrial Fibrillation', which is in the dictionary, making 'correctable' the appropriate label."
+94,0006-04,Apixaban,already_correct,Apixaban,Apixaban,agree,,,The span 'Apixaban' is a valid dictionary term and matches the gold label exactly.
+95,0171-04,tipe 2 diabetes,correctable,type 2 diabetes,Type 2 Diabetes,agree,,,"The span 'tipe 2 diabetes' is a clear garble of 'Type 2 Diabetes', which is in the dictionary, making 'correctable' the appropriate label."
+96,0226-01,Trazodone,already_correct,Trazodone,Trazodone,agree,,,The span 'Trazodone' is a valid dictionary term and matches the gold label exactly.
+97,0224-01,oxcerbasepine,out_of_dictionary,Oxcarbazepine,,disagree,correctable,Oxcarbazepine,"Oxcarbazepine is a valid dictionary term (closest match Carbamazepine 85%), so the span is a correctable garble, not out of dictionary."
+98,0162-01,melo ksicam,correctable,Meloxicam,Meloxicam,agree,,,"The span 'melo ksicam' is a clear garble of 'Meloxicam', which is in the dictionary and fits the context of a 15 mg dose."
+99,0030-01,Amiodarone,already_correct,Amiodarone,Amiodarone,agree,,,The span 'Amiodarone' is a valid dictionary term and matches the gold label exactly.
+100,0042-04,morphine,already_correct,morphine,Morphine,agree,,,The span 'morphine' is a correct dictionary term and matches the gold standard.

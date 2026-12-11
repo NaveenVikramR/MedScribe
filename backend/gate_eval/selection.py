@@ -33,5 +33,7 @@ def select(rows, ubs, max_ub: float = MAX_UB) -> tuple[int, bool]:
     ok = [i for i in range(len(rows)) if ubs[i] <= max_ub]
     if not ok:
         return int(np.argmin(ubs)), False
-    key = lambda i: (rows[i][2]["auto_correct_rate"], rows[i][0].sim, rows[i][0].conf, rows[i][0].margin)  # noqa: E731
+    g = lambda i: rows[i][0]  # noqa: E731
+    key = lambda i: (rows[i][2]["auto_correct_rate"], g(i).sim, g(i).conf, g(i).margin,  # noqa: E731
+                     getattr(g(i), "raw_sim", OFF), getattr(g(i), "raw_margin", OFF))
     return max(ok, key=key), True

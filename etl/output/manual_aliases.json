@@ -1,0 +1,11 @@
+{
+  "_about": "The six aliases that the archived patch scripts (archive/patches_applied/patch_brand_aliases_and_combos.py, patch_nsaid_medication_category.py) inserted only into the author's live Postgres. Brand targets were resolved exactly as those scripts did (exact match on the generic). Loaded by `python -m backend.rag.ingest` unless --no-manual-aliases is given. NOT used by any published evaluation: every result in docs/RESULTS.md was produced without them (backend.gate_eval.lexicon.get_lexicon defaults to include_manual=False; reproduce the production figures with ingest --no-manual-aliases).",
+  "aliases": [
+    {"alias": "Prozac", "term_id": "MED00368", "kind": "brand_name", "source": "patch_brand_aliases_and_combos.py (generic: fluoxetine)"},
+    {"alias": "Inderal", "term_id": "MED01066", "kind": "brand_name", "source": "patch_brand_aliases_and_combos.py (generic: propranolol)"},
+    {"alias": "Zyrtec", "term_id": "MED00159", "kind": "brand_name", "source": "patch_brand_aliases_and_combos.py (generic: cetirizine)"},
+    {"alias": "Sitagliptin", "term_id": "MED00824", "kind": "ingredient", "source": "patch_brand_aliases_and_combos.py (Sitagliptin Metformin HCL has no conjunction, so the splitter missed it)"},
+    {"alias": "NSAIDs", "term_id": "MED01096", "kind": "normalized", "source": "patch_nsaid_medication_category.py"},
+    {"alias": "NSA IDS", "term_id": "MED01096", "kind": "normalized", "source": "patch_nsaid_medication_category.py (common ASR fragmentation)"}
+  ]
+}

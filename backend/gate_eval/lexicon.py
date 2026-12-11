@@ -80,5 +80,7 @@ def load_manual_aliases(path: Path = MANUAL_ALIASES_PATH) -> list[dict]:
 
 
 @lru_cache(maxsize=2)
-def get_lexicon(include_manual: bool = True) -> Lexicon:
+def get_lexicon(include_manual: bool = False) -> Lexicon:
+    """The dictionary as evaluated. Manual aliases (etl/output/manual_aliases.json)
+    are off by default: no published result used them."""
     return Lexicon(load_records(), load_manual_aliases() if include_manual else None)

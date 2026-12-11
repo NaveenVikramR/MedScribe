@@ -33,6 +33,69 @@
       },
       "dev_selection_sha256": "cee33a482334154ea006e6f81daa6f8ff0f34c8fc1faceb374d4ae4ef5fe328e",
       "forced_rerun_reason": null
+    },
+    {
+      "backend": "production",
+      "split": "test",
+      "extractor_model": "openai/gpt-oss-120b",
+      "timestamp": "2026-12-09T10:27:47+00:00",
+      "git_head": "811bc4d9dadb0fd98aa1c9ff04e4a13e95952493",
+      "split_sha256": "fc5cdca81ab323bff1093b6b93b8d745d2a3a9d2a958206d80b151cc35e42b67",
+      "chosen": {
+        "sim": 0.92,
+        "conf": 0.85,
+        "margin": 0.0,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "dev_selection_sha256": "cde613fceb50327f1bf4b7701e1d6a5b55d189997a9a4cfa6c2ddee56c919c2d",
+      "dev_selection_rawspan_sha256": "a2bb2d14c06353603ade909438a9ac8f60ab33ccef6cba2a56b10e8df68e96ad",
+      "forced_rerun_reason": null
+    },
+    {
+      "backend": "local",
+      "split": "realnoise",
+      "extractor_model": null,
+      "timestamp": "2026-12-09T10:32:37+00:00",
+      "git_head": "cab4c9ee469c6867d1471267901e496a5146ddc4",
+      "split_sha256": "1f5f2c5be7536184c8cb2c41bb3a4896c4589e686e9d45403da0985737b22953",
+      "chosen": {
+        "sim": 0.87,
+        "conf": 0.45,
+        "margin": 0.2,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "dev_selection_sha256": "cee33a482334154ea006e6f81daa6f8ff0f34c8fc1faceb374d4ae4ef5fe328e",
+      "dev_selection_rawspan_sha256": null,
+      "forced_rerun_reason": null
+    },
+    {
+      "backend": "production",
+      "split": "realnoise",
+      "extractor_model": "openai/gpt-oss-120b",
+      "timestamp": "2026-12-09T10:57:01+00:00",
+      "git_head": "53a82eac5bc8291c971f0395a9bafcaedeb1b59e",
+      "split_sha256": "1f5f2c5be7536184c8cb2c41bb3a4896c4589e686e9d45403da0985737b22953",
+      "chosen": {
+        "sim": 0.92,
+        "conf": 0.85,
+        "margin": 0.0,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "dev_selection_sha256": "cde613fceb50327f1bf4b7701e1d6a5b55d189997a9a4cfa6c2ddee56c919c2d",
+      "dev_selection_rawspan_sha256": "a2bb2d14c06353603ade909438a9ac8f60ab33ccef6cba2a56b10e8df68e96ad",
+      "forced_rerun_reason": null
     }
   ],
   "post_hoc_analyses": [
@@ -52,6 +115,23 @@
         "confirm"
       ],
       "note": "re-scored cached signals with label_errata.json applied; no thresholds changed"
+    },
+    {
+      "backend": "production",
+      "script": "scripts/gate_eval/errata_sensitivity.py",
+      "timestamp": "2026-12-09T10:57:28+00:00",
+      "splits": [
+        "dev",
+        "test"
+      ],
+      "note": "re-scored cached signals with label_errata.json applied; no thresholds changed"
+    },
+    {
+      "backend": "production",
+      "split": "realnoise",
+      "script": "scripts/gate_eval/final_test_run.py --replay",
+      "timestamp": "2026-12-09T11:01:14+00:00",
+      "note": "Correction, not a re-run: the original realnoise/production run (10:33Z) built the edit-distance baseline's dictionary at the end of the run, after etl/output/manual_aliases.json had been added to the working tree while the run's code still loaded manual aliases by default. That one baseline therefore used 6 extra aliases (9 auto-corrections, 1 wrong). Replayed from the same cached signals with the as-evaluated dictionary: 8, 0 wrong. All other variants identical. No extraction repeated, no threshold changed."
     }
   ]
 }

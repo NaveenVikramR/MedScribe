@@ -126,3 +126,54 @@ def test_clopper_pearson_large_n_and_known_values():
     assert lo == 0.0 and abs(hi - 0.1028) < 1e-3          # 1 - 0.025**(1/34)
     lo, hi = clopper_pearson(2800, 3900)                   # used to overflow
     assert 0.70 < lo < 0.718 < hi < 0.74
+
+
+# ── Raw-span gate and baselines (docs/RAW_SPAN_GATE_PLAN.md) ─────────────────
+
+@pytest.fixture(scope="module")
+def dev_production():
+    dev = json.loads((ROOT / "eval_data/gate_eval/dev.json").read_text())["cases"]
+    sig = json.loads((ROOT / "eval_data/gate_eval/signals/dev_production.json").read_text())["cases"]
+    return dev, sig
+
+
+def test_raw_span_replay_matches_engine(dev_production):
+    cases, signals = dev_production
+    f = features(cases, signals, raw_span=True)
+    rng = random.Random(11)
+    cfgs = [GateConfig(round(rng.uniform(0.6, 1.0), 2), rng.choice([-1.0, 0.0, 0.5, 0.8]), rng.choice([-1.0, 0.0, 0.05]),
+                       raw_sim=rng.choice([-1.0, 0.5, 0.6, 0.75, 0.9]), raw_margin=rng.choice([-1.0, 0.0, 0.1, 0.2]))
+            for _ in range(15)]
+    for cfg in cfgs:
+        pc = per_case_counts(f, cfg)
+        vec = {k: int(pc[k].sum()) for k in ("ac", "correct", "wrong", "review", "ignored", "gated")}
+        assert vec == _engine_counts(cases, signals, cfg), cfg
+
+
+def test_raw_span_gate_off_changes_nothing(dev_production):
+    cases, signals = dev_production
+    a, b = features(cases, signals), features(cases, signals, raw_span=True)
+    cfg = GateConfig(0.92, 0.85, 0.0)
+    assert {k: v.sum() for k, v in per_case_counts(a, cfg).items()} == \
+           {k: v.sum() for k, v in per_case_counts(b, cfg).items()}
+
+
+def test_raw_span_gate_can_only_remove_auto_corrections(dev_production):
+    cases, signals = dev_production
+    f = features(cases, signals, raw_span=True)
+    base = actions(f, GateConfig(0.9, 0.5, 0.0))
+    gated = actions(f, GateConfig(0.9, 0.5, 0.0, raw_sim=0.7, raw_margin=0.1))
+    assert not (gated["corrected"] & ~base["corrected"]).any()
+    # what the raw-span gate rejects goes to review, never silently ignored
+    assert ((base["corrected"] & ~gated["corrected"]) <= gated["review_required"]).all()
+
+
+def test_llm_direct_baseline_counts(dev_production):
+    from backend.gate_eval.baselines import llm_direct_features
+    from backend.gate_eval.lexicon import norm
+    cases, signals = dev_production
+    f = llm_direct_features(cases, signals)
+    pc = per_case_counts(f, GateConfig(0.0, -1.0, -1.0, review=2.0))
+    edits = sum(1 for c in cases for r in signals[c["case_id"]]
+                if not r["identity"] and r["normalized_term"].strip() and norm(r["normalized_term"]) != norm(r["raw_term"]))
+    assert pc["ac"].sum() == edits and pc["review"].sum() == 0
