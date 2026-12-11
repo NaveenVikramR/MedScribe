@@ -8,47 +8,74 @@ result is no better than the old one, this document says so.
 
 ## TL;DR
 
-* **Backend measured: the offline one, not production.** This is a rule
-  extractor plus a character-trigram retriever over the committed dictionary.
-  The production stack (Groq LLM extraction + MiniLM embeddings + pgvector) is
-  wired into the same harness (`--backend production`) but could not be run:
-  Groq, Hugging Face and Postgres were unreachable from the build environment.
-  **These numbers say nothing about how the production stack performs.**
-  The production stack was later run on DEV and then once on TEST, with a
-  substitute LLM and a pre-registered raw-span gate. It behaves very
-  differently. See §9–§10: 102 auto-corrections with 4 wrong on TEST (exact
-  upper bound 9.7%), so the 3% target is not met there.
-* On the sealed TEST split (120 synthetic cases, 469 gated decisions, run once):
+**Question:** can an LLM extractor plus a retriever be allowed to
+auto-correct garbled drug and condition names in transcripts, and which gate
+keeps its wrong edits rare?
 
-  | | legacy (0.90 / 0.70 / 0.05) | new (0.87 / 0.45 / 0.20, fixed logic) |
-  |---|---|---|
-  | auto-corrections | 29 | 34 |
-  | wrong auto-corrections | 0 | 0 |
-  | wrong-AC share, exact 95% interval | [0.0%, 11.9%] | [0.0%, 10.3%] |
-  | review rate | 5.5% | 4.5% |
-  | recall on correctable items | 14.8% | 17.3% |
-  | correctable items left silently uncorrected and unflagged | 76.5% | 76.5% |
+**Main result: the production stack on the sealed TEST split.** Groq LLM
+extraction (`openai/gpt-oss-120b`), MiniLM embeddings and pgvector. 120
+synthetic cases, 393 gated decisions, run once, every configuration frozen on
+DEV beforehand (§10).
 
-  The new thresholds make 5 more correct auto-corrections and no wrong ones.
-  That gain is small. Its bootstrap interval overlaps legacy's
-  (auto-correct rate 6.2% [3.8%, 8.8%] vs 7.2% [4.8%, 10.0%]).
-* **Zero observed errors is not the same as a low error rate.** With 34
-  auto-corrections the exact upper bound on the wrong-AC share is 10.3%.
-  A pre-registered 1000-case confirmation set (§4a) narrows this. It gave
-  303 auto-corrections with 0 wrong, which puts the upper bound at **1.2%**
-  for this synthetic distribution.
-* **The gate is safe here mainly because it does very little.** About three
-  quarters of garbled terms that had a dictionary target were neither fixed
-  nor flagged. All 63 dose/unit errors passed through untouched.
-* **Removing the gate entirely is clearly harmful.** Auto-correcting every
-  retrieved match produced 336 wrong auto-corrections out of 469 decisions on
-  TEST (71.6%).
-* **Confidence gate:** with this backend it changed nothing at any operating
-  point tested.
-* **Margin gate:** it prevented 2 TEST auto-corrections that were scored as
-  wrong. After the run, both were found to be a labelling error (see
-  *Erratum*). With the corrected labels, the margin gate shows no measurable
-  benefit here.
+| gate (frozen on DEV) | auto-corrections | wrong | wrong-AC share, exact 95% | recall (correctable) | review rate |
+|---|---|---|---|---|---|
+| no gate | 393 | 184 | 46.8% [41.8%, 51.9%] | 90.3% | 0.0% |
+| LLM corrects directly | 304 | 98 | 32.2% [27.0%, 37.8%] | 88.8% | 0.0% |
+| LLM confidence only | 299 | 132 | 44.1% [38.4%, 50.0%] | 68.9% | 23.9% |
+| legacy thresholds (0.90 / 0.70 / 0.05) | 225 | 44 | 19.6% [14.6%, 25.3%] | 77.6% | 14.2% |
+| retuned thresholds (0.92 / 0.85 / 0.00) | 137 | 19 | 13.9% [8.6%, 20.8%] | 45.9% | 36.6% |
+| **raw-span gate** (pre-registered) | **102** | **4** | **3.9% [1.1%, 9.7%]** | 35.7% | 45.5% |
+| edit-distance corrector, no LLM | 46 | 0 | 0.0% [0.0%, 7.7%] | 23.5% | 0.0% |
+
+* **The key failure: the confidence gate never looks at the transcript.**
+  * The similarity gate scores the LLM's *guess*, and the retriever searches
+    on that guess. So a confident wrong guess is confirmed at similarity
+    1.000.
+  * The case study (§13) shows it on real Whisper output: "a torvostat and"
+    is guessed as rosuvastatin, and the legacy thresholds would write the
+    wrong drug.
+* **The raw-span gate fixes most of that.** It also requires the characters
+  actually in the transcript to support the edit.
+  * It removed 15 of the 19 wrong edits that the retuned thresholds made,
+    and sends what it rejects to review, not into silence.
+  * Its cost is recall: 35.7% against 45.9%.
+* **The pre-registered 3% target is not met.** 4 wrong out of 102 gives an
+  exact upper bound of 9.7%.
+  * All 4 errors are one span, `quetapine` → Quetiapine. The corpus labels
+    it an ambiguous blend.
+  * Whether that label is right is the open question of the independent
+    label review (§15). The frozen labels stay primary.
+* **Letting the LLM decide is unsafe.**
+  * Correcting directly gets 32.2% of edits wrong.
+  * Gating on its self-reported confidence gets 44.1% wrong.
+* **A plain edit-distance corrector is the safe floor.** It made 0 wrong,
+  but fixed less than half as many terms and left 76.5% of correctable terms
+  silently wrong.
+* **Robustness checks (DEV and a real-noise set; read with their caveats):**
+  * *Real ASR/OCR errors* (TTS→Whisper, Tesseract; §11): every system's
+    recall drops sharply. The raw-span gate still has the fewest wrong edits
+    among useful systems: 38 auto-corrections with 2 wrong, against 12 of 71
+    for the retuned thresholds.
+  * *Extractor variance* (§12): over three re-extractions of DEV, the
+    raw-span gate makes 0–2 wrong edits.
+  * *Second LLM* (§12): with another LLM, the retuned thresholds' wrong edits
+    roughly triple (34). The raw-span gate goes to 4.
+* **Out of scope:** dose and unit errors. None is caught, by any
+  configuration (§14).
+* **Limits:** the cases are synthetic and template-based (§7). The human
+  label check is still pending; an automated stand-in found no confirmed
+  label error outside the ambiguous blends (§15).
+
+**Earlier result: offline backend** (rule extractor + character-trigram
+retriever; §1–§6). Run when the production stack was unreachable, and
+reported unchanged.
+* TEST: 34 auto-corrections, 0 wrong (exact upper bound 10.3%), and 17.3%
+  recall.
+* On the 1000-case confirmation set (§4a): 303 with 0 wrong, upper bound
+  **1.2%**.
+* It is safe mainly because it does very little: 76.5% of correctable terms
+  are neither fixed nor flagged. Removing its gate gives 71.6% wrong edits.
+* Its thresholds must not be reused for production.
 
 ## 1. What was evaluated
 

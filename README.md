@@ -32,18 +32,8 @@ clear thresholds. Otherwise it holds the term for human review. The gate was
 re-evaluated from scratch (audit → new labelled corpus → DEV-only threshold
 selection → single sealed TEST run → pre-registered 1000-case confirmation).
 
-| Setting (offline backend, synthetic data) | Auto-corrections | Wrong | 95% upper bound on wrong share |
-|---|---|---|---|
-| Sealed TEST, 120 cases | 34 | 0 | 10.3% |
-| Confirmation set, 1000 cases | 303 | 0 | 1.2% |
-| Same 1000 cases, **no gate** | 3985 | 2713 | n/a |
-
-The gate is safe here largely because it is conservative. About three
-quarters of garbled drug names are neither fixed nor flagged, and dose/unit
-errors are not checked at all.
-
-On the Groq + MiniLM production stack (held-out TEST, 120 cases, thresholds
-frozen on DEV before the run):
+Main result, on the Groq + MiniLM production stack (sealed TEST, 120 synthetic
+cases, thresholds frozen on DEV before the run):
 
 | Production setting | Auto-corrections | Wrong | 95% upper bound |
 |---|---|---|---|
@@ -54,8 +44,21 @@ frozen on DEV before the run):
 
 The raw-span gate removes most wrong edits but still misses the 3% target.
 All 4 remaining errors are one span whose "ambiguous" label is under
-independent review. On real ASR errors (Whisper on TTS audio), the offline
-backend fixes almost nothing: see `docs/RESULTS.md` §11.
+independent review.
+
+Earlier result, on the offline backend (rule extractor + trigram retriever),
+kept for comparison:
+
+| Setting (offline backend, synthetic data) | Auto-corrections | Wrong | 95% upper bound on wrong share |
+|---|---|---|---|
+| Sealed TEST, 120 cases | 34 | 0 | 10.3% |
+| Confirmation set, 1000 cases | 303 | 0 | 1.2% |
+| Same 1000 cases, **no gate** | 3985 | 2713 | n/a |
+
+The gate is safe here largely because it is conservative. About three
+quarters of garbled drug names are neither fixed nor flagged, and dose/unit
+errors are not checked at all. On real ASR errors (Whisper on TTS
+audio) it fixes almost nothing: see `docs/RESULTS.md` §11.
 
 Full write-up and limitations: [`docs/RESULTS.md`](docs/RESULTS.md).
 Audit of the earlier evaluation: [`docs/AUDIT.md`](docs/AUDIT.md).
