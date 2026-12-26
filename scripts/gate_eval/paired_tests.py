@@ -139,7 +139,7 @@ def main() -> None:
           "signals of the sealed runs with the frozen configurations. Every gate judges the same candidates, "
           "so the tests are paired. McNemar: exact, on discordant candidates (treats candidates as "
           "independent). Bootstrap: case-level paired, 2000 resamples, seed 0; differences are "
-          "raw_span_full minus the comparator. Holm adjustment is across the three secondary comparisons "
+          "raw_span_full minus the comparator. Holm adjustment is across the secondary comparisons "
           "of each endpoint within a split (three on TEST and real noise; four on PriMock57, where the phonetic baseline is a pre-registered variant).\n"]
     splits = ["test", "realnoise"] + (["primock"] if (DIR / "signals" / "primock_production.json").exists() else [])
     for split in splits:
