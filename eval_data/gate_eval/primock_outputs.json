@@ -1,0 +1,617 @@
+{
+ "source": "PriMock57 (Papadopoulos Korfiatis et al., ACL 2022), github.com/babylonhealth/primock57, CC BY 4.0",
+ "source_commit": "cd2ac707ad03cb4d2531f4ec6b90c659bf4357c5",
+ "asr": {
+  "engine": "faster-whisper",
+  "version": "1.2.1",
+  "model": "small.en",
+  "beam_size": 5,
+  "temperature": 0.0,
+  "compute_type": "int8",
+  "vad_filter": false,
+  "pad_seconds": 0.25
+ },
+ "selection": "utterances whose manual text contains a dictionary surface of >= 4 characters",
+ "utterances": [
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 25.665919347794443,
+   "xmax": 34.96567768234095,
+   "clean": "Sorry to hear that. Um, and and when you say diarrhea, what'd you mean by diarrhea? Do you mean you're going to the toilet more often? Or are your stools more loose?",
+   "asr": "I'm sorry to hear that and when you say diarrhea, what do you mean by diarrhea? Do you mean you're going to the toilet more often or are your stools more loose?"
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 59.372437665004405,
+   "xmax": 65.59625696685247,
+   "clean": "Okay. And you mentioned you've had some pain in your tummy as well. Whereabouts is the pain, exactly?",
+   "asr": "Okay, and you mentioned you've had some pain in your tummy as well. Whereabouts is the pain? Exactly."
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 74.35745476625836,
+   "xmax": 78.06455506806859,
+   "clean": "Left side. Okay, and can you describe the pain to me?",
+   "asr": "Yeah, sorry, okay, then can you describe the payment to me?"
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 86.80327309910236,
+   "xmax": 91.15847202728304,
+   "clean": "Okay. And is the pain, is that, is it there all the time, or does it come and go?",
+   "asr": "Okay, and there's a pain is that is it there all the time or does it come and go"
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 92.17757117399773,
+   "xmax": 95.88439796211244,
+   "clean": "Come and go. Does the pain move anywhere else, for example towards your back?",
+   "asr": "There we go. Does the pain move anywhere else, for example towards your back?"
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 127.21612607357031,
+   "xmax": 135.7062150803461,
+   "clean": "Okay. Okay. Any other symptoms like sweating, or um, night sweats? No? And, uh, any vomiting at all?",
+   "asr": "okay okay any other simply like sweating or night and any vomiting at all"
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 142.8382173616586,
+   "xmax": 154.22489987639068,
+   "clean": "You stopped vomiting, okay. And was your vomit, I know it's not a nice thing to talk about, but was it just normal food colour Yeah. And there was no blood in your vomit, is that right?",
+   "asr": "It's not vomiting, okay, and was your vomit, I know it's not nice to talk about, but was it just normal food color? Yeah, and there was no blood in your vomit, is that right?"
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 154.22489987639068,
+   "xmax": 164.32857354758966,
+   "clean": "No, okay. Um, and um, any any other symptoms at all? So you mentioned tummy pain, you mentioned diarrhea, you mentioned your vomiting, uh, anything else that comes to mind?",
+   "asr": "No, okay. And any other symptoms at all? So you mentioned the tummy pain, you mentioned diarrhea, you mentioned your vomiting. Anything else that comes to mind?"
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 322.6497732697961,
+   "xmax": 348.9138181348749,
+   "clean": "Okay. so um, er normally at this stage I like to um, examine you if that's okay, but um, um, but but having listened to your story, sir, I think uh, um, just to recap for the last three days you've been having loose stool, diarrhea, a bit of tummy pain uh mainly on the left-hand side, um and vomiting and fever and you're quite weak and lethargic um, you mentioned you had this Chinese takeaway as little as three days ago and I wondered whether that might be the cause of your problems.",
+   "asr": "Okay, so normally at this stage I like to examine you if that's okay, but having listened to your stories, I think, just to recap, for the last three days you've been having a loose stool, diarrhea, a bit of tummy pain mainly on the left-hand side, vomiting, it's been generally quite weak and lethargic. You mentioned you had this Chinese takeaway as well three days ago and I wonder whether that might be the cause of your problems."
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 348.9138181348749,
+   "xmax": 358.6479427645608,
+   "clean": "Um, it seems like you may have something, uh, called gastroenteritis, which essentially just a tummy bug or infection of your uh of your tummy.",
+   "asr": "It seems like you may have something called gastroenteritis, which is essentially the tummy bug or infection of your tummy."
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "doctor",
+   "xmin": 392.06134677571544,
+   "xmax": 397.3464703166129,
+   "clean": "Um, and if you are having vomiting diarrhea I would say recommend that in the first, you know, first couple of days.",
+   "asr": "And if you are having vomiting and diarrhoea, I would recommend that in the first couple of days."
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "patient",
+   "xmin": 12.59634606050819,
+   "xmax": 25.63359731435061,
+   "clean": "Oh hey, um, I've just had some diarrhea for the last three days, um, and it's been affecting me I need to stay close to the toilet. And, um, yeah, it's been affecting my day-to-day activities.",
+   "asr": "Hi, I've just had some diarrhea for the last three days and it's been affecting me. I need to stay close to the toilet and it's been affecting my day-to-day activities."
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "patient",
+   "xmin": 34.35791468478645,
+   "xmax": 44.28399946071267,
+   "clean": "Yeah, so it's like loose and watery stool, going to the toilet quite often, uh and like some pain in my, like, lower stomach?",
+   "asr": "Yeah, so it's like loose and watery stall going to the toilet quite often and like some pain in my lower stomach."
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "patient",
+   "xmin": 56.260260475651194,
+   "xmax": 59.575116486005506,
+   "clean": "No, no blood, yeah, just watery and loose stool.",
+   "asr": "No, no blood, yeah, just watery and loose store."
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "patient",
+   "xmin": 135.56781465461864,
+   "xmax": 142.646209584172,
+   "clean": "Yeah, so um, I vomited at the start of the symptoms but now um I've stopped vomiting.",
+   "asr": "Yeah, so I vomited at the start of the symptoms, but now I've stopped vomiting."
+  },
+  {
+   "consultation": "day1_consultation01",
+   "speaker": "patient",
+   "xmin": 223.05748618902834,
+   "xmax": 233.95938760652652,
+   "clean": "Um, so no one else in the family, so a wife and two kids and one, um, child was vomiting, but they haven't got diarrhea. There's no one with the same symptoms.",
+   "asr": "So no one else in the family, so I have a wife and two kids and one child was vomiting, but they haven't got diarrhea, there's no one with the same symptoms."
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "doctor",
+   "xmin": 254.585318385902,
+   "xmax": 259.050587416449,
+   "clean": "Your chest is OK? No cough, no breathing difficulties?",
+   "asr": "your chest is okay, no cough, no breathing difficulties"
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "doctor",
+   "xmin": 294.965300602985,
+   "xmax": 304.168561897973,
+   "clean": "To see the rash itself, to see exactly what type of rash it is. But from what you've told me, you mentioned it's, you've got some dry skin and some, uh cracked skin as well.",
+   "asr": "to see the rash itself and see exactly what type of rash it is, but from what you've told me you mentioned it's you've got some dry skin and some cracked skin as well."
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "doctor",
+   "xmin": 331.036564777321,
+   "xmax": 333.439339014135,
+   "clean": "No, OK. Do you have any allergies to anything?",
+   "asr": "No, okay, do you have any allergies to anything?"
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "doctor",
+   "xmin": 336.446278392548,
+   "xmax": 339.767539294907,
+   "clean": "sorry I said do you have any allergies to anything?",
+   "asr": "Sorry, I'm going to get me out of these paintings."
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "doctor",
+   "xmin": 348.536540796937,
+   "xmax": 352.92542113142,
+   "clean": "can you hear me? That's alright I think it . Uh do you have any allergies at all?",
+   "asr": "Can you hear me? Do you have any allergies at all?"
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "doctor",
+   "xmin": 439.524161509949,
+   "xmax": 451.093720211894,
+   "clean": "Um and uh, having looked at your skin, uh the the the rash does appear quite familiar. Um you mentioned using steroid creams, yesterday.",
+   "asr": "And, having looked at your skin, the rash does appear quite familiar. You mentioned using steroid creams yesterday."
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "doctor",
+   "xmin": 483.232293650907,
+   "xmax": 489.386909680797,
+   "clean": "Things like Loratadine or Piriton, which can help the itchiness of your skin.",
+   "asr": "things like loratadine or peritone which can help the itchiness of your skin."
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "doctor",
+   "xmin": 523.292533524481,
+   "xmax": 529.617049231308,
+   "clean": "Um, something like Fexofenadine, which I can give to you today. It's definitely worth trying, and it's not going to do you any harm.",
+   "asr": "something like fexifenidine, which I can give to you today. It's definitely worth trying, it's not going to do you any harm."
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "patient",
+   "xmin": 41.5263711230625,
+   "xmax": 61.337556698712,
+   "clean": "I can't even sleep at night. I really need something quickly to, to solve it. Because even at work I, I can, when I'm in a meeting and I have to, like uh think about my work, I can't focus, I can't actually focus on my work. It's really annoying because I can't actually think about, uh, what I have to say. I'm always like, uh, disturbed by this disease.",
+   "asr": "And I can't even sleep at night. I really need something quickly to solve it, because even at work, when I'm in the meeting and I have to think about my work and focus, actually focus on my work, it's really annoying because I can't actually think about what I have to say. I'm always disturbed by this disease."
+  },
+  {
+   "consultation": "day1_consultation02",
+   "speaker": "patient",
+   "xmin": 353.054344827149,
+   "xmax": 354.840980063069,
+   "clean": "Ohh, allergies. Uh, no.",
+   "asr": "Oh, allergies, no."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 16.3171523480145,
+   "xmax": 19.585044,
+   "clean": "I'm sorry to hear that. Um can you tell me a bit more about the headache?",
+   "asr": "Sorry to hear that. Can you tell me a bit more about the headache?"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 53.3762419602766,
+   "xmax": 58.2541213987652,
+   "clean": "OK. Um did the pain come on quite suddenly? Or was it more of a gradual build up?",
+   "asr": "Okay, did it paint common quite suddenly or was it more of a gradual build-up?"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 60.6252921943062,
+   "xmax": 66.402047684232,
+   "clean": "OK. And are you able to describe what kind of headache it was? For example, was it throbbing, or was it more of a sharp pain?",
+   "asr": "Okay, and are you able to describe what kind of headache it was for example was it throbbing or was it more of a sharp pain?"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 121.929564047025,
+   "xmax": 128.603418,
+   "clean": "But why don't we, why don't we take a good history first, and let me examine you. And then we can have a little chat afterwards, and see what's going on here.",
+   "asr": "But why don't we take a good history first and let me examine you and then we can have a little chat afterwards and see what's going on here."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 128.603418,
+   "xmax": 134.354151004295,
+   "clean": "Um so you mentioned a few things. You mentioned a headache. You also mentioned some disease, like Lyme's, uh before the headaches came on.",
+   "asr": "So you mentioned a few things, you mentioned the headaches, you also mentioned some zigzag lines before the headaches came on."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 258.538277893388,
+   "xmax": 262.31645092679,
+   "clean": "Any difficulty with balance, your balance or coordination?",
+   "asr": "and then you need to balance your balance or coordination."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 276.55998256679,
+   "xmax": 280.77059153676,
+   "clean": "Uh your your breathing's OK? You're not feeling breathless, or",
+   "asr": "Breathing is okay, you're not feeling breathless."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 312.246879496494,
+   "xmax": 322.346156300268,
+   "clean": "thyroid as well. OK. Um OK any other problems with for example, the brain, or? Um you mentioned brain cancer. Any other family history of ?",
+   "asr": "Okay, any other problems, for example, the brain or you mentioned brain cancer, any other family issue of that?"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 336.286407484042,
+   "xmax": 341.174872326983,
+   "clean": "Three months, OK. And is that mainly for contraception, or is that for something else?",
+   "asr": "Three months, okay, and is that mainly for conception or is that for something else?"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 376.104401411061,
+   "xmax": 380.414077067043,
+   "clean": "OK, alright. And what kind of things do you do to alleviate your stress, normally?",
+   "asr": "Okay, all right. And what kind of things do you do to alleviate your stress normally?"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 411.501856819779,
+   "xmax": 422.25998106051,
+   "clean": "That's um based on your story, um I wonder whether you may, uh may have a migraine, uh migraine type headache. Uh it sounds",
+   "asr": "But based on your story, I wonder whether you may have a migraine type headache."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 422.25998106051,
+   "xmax": 434.890930666541,
+   "clean": "Um, very classical of that, of that nature, the the the headache on one side, throbbing nature, the nausea, vomiting, um sensitivity to bright lights.",
+   "asr": "Very classical of that nature, the headache on one side, the throbbing nature, the nausea, vomiting, sensitive to bright lights."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 440.739504827009,
+   "xmax": 445.231300054728,
+   "clean": "Brain cancer, I know that was a big worry of yours initially. Um",
+   "asr": "brain cancer, I know that was a big worry of yours initially."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 457.946097803506,
+   "xmax": 464.827363034975,
+   "clean": "Well, I hope that puts your, you know, mind at ease. Um, certainly this is the second migraine you've had in the space of a month. Um,",
+   "asr": "Well, I hope that puts you more into ease. Certainly this is the second moment you've had in the space of a month."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 464.827363034975,
+   "xmax": 473.016401819944,
+   "clean": "So I think, moving forwards, there's a couple of options. I think keeping a headache diary would be quite important, uh to see exactly what's triggering these headaches.",
+   "asr": "So, I think moving forward, there's a couple of options. I think keeping a headache diary would be quite important to see exactly what's triggering these headaches."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 483.415735,
+   "xmax": 488.701651742478,
+   "clean": "Um, and some anti-inflammatories, such as Ibuprofen and Naproxen. How's that sound to you?",
+   "asr": "and some anti-inflammatory such as ibuprofen and naproxen. How's that sound to you?"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 516.318437006443,
+   "xmax": 522.853247605693,
+   "clean": "I'd like you to come back and see me, um straight away if possible. So if your headache's getting worse, not responding to medications",
+   "asr": "I'd like you to come back and see me straight away if possible, so if your headache's getting worse and not responding to medications."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "doctor",
+   "xmin": 522.853247605693,
+   "xmax": 532.171783219855,
+   "clean": "Or your um neck pain is getting worse, or you develop any weakness in your arms and legs, or your vision, then I want you to come back and see me straight away. OK?",
+   "asr": "or your neck pain is getting worse or you're developing any weakness in your arms and legs or your vision then I want you to come back and see me straight away. Okay?"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 7.05576650025989,
+   "xmax": 10.4361077130301,
+   "clean": "Ohh, I just got a terrible headache since mid-day.",
+   "asr": "Oh, I've just got a terrible headache since midday."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 20.5563126447684,
+   "xmax": 26.548481,
+   "clean": "Well you know, I noticed some zig-zag lines in my vision a few minutes before the headache started.",
+   "asr": "Well you know I noticed some zigzag lines in my vision a few minutes before the headache started."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 33.3506469416208,
+   "xmax": 38.9990379877832,
+   "clean": "I, yeah. Pain's just horrible. Just making me feel so unwell. Um",
+   "asr": "Yeah, pain's just horrible. It's just making me feel so unwell."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 81.8594970316476,
+   "xmax": 87.9361499626236,
+   "clean": "Well, like if I lean forward, or like move my head or neck, yeah, headache gets worse.",
+   "asr": "well like if I lean forward or like move my head or neck yeah headache gets worse"
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 90.0125948385488,
+   "xmax": 100.35707357394,
+   "clean": "I'm just really worried. Like I've just been googling and like I've read, you know if your headache gets worse if you move, it could be a sign of brain cancer.",
+   "asr": "I'm just really worried that I've just been Googling and like, I've read that, you know, if your headache gets worse when you move, it could be a sign of brain cancer."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 101.088846011768,
+   "xmax": 103.084067334899,
+   "clean": "cancer.",
+   "asr": "Yes, sir."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 110.339460956707,
+   "xmax": 117.446636548273,
+   "clean": "My, my friend's mum, she she recently died of a brain tumor. So, it's really concerning me actually.",
+   "asr": "My friend's mum, she recently died of a brain tumour, so it's really concerning me actually."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 147.67478245818,
+   "xmax": 154.260725658263,
+   "clean": "Yeah well I'm , wearing sunglasses right now. It's just, you know, the light's really hurting my eyes.",
+   "asr": "Yeah, well I'm wearing some glasses right now. It's just, you know, light's really hurting my eyes."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 187.146322212526,
+   "xmax": 194.223027157265,
+   "clean": "Um, I'm not really prone to them, no. No but I did, I did have a similar headache a few weeks ago.",
+   "asr": "I'm not really prone to them, no, but I did have a similar headache a few weeks ago."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 310.565534961466,
+   "xmax": 313.06410559515,
+   "clean": "My mom has an underactive thyroid as well.",
+   "asr": "My mum has an underactive thyroid as well."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 328.750741468489,
+   "xmax": 331.676080712653,
+   "clean": "Um I take the pill, Microgynon.",
+   "asr": "Um, I take the PEL microgine on."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 341.287535692529,
+   "xmax": 343.245918872385,
+   "clean": "it's for contraception.",
+   "asr": "It's the contraception."
+  },
+  {
+   "consultation": "day1_consultation03",
+   "speaker": "patient",
+   "xmin": 443.93784867353,
+   "xmax": 457.966331203197,
+   "clean": "thank you, uh thanks so much. I was so worried that I had cancer. And, ohh now you say migraine. Yeah I guess my mum has similar symptoms to me and yeah, it does make sense.",
+   "asr": "Oh yeah, thank you. Thanks so much. I was so worried that I had cancer and now you say migraine. Yeah, I guess my mum had similar symptoms to me. Yeah, it does make sense."
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 40.5187362166553,
+   "xmax": 50.2179670130756,
+   "clean": "Mm. OK. I'm sorry to hear that. Seems like there's a lot going on there. Um so let's start with your, your sore throat first. Um tell me a bit more about that, if you can.",
+   "asr": "So let's start with your sore throat first, tell me a bit more about that if you can."
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 76.9246867201744,
+   "xmax": 81.3156574109139,
+   "clean": "OK. OK. And did you have any uh difficulty or pain on swallowing?",
+   "asr": "Okay, okay. Do you have any difficulty or pain or swallowing?"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 132.503551287335,
+   "xmax": 137.375724027314,
+   "clean": "OK, fine. Um you also mentioned a cough as well. Can you tell me a bit more about that?",
+   "asr": "Okay, fine. You also mentioned a cough as well, can you tell me more about that?"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 212.007200154383,
+   "xmax": 221.172597427428,
+   "clean": "That's very sensible. Um very good. Um in terms of your chest otherwise, have you any difficulty breathing, or any pain in your chest?",
+   "asr": "That's very sensible, very good. In terms of your chest otherwise have you any difficulty breathing or any pain in your chest?"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 258.127421009784,
+   "xmax": 263.300345030539,
+   "clean": "OK, fine. Just a couple other questions , if you don't mind. Any pain in, in your ears at all?",
+   "asr": "Okay, just couple of the questions surface if you don't mind any pain in your ears at all"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 314.458159796037,
+   "xmax": 321.285215861055,
+   "clean": "No, OK. Um and just moving down now, in terms of any, any feeling nausea or any vomiting?",
+   "asr": "Okay, I'm just moving down now in terms of any feeling nausea or any vomiting."
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 359.209974272447,
+   "xmax": 365.164851623217,
+   "clean": "No. And any general muscle pain or aches, joint pain, ?",
+   "asr": "And any general muscle pain or aches, joint pain or muscle pain."
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 390.036992500433,
+   "xmax": 395.382848507634,
+   "clean": "So you are otherwise fit and well. Uh any, any allergies at all to any medications, I should be aware of?",
+   "asr": "So you are the West isn't well any any allergies at all to any medication that you're aware of"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 401.127203944707,
+   "xmax": 407.796365587318,
+   "clean": "Any family history at all? So anything relevant in the family that I should be aware of? Anything like diabetes, high blood pressure?",
+   "asr": "Any family history at all so anything relevant in the family that I should be aware of thinking about diabetes high blood pressure"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 415.4279392941,
+   "xmax": 423.08206138125,
+   "clean": "you say grandma, sorry my apologies. Grandma, OK. Uh do you know what type of diabetes it is? Is it type one, type two?",
+   "asr": "who you say grandma sorry my apologies grandma okay you know what type of diabetes is the type one"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 471.442893218384,
+   "xmax": 477.382733005116,
+   "clean": "Mm, OK. Is that stress, is that affecting your um, your mood at all any, in any way?",
+   "asr": "hmm okay is that stress affecting your your mood at all in any way"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 485.187234715498,
+   "xmax": 491.645870461567,
+   "clean": "Well if there's anything you want to talk to me about, you can always come see me about your mood, um stress, anxiety. happy to help.",
+   "asr": "Well, if there's anything you ever want to talk to me about, you can always come and see me about your mood and stress and anxiety, and we're happy to help."
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 495.645864487298,
+   "xmax": 500.916532674305,
+   "clean": "OK. OK. And just very briefly, just in terms of smoking uh, do you smoke at all?",
+   "asr": "And just very briefly, in terms of smoking, do you smoke at all?"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 523.074263370678,
+   "xmax": 535.433637386893,
+   "clean": "just having listened to your story, um uh really just to summarize you know since the last four days you've been feeling generally quite unwell, sore throat, runny nose, bit of a dry cough, bit of muscle pain, weakness.",
+   "asr": "So, just having listened to your story, really just to summarise, it's the last four days you've been feeling quite unwell, sore throat, runny nose, bit of a dry cough, bit of muscle pain, weakness."
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "doctor",
+   "xmin": 591.081788556336,
+   "xmax": 604.833642861201,
+   "clean": "and things to look out for if you're really not getting better, if you if you have a high fever, or your breathing is becoming a bit more labored, or chest pain, I'd like you to come back and see me much sooner, give me a call. Um and we can help you out. OK?",
+   "asr": "And things to look out for, if you're really not getting better, if you have a high fever or your breathing is becoming a bit more labored or chest pain, I'd like you to come back and see me much sooner. Give me a call and we can help you out, okay?"
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "patient",
+   "xmin": 16.1259682453746,
+   "xmax": 22.9892769262116,
+   "clean": "Um it started with the um, uh sore throat and runny nose, and",
+   "asr": "It started with the sore throat and runny nose."
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "patient",
+   "xmin": 22.9892769262116,
+   "xmax": 33.4673521584433,
+   "clean": "It's sort of, um, it's sort of going into a cough now. Um, the sort throat is kind of going away, but, um, I'm starting to cough.",
+   "asr": "And it's sort of going into a cough now. The sore throat is kind of going away, but I'm starting to cough."
+  },
+  {
+   "consultation": "day1_consultation04",
+   "speaker": "patient",
+   "xmin": 51.4462257503838,
+   "xmax": 65.3266080009589,
+   "clean": "Um ,so I, I , you know I think I, it all started with, uh, this colleague of mine, she just kept sneezing next to me, all the time. I think her kids are catching something from the",
+   "asr": "I think it all started with the colleague of mine. She just kept sneezing next to me all the time. I think her kids are catching something from there."
+  }
+ ]
+}
