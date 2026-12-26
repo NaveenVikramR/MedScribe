@@ -84,6 +84,10 @@ def variants(split: str):
         "llm_direct": (llm_direct_features(cases, signals), GateConfig(0.0, -1.0, -1.0, review=2.0)),
         "edit_distance": (edit_distance_features(cases, signals), GateConfig(**raw["edit_distance"]["config"])),
     }
+    if split == "primock":  # phonetic baseline is a pre-registered variant only here (docs/PHONETIC_PRIMOCK_PLAN.md)
+        from backend.gate_eval.baselines import phonetic_corrector
+        ph = json.loads((RES / "dev_selection_production_phonetic.json").read_text())["variants"]["phonetic"]["config"]
+        v["phonetic"] = (edit_distance_features(cases, signals, corrector=phonetic_corrector()), GateConfig(**ph))
     out = {}
     for name, (f, cfg) in v.items():
         m = actions(f, cfg)["corrected"]
@@ -136,26 +140,27 @@ def main() -> None:
           "so the tests are paired. McNemar: exact, on discordant candidates (treats candidates as "
           "independent). Bootstrap: case-level paired, 2000 resamples, seed 0; differences are "
           "raw_span_full minus the comparator. Holm adjustment is across the three secondary comparisons "
-          "of each endpoint within a split.\n"]
-    for split in ("test", "realnoise"):
+          "of each endpoint within a split (three on TEST and real noise; four on PriMock57, where the phonetic baseline is a pre-registered variant).\n"]
+    splits = ["test", "realnoise"] + (["primock"] if (DIR / "signals" / "primock_production.json").exists() else [])
+    for split in splits:
         v = variants(split)
         w = bootstrap_weights(v["raw_span_full"]["n_cases"], N_BOOT, SEED)
-        comps = {name: compare(v["raw_span_full"], v[name], w) for name in ("chosen", "legacy", "llm_direct",
-                                                                           "edit_distance")}
-        sec = ["legacy", "llm_direct", "edit_distance"]
+        sec = [n for n in v if n not in ("raw_span_full", "chosen")]
+        comps = {name: compare(v["raw_span_full"], v[name], w) for name in ["chosen", *sec]}
         for ep in ("wrong", "correct"):
             adj = holm([comps[n][ep]["mcnemar_p"] for n in sec])
             for n, p in zip(sec, adj):
                 comps[n][ep]["mcnemar_p_holm"] = p
         out["splits"][split] = dict(n_candidates=int(len(v["raw_span_full"]["case"])),
                                     n_cases=int(v["raw_span_full"]["n_cases"]), comparisons=comps)
-        md.append(f"\n## {'TEST (sealed)' if split == 'test' else 'Real ASR/OCR noise'} — "
+        title = {"test": "TEST (sealed)", "realnoise": "Real ASR/OCR noise", "primock": "PriMock57 real speech"}[split]
+        md.append(f"\n## {title} — "
                   f"{len(v['raw_span_full']['case'])} candidates, {v['raw_span_full']['n_cases']} cases\n")
         md.append("| raw_span_full vs | endpoint | raw_span_full | comparator | only raw_span_full | only comparator "
                   "| difference [paired bootstrap 95%] | McNemar p | Holm p |")
         md.append("|---|---|---|---|---|---|---|---|---|")
         for n, r in comps.items():
-            label = n + (" (primary)" if n == "chosen" and split == "test" else "")
+            label = n + (" (primary)" if n == "chosen" and split in ("test", "primock") else "")
             for ep, nice in (("wrong", "wrong auto-corrections"), ("correct", "correct auto-corrections")):
                 e = r[ep]
                 md.append(f"| {label} | {nice} | {e['raw_span_full']} | {e['comparator']} | {e['only_raw_span_full']} "
