@@ -142,6 +142,16 @@
         "realnoise"
       ],
       "note": "post-hoc paired tests (exact McNemar, case-level paired bootstrap) on cached signals; frozen configs; no thresholds or labels changed"
+    },
+    {
+      "backend": "production",
+      "script": "scripts/gate_eval/phonetic_baseline.py",
+      "timestamp": "2026-12-26T16:04:41+00:00",
+      "splits": [
+        "test",
+        "realnoise"
+      ],
+      "note": "post-hoc: phonetic baseline (frozen DEV selection) on cached signals; paired tests vs raw_span_full"
     }
   ]
 }
