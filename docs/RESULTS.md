@@ -39,6 +39,9 @@ DEV beforehand (§10).
   * It removed 15 of the 19 wrong edits that the retuned thresholds made,
     and sends what it rejects to review, not into silence.
   * Its cost is recall: 35.7% against 45.9%.
+  * Both effects are significant in a post-hoc paired test (§10): wrong
+    edits 4 vs 19 (exact McNemar p = 0.0007), correct edits 98 vs 118
+    (p = 0.0169).
 * **The pre-registered 3% target is not met.** 4 wrong out of 102 gives an
   exact upper bound of 9.7%.
   * All 4 errors are one span, `quetapine` → Quetiapine. The corpus labels
@@ -539,6 +542,40 @@ TEST**.
   raw_span_full is unchanged at 4.
 * The offline backend's TEST result (§4) remains the other comparison
   point: 34 auto-corrections, 0 wrong, 17.3% recall.
+
+**Paired significance tests (POST-HOC)** (`paired_tests_production.md`).
+These were added when writing up and were not pre-registered.
+* **Method:** every gate judges the same 393 TEST candidates, so the
+  comparisons are paired.
+  * Exact McNemar test on the discordant candidates.
+  * Case-level paired bootstrap (2000 resamples, seed 0) of the differences.
+  * Cached signals and frozen configurations only; nothing is relabelled.
+* **Primary comparison, raw_span_full vs chosen:**
+  * **Wrong auto-corrections: 4 vs 19.**
+    * 17 candidates were wrong only under chosen; 2 only under raw_span_full.
+    * McNemar p = 0.0007; difference −15, paired bootstrap 95% [−25, −6].
+  * **Correct auto-corrections: 98 vs 118.** That cost is also significant:
+    * 42 were correct only under chosen; 22 only under raw_span_full.
+    * p = 0.0169; difference −20 [−37, −3].
+  * **Wrong-AC share:** 3.9% vs 13.9%, a difference of −9.9 points
+    [−16.5, −3.7].
+* **Secondary comparisons** (Holm-adjusted across the three):
+  * Against legacy and against the LLM correcting directly, raw_span_full
+    makes significantly fewer wrong edits (both p < 0.0001). It also makes
+    fewer correct ones.
+  * Against the edit-distance corrector, the 4 extra wrong edits are not
+    significant (4 vs 0, p = 0.125). The 52 extra correct ones are
+    (p < 0.0001).
+  * With only 4 discordant errors, the bootstrap interval for this share
+    difference ([+0.9, +8.2] points) is less reliable than the exact test.
+    It is reported, but not relied on.
+* **Real-noise set:** the same pattern holds.
+  * Against chosen: 2 vs 12 wrong (p = 0.0063), and 36 vs 59 correct
+    (p = 0.0001).
+* **Reading:** the raw-span gate trades a significant share of correct edits
+  for a significant cut in wrong ones. It is significantly safer per edit
+  than the confidence-tuned thresholds. A significant difference does not
+  mean it meets the 3% target; it does not.
 
 ## 11. Errors from real ASR and OCR engines (pre-registered addendum)
 

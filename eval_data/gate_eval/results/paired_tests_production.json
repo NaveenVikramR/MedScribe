@@ -1,0 +1,312 @@
+{
+  "note": "POST-HOC paired tests on cached signals of sealed runs; frozen configs; no relabelling.",
+  "primary": "raw_span_full vs chosen, production TEST",
+  "n_boot": 2000,
+  "seed": 0,
+  "splits": {
+    "test": {
+      "n_candidates": 393,
+      "n_cases": 120,
+      "comparisons": {
+        "chosen": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 19,
+            "only_raw_span_full": 2,
+            "only_comparator": 17,
+            "mcnemar_p": 0.000728607177734375,
+            "diff": -15,
+            "diff_boot95": [
+              -25.0,
+              -6.0
+            ]
+          },
+          "correct": {
+            "raw_span_full": 98,
+            "comparator": 118,
+            "only_raw_span_full": 22,
+            "only_comparator": 42,
+            "mcnemar_p": 0.01685819004428113,
+            "diff": -20,
+            "diff_boot95": [
+              -37.0,
+              -3.0
+            ]
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.0392156862745098,
+            "comparator": 0.1386861313868613,
+            "diff_boot95": [
+              -0.16492931643277922,
+              -0.03718659224638769
+            ],
+            "diff": -0.09947044511235151
+          }
+        },
+        "legacy": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 44,
+            "only_raw_span_full": 0,
+            "only_comparator": 40,
+            "mcnemar_p": 1.8189894035458565e-12,
+            "diff": -40,
+            "diff_boot95": [
+              -53.0,
+              -28.0
+            ],
+            "mcnemar_p_holm": 3.637978807091713e-12
+          },
+          "correct": {
+            "raw_span_full": 98,
+            "comparator": 181,
+            "only_raw_span_full": 5,
+            "only_comparator": 88,
+            "mcnemar_p": 1.1112241759254372e-20,
+            "diff": -83,
+            "diff_boot95": [
+              -103.0,
+              -64.0
+            ],
+            "mcnemar_p_holm": 2.2224483518508743e-20
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.0392156862745098,
+            "comparator": 0.19555555555555557,
+            "diff_boot95": [
+              -0.21321347823804668,
+              -0.10246290070080397
+            ],
+            "diff": -0.15633986928104576
+          }
+        },
+        "llm_direct": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 98,
+            "only_raw_span_full": 0,
+            "only_comparator": 94,
+            "mcnemar_p": 1.0097419586828951e-28,
+            "diff": -94,
+            "diff_boot95": [
+              -112.0,
+              -78.0
+            ],
+            "mcnemar_p_holm": 3.0292258760486853e-28
+          },
+          "correct": {
+            "raw_span_full": 98,
+            "comparator": 206,
+            "only_raw_span_full": 0,
+            "only_comparator": 108,
+            "mcnemar_p": 6.162975822039155e-33,
+            "diff": -108,
+            "diff_boot95": [
+              -129.0,
+              -88.0
+            ],
+            "mcnemar_p_holm": 1.8488927466117464e-32
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.0392156862745098,
+            "comparator": 0.3223684210526316,
+            "diff_boot95": [
+              -0.3355501310608841,
+              -0.23309659870667415
+            ],
+            "diff": -0.28315273477812175
+          }
+        },
+        "edit_distance": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 0,
+            "only_raw_span_full": 4,
+            "only_comparator": 0,
+            "mcnemar_p": 0.125,
+            "diff": 4,
+            "diff_boot95": [
+              1.0,
+              8.0
+            ],
+            "mcnemar_p_holm": 0.125
+          },
+          "correct": {
+            "raw_span_full": 98,
+            "comparator": 46,
+            "only_raw_span_full": 56,
+            "only_comparator": 4,
+            "mcnemar_p": 9.084503982403902e-13,
+            "diff": 52,
+            "diff_boot95": [
+              37.0,
+              67.0
+            ],
+            "mcnemar_p_holm": 9.084503982403902e-13
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.0392156862745098,
+            "comparator": 0.0,
+            "diff_boot95": [
+              0.009345794392523364,
+              0.08247659131750684
+            ],
+            "diff": 0.0392156862745098
+          }
+        }
+      }
+    },
+    "realnoise": {
+      "n_candidates": 270,
+      "n_cases": 100,
+      "comparisons": {
+        "chosen": {
+          "wrong": {
+            "raw_span_full": 2,
+            "comparator": 12,
+            "only_raw_span_full": 1,
+            "only_comparator": 11,
+            "mcnemar_p": 0.00634765625,
+            "diff": -10,
+            "diff_boot95": [
+              -19.0,
+              -3.0
+            ]
+          },
+          "correct": {
+            "raw_span_full": 36,
+            "comparator": 59,
+            "only_raw_span_full": 6,
+            "only_comparator": 29,
+            "mcnemar_p": 0.0001168418675661087,
+            "diff": -23,
+            "diff_boot95": [
+              -35.0,
+              -11.0
+            ]
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.05263157894736842,
+            "comparator": 0.16901408450704225,
+            "diff_boot95": [
+              -0.22963428442028985,
+              -0.004124399783763212
+            ],
+            "diff": -0.11638250555967383
+          }
+        },
+        "legacy": {
+          "wrong": {
+            "raw_span_full": 2,
+            "comparator": 34,
+            "only_raw_span_full": 0,
+            "only_comparator": 32,
+            "mcnemar_p": 4.656612873077393e-10,
+            "diff": -32,
+            "diff_boot95": [
+              -43.0,
+              -21.0
+            ],
+            "mcnemar_p_holm": 9.313225746154785e-10
+          },
+          "correct": {
+            "raw_span_full": 36,
+            "comparator": 74,
+            "only_raw_span_full": 3,
+            "only_comparator": 41,
+            "mcnemar_p": 1.6183321349672042e-09,
+            "diff": -38,
+            "diff_boot95": [
+              -51.0,
+              -26.0
+            ],
+            "mcnemar_p_holm": 3.2366642699344084e-09
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.05263157894736842,
+            "comparator": 0.3148148148148148,
+            "diff_boot95": [
+              -0.3482173542920494,
+              -0.16818096984778463
+            ],
+            "diff": -0.2621832358674464
+          }
+        },
+        "llm_direct": {
+          "wrong": {
+            "raw_span_full": 2,
+            "comparator": 78,
+            "only_raw_span_full": 0,
+            "only_comparator": 76,
+            "mcnemar_p": 2.6469779601696886e-23,
+            "diff": -76,
+            "diff_boot95": [
+              -92.0,
+              -60.0
+            ],
+            "mcnemar_p_holm": 7.940933880509066e-23
+          },
+          "correct": {
+            "raw_span_full": 36,
+            "comparator": 86,
+            "only_raw_span_full": 1,
+            "only_comparator": 51,
+            "mcnemar_p": 2.353672812205332e-14,
+            "diff": -50,
+            "diff_boot95": [
+              -63.0,
+              -36.0
+            ],
+            "mcnemar_p_holm": 7.061018436615996e-14
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.05263157894736842,
+            "comparator": 0.47560975609756095,
+            "diff_boot95": [
+              -0.511308939526731,
+              -0.3337180597317906
+            ],
+            "diff": -0.42297817715019254
+          }
+        },
+        "edit_distance": {
+          "wrong": {
+            "raw_span_full": 2,
+            "comparator": 0,
+            "only_raw_span_full": 2,
+            "only_comparator": 0,
+            "mcnemar_p": 0.5,
+            "diff": 2,
+            "diff_boot95": [
+              0.0,
+              5.0
+            ],
+            "mcnemar_p_holm": 0.5
+          },
+          "correct": {
+            "raw_span_full": 36,
+            "comparator": 8,
+            "only_raw_span_full": 29,
+            "only_comparator": 1,
+            "mcnemar_p": 5.774199962615967e-08,
+            "diff": 28,
+            "diff_boot95": [
+              18.0,
+              39.0
+            ],
+            "mcnemar_p_holm": 5.774199962615967e-08
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.05263157894736842,
+            "comparator": 0.0,
+            "diff_boot95": [
+              0.0,
+              0.1388888888888889
+            ],
+            "diff": 0.05263157894736842
+          }
+        }
+      }
+    }
+  }
+}
