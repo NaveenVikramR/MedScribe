@@ -135,6 +135,9 @@ exactly once. In short:
 * Recall is low: about three quarters of garbled terms that had a dictionary
   target were neither fixed nor flagged.
 * Dose/unit errors are not checked at all.
+* On real recorded consultations (PriMock57, `docs/RESULTS.md` §17) the
+  retuned thresholds made 49 wrong edits out of 63 and the raw-span gate 4
+  out of 10, but the raw-span gate fixed only 6 of 174 correctable terms.
 
 The older "68 of 83 items" figure is not comparable to these numbers.
 [`docs/AUDIT.md`](docs/AUDIT.md) explains why and lists the weaknesses that
