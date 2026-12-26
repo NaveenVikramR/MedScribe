@@ -163,3 +163,10 @@ are redacted before any text is sent to Groq.
 **This is not HIPAA compliant and makes no compliance claim.** See
 [`docs/SAFETY.md`](docs/SAFETY.md) for what these controls do and, more
 importantly, what they do not cover. Use synthetic data only.
+
+## License and citation
+
+Code and project-authored data are released under the [MIT License](LICENSE).
+The third-party term lists in `etl/raw/` keep their original terms (see
+`LICENSE`). To cite this work, use [`CITATION.cff`](CITATION.cff); GitHub's
+"Cite this repository" button reads it.

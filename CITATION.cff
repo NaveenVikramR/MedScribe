@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its evaluation data, please cite it as below."
+title: "MedScribe: confidence-gated auto-correction of medical terms in clinical transcripts"
+type: software
+authors:
+  - given-names: "Naveen Vikram"
+    family-names: "R"
+version: "v1.0-gate-eval"
+license: MIT
+repository-code: "https://github.com/NaveenVikramR/MedScribe"
+abstract: >-
+  A pipeline that turns recorded clinical conversations into corrected
+  transcripts and SOAP notes, and an evaluation of the gate that decides when
+  garbled medical terms may be auto-corrected. On a sealed, synthetic TEST
+  split with an LLM extractor and embedding retrieval, a pre-registered
+  raw-span gate (which checks that the transcript's own characters support
+  each edit) made 102 auto-corrections with 4 wrong (exact 95% upper bound
+  9.7%), against 19 wrong out of 137 for confidence thresholds alone. The
+  release includes the labelled corpora, cached model signals, a
+  single-use TEST ledger and one command that rebuilds every reported figure.
+keywords:
+  - clinical speech recognition
+  - medical term normalization
+  - retrieval-augmented correction
+  - selective prediction
+  - evaluation methodology
