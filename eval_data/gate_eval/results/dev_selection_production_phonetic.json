@@ -1,0 +1,164 @@
+{
+  "backend": "production",
+  "rule": "maximise DEV auto_correct_rate subject to upper 95% bootstrap bound of wrong_ac_share <= 3%; ties -> stricter thresholds; if none qualifies -> lowest upper bound",
+  "plan": "docs/PHONETIC_PRIMOCK_PLAN.md",
+  "git_head": "c45746e175607e5b791d33b27fc8108de4401ed7",
+  "grids": {
+    "sim": [
+      0.5,
+      0.51,
+      0.52,
+      0.53,
+      0.54,
+      0.55,
+      0.56,
+      0.57,
+      0.58,
+      0.59,
+      0.6,
+      0.61,
+      0.62,
+      0.63,
+      0.64,
+      0.65,
+      0.66,
+      0.67,
+      0.68,
+      0.69,
+      0.7,
+      0.71,
+      0.72,
+      0.73,
+      0.74,
+      0.75,
+      0.76,
+      0.77,
+      0.78,
+      0.79,
+      0.8,
+      0.81,
+      0.82,
+      0.83,
+      0.84,
+      0.85,
+      0.86,
+      0.87,
+      0.88,
+      0.89,
+      0.9,
+      0.91,
+      0.92,
+      0.93,
+      0.94,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+    ],
+    "margin": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ]
+  },
+  "bootstrap": {
+    "n": 2000,
+    "seed": 0,
+    "unit": "case"
+  },
+  "variants": {
+    "phonetic": {
+      "config": {
+        "sim": 0.5,
+        "conf": -1.0,
+        "margin": 0.3,
+        "review": 2.0,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "rule_satisfied": false,
+      "upper95_wrong_ac_share": 0.1785714328289032,
+      "n_configs": 357,
+      "configs_satisfying_rule": 0,
+      "dev": {
+        "config": {
+          "sim": 0.5,
+          "conf": -1.0,
+          "margin": 0.3,
+          "review": 2.0,
+          "use_alias_replacement": true,
+          "margin_over_distinct_outputs": true,
+          "raw_sim": -1.0,
+          "raw_margin": -1.0
+        },
+        "counts": {
+          "gated": 405.0,
+          "ac": 35.0,
+          "correct": 32.0,
+          "wrong": 3.0,
+          "review": 370.0,
+          "ignored": 0.0,
+          "fixed_correctable": 32.0,
+          "reviewed_correctable": 159.0,
+          "correctable": 191.0
+        },
+        "rates": {
+          "auto_correct_rate": 0.08641975308641975,
+          "wrong_ac_rate": 0.007407407407407408,
+          "wrong_ac_share": 0.08571428571428572,
+          "precision": 0.9142857142857143,
+          "review_rate": 0.9135802469135802,
+          "ignored_rate": 0.0,
+          "recall_correctable": 0.16753926701570682,
+          "correctable_left_silent": 0.0
+        },
+        "ci95": {
+          "auto_correct_rate": [
+            0.058974201474201474,
+            0.11865126707256866
+          ],
+          "wrong_ac_rate": [
+            0.0,
+            0.015730779439086965
+          ],
+          "wrong_ac_share": [
+            0.0,
+            0.17857142857142858
+          ],
+          "precision": [
+            0.8214285714285714,
+            1.0
+          ],
+          "review_rate": [
+            0.8813487329274313,
+            0.9410257985257985
+          ],
+          "ignored_rate": [
+            0.0,
+            0.0
+          ],
+          "recall_correctable": [
+            0.11398643102652234,
+            0.22858630952380943
+          ],
+          "correctable_left_silent": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong_ac_share_clopper_pearson95": [
+          0.018037639814217188,
+          0.23057501865887736
+        ]
+      }
+    }
+  }
+}
