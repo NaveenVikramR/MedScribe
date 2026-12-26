@@ -48,6 +48,7 @@ STEPS = [
     [f"{GE}/final_test_run.py", "--backend", "local", "--split", "realnoise", "--replay"],
     [f"{GE}/final_test_run.py", "--backend", "production", "--split", "realnoise", "--replay"],
     [f"{GE}/errata_sensitivity.py", "--backend", "local"],
+    [f"{GE}/paired_tests.py"],
     [f"{GE}/variance.py", "report"],
     [f"{GE}/real_noise.py", "label"],
     [f"{GE}/check_results_numbers.py"],
