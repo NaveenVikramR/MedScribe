@@ -1,0 +1,906 @@
+{
+  "backend": "local",
+  "extractor_model": null,
+  "split": "primock",
+  "split_sha256": "a6204ce1bf083b5a04edd034dc4e4e7b8e13a89e6976950337dc545bac10cb00",
+  "git_head": "55e02115bec20f21dbb7287f5d5a0d47f3d76778",
+  "dev_selection_sha256": "cee33a482334154ea006e6f81daa6f8ff0f34c8fc1faceb374d4ae4ef5fe328e",
+  "dev_ablations_sha256": "66fb0e645cc2bdf49c07204d0369dcc5344c22adef86354b76895f03e2059b81",
+  "timestamp": "2026-12-26T20:39:12+00:00",
+  "n_cases": 125,
+  "n_items": 1281,
+  "n_candidates": 4012,
+  "evaluation_lexicon": {
+    "dictionary_sha256": "0d7ac066ae2f88329359b92ea8f79927d382f6fe054561580a7eacc2269ac361",
+    "surfaces": 7331,
+    "manual_aliases": false
+  },
+  "chosen": {
+    "config": {
+      "sim": 0.87,
+      "conf": 0.45,
+      "margin": 0.2,
+      "review": 0.8,
+      "use_alias_replacement": true,
+      "margin_over_distinct_outputs": true,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 2810.0,
+      "ac": 11.0,
+      "correct": 1.0,
+      "wrong": 10.0,
+      "review": 44.0,
+      "ignored": 2755.0,
+      "fixed_correctable": 1.0,
+      "reviewed_correctable": 13.0,
+      "correctable": 174.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.003914590747330961,
+      "wrong_ac_rate": 0.0035587188612099642,
+      "wrong_ac_share": 0.9090909090909091,
+      "precision": 0.09090909090909091,
+      "review_rate": 0.015658362989323844,
+      "ignored_rate": 0.9804270462633452,
+      "recall_correctable": 0.005747126436781609,
+      "correctable_left_silent": 0.9195402298850575
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.001731257024618383,
+        0.0065554678908746715
+      ],
+      "wrong_ac_rate": [
+        0.0014300653761683435,
+        0.006076261598495561
+      ],
+      "wrong_ac_share": [
+        0.6923076923076923,
+        1.0
+      ],
+      "precision": [
+        0.0,
+        0.3076923076923077
+      ],
+      "review_rate": [
+        0.010760062495729679,
+        0.021252835395084536
+      ],
+      "ignored_rate": [
+        0.9740804996774233,
+        0.9858036900375498
+      ],
+      "recall_correctable": [
+        0.0,
+        0.0196078431372549
+      ],
+      "correctable_left_silent": [
+        0.8771929824561404,
+        0.9573177956305629
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.5872200830116177,
+      0.9977010277861857
+    ]
+  },
+  "legacy": {
+    "config": {
+      "sim": 0.9,
+      "conf": 0.7,
+      "margin": 0.05,
+      "review": 0.8,
+      "use_alias_replacement": false,
+      "margin_over_distinct_outputs": false,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 2810.0,
+      "ac": 0.0,
+      "correct": 0.0,
+      "wrong": 0.0,
+      "review": 55.0,
+      "ignored": 2755.0,
+      "fixed_correctable": 0.0,
+      "reviewed_correctable": 14.0,
+      "correctable": 174.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.0,
+      "wrong_ac_rate": 0.0,
+      "wrong_ac_share": 0.0,
+      "precision": 0.0,
+      "review_rate": 0.019572953736654804,
+      "ignored_rate": 0.9804270462633452,
+      "recall_correctable": 0.0,
+      "correctable_left_silent": 0.9195402298850575
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.0,
+        0.0
+      ],
+      "wrong_ac_rate": [
+        0.0,
+        0.0
+      ],
+      "wrong_ac_share": [
+        0.0,
+        0.0
+      ],
+      "precision": [
+        0.0,
+        0.0
+      ],
+      "review_rate": [
+        0.014196309962450249,
+        0.025919500322576727
+      ],
+      "ignored_rate": [
+        0.9740804996774233,
+        0.9858036900375498
+      ],
+      "recall_correctable": [
+        0.0,
+        0.0
+      ],
+      "correctable_left_silent": [
+        0.8771929824561404,
+        0.9573177956305629
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.0,
+      1.0
+    ]
+  },
+  "legacy_thresholds_fixed_logic": {
+    "config": {
+      "sim": 0.9,
+      "conf": 0.7,
+      "margin": 0.05,
+      "review": 0.8,
+      "use_alias_replacement": true,
+      "margin_over_distinct_outputs": true,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 2810.0,
+      "ac": 0.0,
+      "correct": 0.0,
+      "wrong": 0.0,
+      "review": 55.0,
+      "ignored": 2755.0,
+      "fixed_correctable": 0.0,
+      "reviewed_correctable": 14.0,
+      "correctable": 174.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.0,
+      "wrong_ac_rate": 0.0,
+      "wrong_ac_share": 0.0,
+      "precision": 0.0,
+      "review_rate": 0.019572953736654804,
+      "ignored_rate": 0.9804270462633452,
+      "recall_correctable": 0.0,
+      "correctable_left_silent": 0.9195402298850575
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.0,
+        0.0
+      ],
+      "wrong_ac_rate": [
+        0.0,
+        0.0
+      ],
+      "wrong_ac_share": [
+        0.0,
+        0.0
+      ],
+      "precision": [
+        0.0,
+        0.0
+      ],
+      "review_rate": [
+        0.014196309962450249,
+        0.025919500322576727
+      ],
+      "ignored_rate": [
+        0.9740804996774233,
+        0.9858036900375498
+      ],
+      "recall_correctable": [
+        0.0,
+        0.0
+      ],
+      "correctable_left_silent": [
+        0.8771929824561404,
+        0.9573177956305629
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.0,
+      1.0
+    ]
+  },
+  "ablations": {
+    "at_operating_point": [
+      [
+        "no gate (auto-correct every retrieved match)",
+        {
+          "config": {
+            "sim": 0.0,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 2810.0,
+            "ac": 2810.0,
+            "correct": 39.0,
+            "wrong": 2771.0,
+            "review": 0.0,
+            "ignored": 0.0,
+            "fixed_correctable": 39.0,
+            "reviewed_correctable": 0.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 1.0,
+            "wrong_ac_rate": 0.9861209964412812,
+            "wrong_ac_share": 0.9861209964412812,
+            "precision": 0.013879003558718862,
+            "review_rate": 0.0,
+            "ignored_rate": 0.0,
+            "recall_correctable": 0.22413793103448276,
+            "correctable_left_silent": 0.7758620689655172
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              1.0,
+              1.0
+            ],
+            "wrong_ac_rate": [
+              0.9811524704012049,
+              0.9905732012767726
+            ],
+            "wrong_ac_share": [
+              0.9811524704012049,
+              0.9905732012767726
+            ],
+            "precision": [
+              0.00942679872322737,
+              0.01884752959879513
+            ],
+            "review_rate": [
+              0.0,
+              0.0
+            ],
+            "ignored_rate": [
+              0.0,
+              0.0
+            ],
+            "recall_correctable": [
+              0.15921819170421003,
+              0.29379361914257224
+            ],
+            "correctable_left_silent": [
+              0.7062063808574277,
+              0.8407818082957899
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.9810753485994723,
+            0.9901125539178073
+          ]
+        }
+      ],
+      [
+        "similarity only",
+        {
+          "config": {
+            "sim": 0.87,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 2810.0,
+            "ac": 13.0,
+            "correct": 2.0,
+            "wrong": 11.0,
+            "review": 42.0,
+            "ignored": 2755.0,
+            "fixed_correctable": 2.0,
+            "reviewed_correctable": 12.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.004626334519572953,
+            "wrong_ac_rate": 0.003914590747330961,
+            "wrong_ac_share": 0.8461538461538461,
+            "precision": 0.15384615384615385,
+            "review_rate": 0.01494661921708185,
+            "ignored_rate": 0.9804270462633452,
+            "recall_correctable": 0.011494252873563218,
+            "correctable_left_silent": 0.9195402298850575
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.002322567315006997,
+              0.007331467924771813
+            ],
+            "wrong_ac_rate": [
+              0.0017512675269223087,
+              0.006478174683983247
+            ],
+            "wrong_ac_share": [
+              0.625,
+              1.0
+            ],
+            "precision": [
+              0.0,
+              0.375
+            ],
+            "review_rate": [
+              0.010186295858861742,
+              0.020432557834965705
+            ],
+            "ignored_rate": [
+              0.9740804996774233,
+              0.9858036900375498
+            ],
+            "recall_correctable": [
+              0.0,
+              0.030303030303030304
+            ],
+            "correctable_left_silent": [
+              0.8771929824561404,
+              0.9573177956305629
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.5455289443234366,
+            0.9807933280174714
+          ]
+        }
+      ],
+      [
+        "similarity + confidence",
+        {
+          "config": {
+            "sim": 0.87,
+            "conf": 0.45,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 2810.0,
+            "ac": 11.0,
+            "correct": 1.0,
+            "wrong": 10.0,
+            "review": 44.0,
+            "ignored": 2755.0,
+            "fixed_correctable": 1.0,
+            "reviewed_correctable": 13.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.003914590747330961,
+            "wrong_ac_rate": 0.0035587188612099642,
+            "wrong_ac_share": 0.9090909090909091,
+            "precision": 0.09090909090909091,
+            "review_rate": 0.015658362989323844,
+            "ignored_rate": 0.9804270462633452,
+            "recall_correctable": 0.005747126436781609,
+            "correctable_left_silent": 0.9195402298850575
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.001731257024618383,
+              0.0065554678908746715
+            ],
+            "wrong_ac_rate": [
+              0.0014300653761683435,
+              0.006076261598495561
+            ],
+            "wrong_ac_share": [
+              0.6923076923076923,
+              1.0
+            ],
+            "precision": [
+              0.0,
+              0.3076923076923077
+            ],
+            "review_rate": [
+              0.010760062495729679,
+              0.021252835395084536
+            ],
+            "ignored_rate": [
+              0.9740804996774233,
+              0.9858036900375498
+            ],
+            "recall_correctable": [
+              0.0,
+              0.0196078431372549
+            ],
+            "correctable_left_silent": [
+              0.8771929824561404,
+              0.9573177956305629
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.5872200830116177,
+            0.9977010277861857
+          ]
+        }
+      ],
+      [
+        "similarity + confidence + margin (chosen)",
+        {
+          "config": {
+            "sim": 0.87,
+            "conf": 0.45,
+            "margin": 0.2,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 2810.0,
+            "ac": 11.0,
+            "correct": 1.0,
+            "wrong": 10.0,
+            "review": 44.0,
+            "ignored": 2755.0,
+            "fixed_correctable": 1.0,
+            "reviewed_correctable": 13.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.003914590747330961,
+            "wrong_ac_rate": 0.0035587188612099642,
+            "wrong_ac_share": 0.9090909090909091,
+            "precision": 0.09090909090909091,
+            "review_rate": 0.015658362989323844,
+            "ignored_rate": 0.9804270462633452,
+            "recall_correctable": 0.005747126436781609,
+            "correctable_left_silent": 0.9195402298850575
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.001731257024618383,
+              0.0065554678908746715
+            ],
+            "wrong_ac_rate": [
+              0.0014300653761683435,
+              0.006076261598495561
+            ],
+            "wrong_ac_share": [
+              0.6923076923076923,
+              1.0
+            ],
+            "precision": [
+              0.0,
+              0.3076923076923077
+            ],
+            "review_rate": [
+              0.010760062495729679,
+              0.021252835395084536
+            ],
+            "ignored_rate": [
+              0.9740804996774233,
+              0.9858036900375498
+            ],
+            "recall_correctable": [
+              0.0,
+              0.0196078431372549
+            ],
+            "correctable_left_silent": [
+              0.8771929824561404,
+              0.9573177956305629
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.5872200830116177,
+            0.9977010277861857
+          ]
+        }
+      ],
+      [
+        "chosen thresholds, legacy logic (combination insert, raw margin)",
+        {
+          "config": {
+            "sim": 0.87,
+            "conf": 0.45,
+            "margin": 0.2,
+            "review": 0.8,
+            "use_alias_replacement": false,
+            "margin_over_distinct_outputs": false,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 2810.0,
+            "ac": 11.0,
+            "correct": 1.0,
+            "wrong": 10.0,
+            "review": 44.0,
+            "ignored": 2755.0,
+            "fixed_correctable": 1.0,
+            "reviewed_correctable": 13.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.003914590747330961,
+            "wrong_ac_rate": 0.0035587188612099642,
+            "wrong_ac_share": 0.9090909090909091,
+            "precision": 0.09090909090909091,
+            "review_rate": 0.015658362989323844,
+            "ignored_rate": 0.9804270462633452,
+            "recall_correctable": 0.005747126436781609,
+            "correctable_left_silent": 0.9195402298850575
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.001731257024618383,
+              0.0065554678908746715
+            ],
+            "wrong_ac_rate": [
+              0.0014300653761683435,
+              0.006076261598495561
+            ],
+            "wrong_ac_share": [
+              0.6923076923076923,
+              1.0
+            ],
+            "precision": [
+              0.0,
+              0.3076923076923077
+            ],
+            "review_rate": [
+              0.010760062495729679,
+              0.021252835395084536
+            ],
+            "ignored_rate": [
+              0.9740804996774233,
+              0.9858036900375498
+            ],
+            "recall_correctable": [
+              0.0,
+              0.0196078431372549
+            ],
+            "correctable_left_silent": [
+              0.8771929824561404,
+              0.9573177956305629
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.5872200830116177,
+            0.9977010277861857
+          ]
+        }
+      ]
+    ],
+    "retuned": [
+      [
+        "similarity only (re-tuned on DEV)",
+        {
+          "config": {
+            "sim": 0.88,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 2810.0,
+            "ac": 8.0,
+            "correct": 2.0,
+            "wrong": 6.0,
+            "review": 47.0,
+            "ignored": 2755.0,
+            "fixed_correctable": 2.0,
+            "reviewed_correctable": 12.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.0028469750889679717,
+            "wrong_ac_rate": 0.002135231316725979,
+            "wrong_ac_share": 0.75,
+            "precision": 0.25,
+            "review_rate": 0.016725978647686834,
+            "ignored_rate": 0.9804270462633452,
+            "recall_correctable": 0.011494252873563218,
+            "correctable_left_silent": 0.9195402298850575
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.001046362609971209,
+              0.005119497621175557
+            ],
+            "wrong_ac_rate": [
+              0.0003696857670979667,
+              0.004276817629348837
+            ],
+            "wrong_ac_share": [
+              0.3333333333333333,
+              1.0
+            ],
+            "precision": [
+              0.0,
+              0.6666666666666666
+            ],
+            "review_rate": [
+              0.011531775964696223,
+              0.02267838990597713
+            ],
+            "ignored_rate": [
+              0.9740804996774233,
+              0.9858036900375498
+            ],
+            "recall_correctable": [
+              0.0,
+              0.030303030303030304
+            ],
+            "correctable_left_silent": [
+              0.8771929824561404,
+              0.9573177956305629
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.34914420558717174,
+            0.9681459737500557
+          ]
+        }
+      ],
+      [
+        "similarity + confidence (re-tuned on DEV)",
+        {
+          "config": {
+            "sim": 0.88,
+            "conf": 0.45,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 2810.0,
+            "ac": 6.0,
+            "correct": 1.0,
+            "wrong": 5.0,
+            "review": 49.0,
+            "ignored": 2755.0,
+            "fixed_correctable": 1.0,
+            "reviewed_correctable": 13.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.002135231316725979,
+            "wrong_ac_rate": 0.0017793594306049821,
+            "wrong_ac_share": 0.8333333333333334,
+            "precision": 0.16666666666666666,
+            "review_rate": 0.017437722419928827,
+            "ignored_rate": 0.9804270462633452,
+            "recall_correctable": 0.005747126436781609,
+            "correctable_left_silent": 0.9195402298850575
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.00037284219609175754,
+              0.004279753413490931
+            ],
+            "wrong_ac_rate": [
+              0.00035025350538446173,
+              0.0037700293581648964
+            ],
+            "wrong_ac_share": [
+              0.3333333333333333,
+              1.0
+            ],
+            "precision": [
+              0.0,
+              0.6666666666666666
+            ],
+            "review_rate": [
+              0.012090674556687374,
+              0.02353768236406223
+            ],
+            "ignored_rate": [
+              0.9740804996774233,
+              0.9858036900375498
+            ],
+            "recall_correctable": [
+              0.0,
+              0.0196078431372549
+            ],
+            "correctable_left_silent": [
+              0.8771929824561404,
+              0.9573177956305629
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.3587654210023291,
+            0.9957892554855106
+          ]
+        }
+      ],
+      [
+        "similarity + confidence + margin (chosen)",
+        {
+          "config": {
+            "sim": 0.87,
+            "conf": 0.45,
+            "margin": 0.2,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 2810.0,
+            "ac": 11.0,
+            "correct": 1.0,
+            "wrong": 10.0,
+            "review": 44.0,
+            "ignored": 2755.0,
+            "fixed_correctable": 1.0,
+            "reviewed_correctable": 13.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.003914590747330961,
+            "wrong_ac_rate": 0.0035587188612099642,
+            "wrong_ac_share": 0.9090909090909091,
+            "precision": 0.09090909090909091,
+            "review_rate": 0.015658362989323844,
+            "ignored_rate": 0.9804270462633452,
+            "recall_correctable": 0.005747126436781609,
+            "correctable_left_silent": 0.9195402298850575
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.001731257024618383,
+              0.0065554678908746715
+            ],
+            "wrong_ac_rate": [
+              0.0014300653761683435,
+              0.006076261598495561
+            ],
+            "wrong_ac_share": [
+              0.6923076923076923,
+              1.0
+            ],
+            "precision": [
+              0.0,
+              0.3076923076923077
+            ],
+            "review_rate": [
+              0.010760062495729679,
+              0.021252835395084536
+            ],
+            "ignored_rate": [
+              0.9740804996774233,
+              0.9858036900375498
+            ],
+            "recall_correctable": [
+              0.0,
+              0.0196078431372549
+            ],
+            "correctable_left_silent": [
+              0.8771929824561404,
+              0.9573177956305629
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.5872200830116177,
+            0.9977010277861857
+          ]
+        }
+      ]
+    ]
+  },
+  "wrong_auto_corrections_chosen": [
+    {
+      "case_id": "primock_day1_consultation06_0",
+      "raw": "skipped heartbeat",
+      "written": "Skipped Heart Beats",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation07_1",
+      "raw": "joint pains",
+      "written": "Joint Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day3_consultation07_0",
+      "raw": "joint pains",
+      "written": "Joint Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation06_2",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation01_0",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation06_0",
+      "raw": "abdominal pains",
+      "written": "Abdominal Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation06_0",
+      "raw": "abdominal pains",
+      "written": "Abdominal Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation10_2",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation10_3",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation12_0",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    }
+  ],
+  "wrong_auto_corrections_legacy": [],
+  "dose_unit_items": {
+    "total": 0,
+    "outcomes": {}
+  }
+}
