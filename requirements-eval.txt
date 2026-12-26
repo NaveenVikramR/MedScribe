@@ -5,3 +5,4 @@ pydantic>=2
 python-dotenv>=1.0.0
 pytest>=8
 rapidfuzz>=3.0              # raw-span gate (backend/correction/raw_span.py) and edit-distance baseline
+metaphone==0.6              # phonetic baseline (Double Metaphone)
