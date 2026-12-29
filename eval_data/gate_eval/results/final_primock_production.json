@@ -1,0 +1,2235 @@
+{
+  "backend": "production",
+  "extractor_model": "openai/gpt-oss-120b",
+  "split": "primock",
+  "split_sha256": "a6204ce1bf083b5a04edd034dc4e4e7b8e13a89e6976950337dc545bac10cb00",
+  "git_head": "c78da3228acb56aa1281de4f5033f8c7a8904126",
+  "dev_selection_sha256": "cde613fceb50327f1bf4b7701e1d6a5b55d189997a9a4cfa6c2ddee56c919c2d",
+  "dev_ablations_sha256": "c59cecdf3986d34a3f7c559f4ed0799bbac9d5e5c82d3fba810a9463ad5a214b",
+  "timestamp": "2026-12-26T23:08:33+00:00",
+  "n_cases": 125,
+  "n_items": 1281,
+  "n_candidates": 959,
+  "evaluation_lexicon": {
+    "dictionary_sha256": "0d7ac066ae2f88329359b92ea8f79927d382f6fe054561580a7eacc2269ac361",
+    "surfaces": 7331,
+    "manual_aliases": false
+  },
+  "chosen": {
+    "config": {
+      "sim": 0.92,
+      "conf": 0.85,
+      "margin": 0.0,
+      "review": 0.8,
+      "use_alias_replacement": true,
+      "margin_over_distinct_outputs": true,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 530.0,
+      "ac": 63.0,
+      "correct": 14.0,
+      "wrong": 49.0,
+      "review": 148.0,
+      "ignored": 319.0,
+      "fixed_correctable": 14.0,
+      "reviewed_correctable": 29.0,
+      "correctable": 174.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.11886792452830189,
+      "wrong_ac_rate": 0.09245283018867924,
+      "wrong_ac_share": 0.7777777777777778,
+      "precision": 0.2222222222222222,
+      "review_rate": 0.2792452830188679,
+      "ignored_rate": 0.6018867924528302,
+      "recall_correctable": 0.08045977011494253,
+      "correctable_left_silent": 0.7528735632183908
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.09368307285822561,
+        0.146156462585034
+      ],
+      "wrong_ac_rate": [
+        0.06993773488277515,
+        0.11720293996178989
+      ],
+      "wrong_ac_share": [
+        0.6612834882449425,
+        0.8833333333333333
+      ],
+      "precision": [
+        0.11666666666666667,
+        0.33871651175505735
+      ],
+      "review_rate": [
+        0.2410534284436857,
+        0.3191988886979435
+      ],
+      "ignored_rate": [
+        0.5555555555555556,
+        0.6467408649398705
+      ],
+      "recall_correctable": [
+        0.041167466986794715,
+        0.125
+      ],
+      "correctable_left_silent": [
+        0.6799943820224719,
+        0.8209936892199462
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.655355846295631,
+      0.8728492567468733
+    ]
+  },
+  "legacy": {
+    "config": {
+      "sim": 0.9,
+      "conf": 0.7,
+      "margin": 0.05,
+      "review": 0.8,
+      "use_alias_replacement": false,
+      "margin_over_distinct_outputs": false,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 530.0,
+      "ac": 93.0,
+      "correct": 17.0,
+      "wrong": 76.0,
+      "review": 118.0,
+      "ignored": 319.0,
+      "fixed_correctable": 17.0,
+      "reviewed_correctable": 23.0,
+      "correctable": 174.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.17547169811320754,
+      "wrong_ac_rate": 0.14339622641509434,
+      "wrong_ac_share": 0.8172043010752689,
+      "precision": 0.1827956989247312,
+      "review_rate": 0.22264150943396227,
+      "ignored_rate": 0.6018867924528302,
+      "recall_correctable": 0.09770114942528736,
+      "correctable_left_silent": 0.7701149425287357
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.140034630120837,
+        0.21228430545301125
+      ],
+      "wrong_ac_rate": [
+        0.11070075490831244,
+        0.17750912787665155
+      ],
+      "wrong_ac_share": [
+        0.7272727272727273,
+        0.8972022525760843
+      ],
+      "precision": [
+        0.10279774742391565,
+        0.2727272727272727
+      ],
+      "review_rate": [
+        0.1899685232370792,
+        0.2561987421582415
+      ],
+      "ignored_rate": [
+        0.5555555555555556,
+        0.6467408649398705
+      ],
+      "recall_correctable": [
+        0.0532475802343352,
+        0.14917127071823205
+      ],
+      "correctable_left_silent": [
+        0.694267515923567,
+        0.838930031628481
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.7235377538487675,
+      0.8897552753978979
+    ]
+  },
+  "legacy_thresholds_fixed_logic": {
+    "config": {
+      "sim": 0.9,
+      "conf": 0.7,
+      "margin": 0.05,
+      "review": 0.8,
+      "use_alias_replacement": true,
+      "margin_over_distinct_outputs": true,
+      "raw_sim": -1.0,
+      "raw_margin": -1.0
+    },
+    "counts": {
+      "gated": 530.0,
+      "ac": 97.0,
+      "correct": 22.0,
+      "wrong": 75.0,
+      "review": 114.0,
+      "ignored": 319.0,
+      "fixed_correctable": 22.0,
+      "reviewed_correctable": 20.0,
+      "correctable": 174.0
+    },
+    "rates": {
+      "auto_correct_rate": 0.1830188679245283,
+      "wrong_ac_rate": 0.14150943396226415,
+      "wrong_ac_share": 0.7731958762886598,
+      "precision": 0.2268041237113402,
+      "review_rate": 0.21509433962264152,
+      "ignored_rate": 0.6018867924528302,
+      "recall_correctable": 0.12643678160919541,
+      "correctable_left_silent": 0.7586206896551724
+    },
+    "ci95": {
+      "auto_correct_rate": [
+        0.14762525569736956,
+        0.21993298969072164
+      ],
+      "wrong_ac_rate": [
+        0.10961084905660377,
+        0.17500691881918815
+      ],
+      "wrong_ac_share": [
+        0.6826704545454546,
+        0.8557692307692307
+      ],
+      "precision": [
+        0.14423076923076922,
+        0.31732954545454534
+      ],
+      "review_rate": [
+        0.18212722174027074,
+        0.24903898096751712
+      ],
+      "ignored_rate": [
+        0.5555555555555556,
+        0.6467408649398705
+      ],
+      "recall_correctable": [
+        0.0773695054945055,
+        0.17964970059880234
+      ],
+      "correctable_left_silent": [
+        0.6847771374379924,
+        0.827961189516129
+      ]
+    },
+    "wrong_ac_share_clopper_pearson95": [
+      0.6769959300036508,
+      0.8520739903565844
+    ]
+  },
+  "ablations": {
+    "at_operating_point": [
+      [
+        "no gate (auto-correct every retrieved match)",
+        {
+          "config": {
+            "sim": 0.0,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 530.0,
+            "ac": 530.0,
+            "correct": 34.0,
+            "wrong": 496.0,
+            "review": 0.0,
+            "ignored": 0.0,
+            "fixed_correctable": 34.0,
+            "reviewed_correctable": 0.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 1.0,
+            "wrong_ac_rate": 0.9358490566037736,
+            "wrong_ac_share": 0.9358490566037736,
+            "precision": 0.06415094339622641,
+            "review_rate": 0.0,
+            "ignored_rate": 0.0,
+            "recall_correctable": 0.19540229885057472,
+            "correctable_left_silent": 0.8045977011494253
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              1.0,
+              1.0
+            ],
+            "wrong_ac_rate": [
+              0.9103024594918853,
+              0.958855683547055
+            ],
+            "wrong_ac_share": [
+              0.9103024594918853,
+              0.958855683547055
+            ],
+            "precision": [
+              0.04114431645294501,
+              0.08969754050811479
+            ],
+            "review_rate": [
+              0.0,
+              0.0
+            ],
+            "ignored_rate": [
+              0.0,
+              0.0
+            ],
+            "recall_correctable": [
+              0.13171897584142062,
+              0.2621951219512195
+            ],
+            "correctable_left_silent": [
+              0.7378048780487805,
+              0.8682810241585792
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.9115062237812275,
+            0.9551681049308436
+          ]
+        }
+      ],
+      [
+        "similarity only",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 530.0,
+            "ac": 119.0,
+            "correct": 34.0,
+            "wrong": 85.0,
+            "review": 92.0,
+            "ignored": 319.0,
+            "fixed_correctable": 34.0,
+            "reviewed_correctable": 6.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.22452830188679246,
+            "wrong_ac_rate": 0.16037735849056603,
+            "wrong_ac_share": 0.7142857142857143,
+            "precision": 0.2857142857142857,
+            "review_rate": 0.17358490566037735,
+            "ignored_rate": 0.6018867924528302,
+            "recall_correctable": 0.19540229885057472,
+            "correctable_left_silent": 0.7701149425287357
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.1848894617507524,
+              0.2670887083930562
+            ],
+            "wrong_ac_rate": [
+              0.1254842543077837,
+              0.19708029197080293
+            ],
+            "wrong_ac_share": [
+              0.6176264431006048,
+              0.8067226890756303
+            ],
+            "precision": [
+              0.19327731092436976,
+              0.3823735568993951
+            ],
+            "review_rate": [
+              0.14396849817396953,
+              0.20454545454545456
+            ],
+            "ignored_rate": [
+              0.5555555555555556,
+              0.6467408649398705
+            ],
+            "recall_correctable": [
+              0.13171897584142062,
+              0.2621951219512195
+            ],
+            "correctable_left_silent": [
+              0.6993855006215165,
+              0.838935162991371
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.6242509905834872,
+            0.7933404141171758
+          ]
+        }
+      ],
+      [
+        "similarity + confidence",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 530.0,
+            "ac": 63.0,
+            "correct": 14.0,
+            "wrong": 49.0,
+            "review": 148.0,
+            "ignored": 319.0,
+            "fixed_correctable": 14.0,
+            "reviewed_correctable": 29.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.11886792452830189,
+            "wrong_ac_rate": 0.09245283018867924,
+            "wrong_ac_share": 0.7777777777777778,
+            "precision": 0.2222222222222222,
+            "review_rate": 0.2792452830188679,
+            "ignored_rate": 0.6018867924528302,
+            "recall_correctable": 0.08045977011494253,
+            "correctable_left_silent": 0.7528735632183908
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.09368307285822561,
+              0.146156462585034
+            ],
+            "wrong_ac_rate": [
+              0.06993773488277515,
+              0.11720293996178989
+            ],
+            "wrong_ac_share": [
+              0.6612834882449425,
+              0.8833333333333333
+            ],
+            "precision": [
+              0.11666666666666667,
+              0.33871651175505735
+            ],
+            "review_rate": [
+              0.2410534284436857,
+              0.3191988886979435
+            ],
+            "ignored_rate": [
+              0.5555555555555556,
+              0.6467408649398705
+            ],
+            "recall_correctable": [
+              0.041167466986794715,
+              0.125
+            ],
+            "correctable_left_silent": [
+              0.6799943820224719,
+              0.8209936892199462
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.655355846295631,
+            0.8728492567468733
+          ]
+        }
+      ],
+      [
+        "similarity + confidence + margin (chosen)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": 0.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 530.0,
+            "ac": 63.0,
+            "correct": 14.0,
+            "wrong": 49.0,
+            "review": 148.0,
+            "ignored": 319.0,
+            "fixed_correctable": 14.0,
+            "reviewed_correctable": 29.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.11886792452830189,
+            "wrong_ac_rate": 0.09245283018867924,
+            "wrong_ac_share": 0.7777777777777778,
+            "precision": 0.2222222222222222,
+            "review_rate": 0.2792452830188679,
+            "ignored_rate": 0.6018867924528302,
+            "recall_correctable": 0.08045977011494253,
+            "correctable_left_silent": 0.7528735632183908
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.09368307285822561,
+              0.146156462585034
+            ],
+            "wrong_ac_rate": [
+              0.06993773488277515,
+              0.11720293996178989
+            ],
+            "wrong_ac_share": [
+              0.6612834882449425,
+              0.8833333333333333
+            ],
+            "precision": [
+              0.11666666666666667,
+              0.33871651175505735
+            ],
+            "review_rate": [
+              0.2410534284436857,
+              0.3191988886979435
+            ],
+            "ignored_rate": [
+              0.5555555555555556,
+              0.6467408649398705
+            ],
+            "recall_correctable": [
+              0.041167466986794715,
+              0.125
+            ],
+            "correctable_left_silent": [
+              0.6799943820224719,
+              0.8209936892199462
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.655355846295631,
+            0.8728492567468733
+          ]
+        }
+      ],
+      [
+        "chosen thresholds, legacy logic (combination insert, raw margin)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": 0.0,
+            "review": 0.8,
+            "use_alias_replacement": false,
+            "margin_over_distinct_outputs": false,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 530.0,
+            "ac": 63.0,
+            "correct": 14.0,
+            "wrong": 49.0,
+            "review": 148.0,
+            "ignored": 319.0,
+            "fixed_correctable": 14.0,
+            "reviewed_correctable": 29.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.11886792452830189,
+            "wrong_ac_rate": 0.09245283018867924,
+            "wrong_ac_share": 0.7777777777777778,
+            "precision": 0.2222222222222222,
+            "review_rate": 0.2792452830188679,
+            "ignored_rate": 0.6018867924528302,
+            "recall_correctable": 0.08045977011494253,
+            "correctable_left_silent": 0.7528735632183908
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.09368307285822561,
+              0.146156462585034
+            ],
+            "wrong_ac_rate": [
+              0.06993773488277515,
+              0.11720293996178989
+            ],
+            "wrong_ac_share": [
+              0.6612834882449425,
+              0.8833333333333333
+            ],
+            "precision": [
+              0.11666666666666667,
+              0.33871651175505735
+            ],
+            "review_rate": [
+              0.2410534284436857,
+              0.3191988886979435
+            ],
+            "ignored_rate": [
+              0.5555555555555556,
+              0.6467408649398705
+            ],
+            "recall_correctable": [
+              0.041167466986794715,
+              0.125
+            ],
+            "correctable_left_silent": [
+              0.6799943820224719,
+              0.8209936892199462
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.655355846295631,
+            0.8728492567468733
+          ]
+        }
+      ]
+    ],
+    "retuned": [
+      [
+        "similarity only (re-tuned on DEV)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": -1.0,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 530.0,
+            "ac": 119.0,
+            "correct": 34.0,
+            "wrong": 85.0,
+            "review": 92.0,
+            "ignored": 319.0,
+            "fixed_correctable": 34.0,
+            "reviewed_correctable": 6.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.22452830188679246,
+            "wrong_ac_rate": 0.16037735849056603,
+            "wrong_ac_share": 0.7142857142857143,
+            "precision": 0.2857142857142857,
+            "review_rate": 0.17358490566037735,
+            "ignored_rate": 0.6018867924528302,
+            "recall_correctable": 0.19540229885057472,
+            "correctable_left_silent": 0.7701149425287357
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.1848894617507524,
+              0.2670887083930562
+            ],
+            "wrong_ac_rate": [
+              0.1254842543077837,
+              0.19708029197080293
+            ],
+            "wrong_ac_share": [
+              0.6176264431006048,
+              0.8067226890756303
+            ],
+            "precision": [
+              0.19327731092436976,
+              0.3823735568993951
+            ],
+            "review_rate": [
+              0.14396849817396953,
+              0.20454545454545456
+            ],
+            "ignored_rate": [
+              0.5555555555555556,
+              0.6467408649398705
+            ],
+            "recall_correctable": [
+              0.13171897584142062,
+              0.2621951219512195
+            ],
+            "correctable_left_silent": [
+              0.6993855006215165,
+              0.838935162991371
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.6242509905834872,
+            0.7933404141171758
+          ]
+        }
+      ],
+      [
+        "similarity + confidence (re-tuned on DEV)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": -1.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 530.0,
+            "ac": 63.0,
+            "correct": 14.0,
+            "wrong": 49.0,
+            "review": 148.0,
+            "ignored": 319.0,
+            "fixed_correctable": 14.0,
+            "reviewed_correctable": 29.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.11886792452830189,
+            "wrong_ac_rate": 0.09245283018867924,
+            "wrong_ac_share": 0.7777777777777778,
+            "precision": 0.2222222222222222,
+            "review_rate": 0.2792452830188679,
+            "ignored_rate": 0.6018867924528302,
+            "recall_correctable": 0.08045977011494253,
+            "correctable_left_silent": 0.7528735632183908
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.09368307285822561,
+              0.146156462585034
+            ],
+            "wrong_ac_rate": [
+              0.06993773488277515,
+              0.11720293996178989
+            ],
+            "wrong_ac_share": [
+              0.6612834882449425,
+              0.8833333333333333
+            ],
+            "precision": [
+              0.11666666666666667,
+              0.33871651175505735
+            ],
+            "review_rate": [
+              0.2410534284436857,
+              0.3191988886979435
+            ],
+            "ignored_rate": [
+              0.5555555555555556,
+              0.6467408649398705
+            ],
+            "recall_correctable": [
+              0.041167466986794715,
+              0.125
+            ],
+            "correctable_left_silent": [
+              0.6799943820224719,
+              0.8209936892199462
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.655355846295631,
+            0.8728492567468733
+          ]
+        }
+      ],
+      [
+        "similarity + confidence + margin (chosen)",
+        {
+          "config": {
+            "sim": 0.92,
+            "conf": 0.85,
+            "margin": 0.0,
+            "review": 0.8,
+            "use_alias_replacement": true,
+            "margin_over_distinct_outputs": true,
+            "raw_sim": -1.0,
+            "raw_margin": -1.0
+          },
+          "counts": {
+            "gated": 530.0,
+            "ac": 63.0,
+            "correct": 14.0,
+            "wrong": 49.0,
+            "review": 148.0,
+            "ignored": 319.0,
+            "fixed_correctable": 14.0,
+            "reviewed_correctable": 29.0,
+            "correctable": 174.0
+          },
+          "rates": {
+            "auto_correct_rate": 0.11886792452830189,
+            "wrong_ac_rate": 0.09245283018867924,
+            "wrong_ac_share": 0.7777777777777778,
+            "precision": 0.2222222222222222,
+            "review_rate": 0.2792452830188679,
+            "ignored_rate": 0.6018867924528302,
+            "recall_correctable": 0.08045977011494253,
+            "correctable_left_silent": 0.7528735632183908
+          },
+          "ci95": {
+            "auto_correct_rate": [
+              0.09368307285822561,
+              0.146156462585034
+            ],
+            "wrong_ac_rate": [
+              0.06993773488277515,
+              0.11720293996178989
+            ],
+            "wrong_ac_share": [
+              0.6612834882449425,
+              0.8833333333333333
+            ],
+            "precision": [
+              0.11666666666666667,
+              0.33871651175505735
+            ],
+            "review_rate": [
+              0.2410534284436857,
+              0.3191988886979435
+            ],
+            "ignored_rate": [
+              0.5555555555555556,
+              0.6467408649398705
+            ],
+            "recall_correctable": [
+              0.041167466986794715,
+              0.125
+            ],
+            "correctable_left_silent": [
+              0.6799943820224719,
+              0.8209936892199462
+            ]
+          },
+          "wrong_ac_share_clopper_pearson95": [
+            0.655355846295631,
+            0.8728492567468733
+          ]
+        }
+      ]
+    ]
+  },
+  "wrong_auto_corrections_chosen": [
+    {
+      "case_id": "primock_day1_consultation01_1",
+      "raw": "pain",
+      "written": "Abdominal Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation04_0",
+      "raw": "pain",
+      "written": "Chest Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation04_1",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day1_consultation05_2",
+      "raw": "pain",
+      "written": "Abdominal Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation06_0",
+      "raw": "pain",
+      "written": "Chest Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation12_0",
+      "raw": "pain",
+      "written": "Abdominal Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation12_0",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day1_consultation14_0",
+      "raw": "cold",
+      "written": "Cold",
+      "label_type": "already_correct",
+      "gold": "cold"
+    },
+    {
+      "case_id": "primock_day2_consultation01_0",
+      "raw": "ringing in the air",
+      "written": "Tinnitus",
+      "label_type": "correctable",
+      "gold": "ringing in the ear"
+    },
+    {
+      "case_id": "primock_day2_consultation06_2",
+      "raw": "allergies",
+      "written": "Food Allergy",
+      "label_type": "already_correct",
+      "gold": "allergies"
+    },
+    {
+      "case_id": "primock_day2_consultation07_0",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day2_consultation08_0",
+      "raw": "pain",
+      "written": "Ear Ache",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day2_consultation09_0",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day2_consultation10_1",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day3_consultation03_0",
+      "raw": "thyroid",
+      "written": "Thyroid Disorders",
+      "label_type": "already_correct",
+      "gold": "thyroid"
+    },
+    {
+      "case_id": "primock_day3_consultation05_0",
+      "raw": "pain",
+      "written": "Ear Ache",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day3_consultation09_2",
+      "raw": "diabetes",
+      "written": "Type 2 Diabetes",
+      "label_type": "already_correct",
+      "gold": "diabetes"
+    },
+    {
+      "case_id": "primock_day4_consultation01_0",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day4_consultation09_1",
+      "raw": "pain",
+      "written": "Chest Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day5_consultation02_0",
+      "raw": "back pain",
+      "written": "Low Back Pain",
+      "label_type": "already_correct",
+      "gold": "back pain"
+    },
+    {
+      "case_id": "primock_day5_consultation09_0",
+      "raw": "pain",
+      "written": "Joint Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day5_consultation10_0",
+      "raw": "cold",
+      "written": "Common Cold",
+      "label_type": "already_correct",
+      "gold": "cold"
+    },
+    {
+      "case_id": "primock_day1_consultation01_0",
+      "raw": "vomited",
+      "written": "Vomiting",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation03_2",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation05_1",
+      "raw": "pregnant",
+      "written": "Pregnancy",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation05_2",
+      "raw": "urine infection",
+      "written": "Urinary Tract Infection",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation07_1",
+      "raw": "joint pains",
+      "written": "Joint Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation06_0",
+      "raw": "anxious",
+      "written": "Anxiety",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation06_0",
+      "raw": "swelling",
+      "written": "Edema",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation06_2",
+      "raw": "panic attacks",
+      "written": "Panic Attack",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation10_0",
+      "raw": "headache-y",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation10_3",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day3_consultation08_0",
+      "raw": "diabetic",
+      "written": "Diabetes",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation02_0",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation03_0",
+      "raw": "colds",
+      "written": "Common Cold",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation06_1",
+      "raw": "vomited",
+      "written": "Vomiting",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation07_2",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation09_1",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation09_1",
+      "raw": "lightheaded",
+      "written": "Lightheadedness",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation01_0",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation01_1",
+      "raw": "persistent headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation01_1",
+      "raw": "rashes",
+      "written": "Rash",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation04_0",
+      "raw": "hard stool",
+      "written": "Hard Stools",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation06_0",
+      "raw": "abdominal pains",
+      "written": "Abdominal Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation09_0",
+      "raw": "rashes",
+      "written": "Rash",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation10_0",
+      "raw": "nosebleeds",
+      "written": "Nosebleed",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation10_3",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation11_0",
+      "raw": "colds",
+      "written": "Common Cold",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation12_0",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    }
+  ],
+  "wrong_auto_corrections_legacy": [
+    {
+      "case_id": "primock_day1_consultation01_1",
+      "raw": "pain",
+      "written": "Abdominal Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation04_1",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day1_consultation05_2",
+      "raw": "pain",
+      "written": "Abdominal Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation06_0",
+      "raw": "heart attack",
+      "written": "Myocardial Infarction",
+      "label_type": "already_correct",
+      "gold": "heart attack"
+    },
+    {
+      "case_id": "primock_day1_consultation06_1",
+      "raw": "heart attack",
+      "written": "Myocardial Infarction",
+      "label_type": "already_correct",
+      "gold": "heart attack"
+    },
+    {
+      "case_id": "primock_day1_consultation07_0",
+      "raw": "pain",
+      "written": "Ear Ache",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation07_1",
+      "raw": "pain",
+      "written": "Abdominal Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation07_2",
+      "raw": "blood pressure",
+      "written": "High Blood Pressure Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day1_consultation12_0",
+      "raw": "pain",
+      "written": "Abdominal Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day1_consultation12_0",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day1_consultation14_2",
+      "raw": "blood pressure",
+      "written": "High Blood Pressure Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day1_consultation14_2",
+      "raw": "lysinopril",
+      "written": "Lisinopril and Hydrochlorothiazide",
+      "label_type": "correctable",
+      "gold": "Lisinopril"
+    },
+    {
+      "case_id": "primock_day2_consultation01_0",
+      "raw": "ringing in the air",
+      "written": "Tinnitus",
+      "label_type": "correctable",
+      "gold": "ringing in the ear"
+    },
+    {
+      "case_id": "primock_day2_consultation06_2",
+      "raw": "allergies",
+      "written": "Food Allergy",
+      "label_type": "already_correct",
+      "gold": "allergies"
+    },
+    {
+      "case_id": "primock_day2_consultation07_0",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day2_consultation08_0",
+      "raw": "pain",
+      "written": "Ear Ache",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day2_consultation09_0",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day2_consultation09_0",
+      "raw": "melt form in",
+      "written": "Metformin Hcl",
+      "label_type": "correctable",
+      "gold": "Metformin"
+    },
+    {
+      "case_id": "primock_day2_consultation10_1",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day3_consultation01_0",
+      "raw": "allergic reaction",
+      "written": "Allergic Reaction",
+      "label_type": "already_correct",
+      "gold": "allergic reaction"
+    },
+    {
+      "case_id": "primock_day3_consultation05_0",
+      "raw": "pain",
+      "written": "Ear Ache",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day3_consultation10_0",
+      "raw": "hypertension",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "hypertension"
+    },
+    {
+      "case_id": "primock_day4_consultation01_0",
+      "raw": "blood pressure",
+      "written": "Hypertension",
+      "label_type": "already_correct",
+      "gold": "blood pressure"
+    },
+    {
+      "case_id": "primock_day5_consultation01_0",
+      "raw": "cold",
+      "written": "Common Cold",
+      "label_type": "already_correct",
+      "gold": "cold"
+    },
+    {
+      "case_id": "primock_day5_consultation02_0",
+      "raw": "back pain",
+      "written": "Low Back Pain",
+      "label_type": "already_correct",
+      "gold": "back pain"
+    },
+    {
+      "case_id": "primock_day5_consultation07_0",
+      "raw": "Lissinapril",
+      "written": "Lisinopril and Hydrochlorothiazide",
+      "label_type": "correctable",
+      "gold": "lisinopril"
+    },
+    {
+      "case_id": "primock_day5_consultation09_0",
+      "raw": "cough",
+      "written": "Cough",
+      "label_type": "already_correct",
+      "gold": "cough"
+    },
+    {
+      "case_id": "primock_day5_consultation09_0",
+      "raw": "stress",
+      "written": "Stress",
+      "label_type": "already_correct",
+      "gold": "stress"
+    },
+    {
+      "case_id": "primock_day5_consultation09_0",
+      "raw": "pain",
+      "written": "Joint Pain",
+      "label_type": "already_correct",
+      "gold": "pain"
+    },
+    {
+      "case_id": "primock_day5_consultation10_0",
+      "raw": "headache",
+      "written": "Headache",
+      "label_type": "already_correct",
+      "gold": "headache"
+    },
+    {
+      "case_id": "primock_day5_consultation10_0",
+      "raw": "cold",
+      "written": "Common Cold",
+      "label_type": "already_correct",
+      "gold": "cold"
+    },
+    {
+      "case_id": "primock_day1_consultation01_0",
+      "raw": "vomited",
+      "written": "Vomiting",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation03_2",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation05_0",
+      "raw": "loose stools",
+      "written": "Loose Stool",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation05_1",
+      "raw": "pregnant",
+      "written": "Pregnancy",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation05_2",
+      "raw": "urine infection",
+      "written": "Urinary Tract Infection",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation06_0",
+      "raw": "swelling",
+      "written": "Edema",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation06_0",
+      "raw": "palpitations",
+      "written": "Palpitations Overview",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation06_2",
+      "raw": "palpitations",
+      "written": "Palpitations Overview",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation07_1",
+      "raw": "joint pains",
+      "written": "Joint Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation09_0",
+      "raw": "period",
+      "written": "Menstruation",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day1_consultation12_0",
+      "raw": "tummy bug",
+      "written": "Gastroenteritis",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation06_0",
+      "raw": "anxious",
+      "written": "Anxiety",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation06_0",
+      "raw": "swelling",
+      "written": "Edema",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation06_2",
+      "raw": "panic attacks",
+      "written": "Panic Attack",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation10_0",
+      "raw": "headache-y",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation10_2",
+      "raw": "pre-acetamol",
+      "written": "Hydrocodone Bitartrate and Acetaminophen",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation10_3",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day3_consultation03_1",
+      "raw": "palpitations",
+      "written": "Palpitations Overview",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day3_consultation06_0",
+      "raw": "urticular reaction",
+      "written": "Urticaria",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day3_consultation08_0",
+      "raw": "diabetic",
+      "written": "Diabetes",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day3_consultation10_0",
+      "raw": "dehydrated",
+      "written": "Dehydration",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation02_0",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation03_0",
+      "raw": "colds",
+      "written": "Common Cold",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation05_0",
+      "raw": "NKDA",
+      "written": "Drug Allergies",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation06_1",
+      "raw": "vomited",
+      "written": "Vomiting",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation07_2",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation09_1",
+      "raw": "headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day4_consultation09_1",
+      "raw": "lightheaded",
+      "written": "Lightheadedness",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation01_0",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation01_1",
+      "raw": "persistent headaches",
+      "written": "Headache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation01_1",
+      "raw": "rashes",
+      "written": "Rash",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation03_0",
+      "raw": "stressed",
+      "written": "Stress",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation03_3",
+      "raw": "palpitations",
+      "written": "Palpitations Overview",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation04_0",
+      "raw": "periods",
+      "written": "Menstruation",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation04_0",
+      "raw": "hard stool",
+      "written": "Hard Stools",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation06_0",
+      "raw": "diarrheal",
+      "written": "Diarrhea",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation06_0",
+      "raw": "abdominal pains",
+      "written": "Abdominal Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation09_0",
+      "raw": "ear aches",
+      "written": "Ear Ache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation09_0",
+      "raw": "acid in your throat",
+      "written": "Acid Reflux",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation09_0",
+      "raw": "rashes",
+      "written": "Rash",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation10_0",
+      "raw": "sore ears",
+      "written": "Ear Ache",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation10_0",
+      "raw": "nosebleeds",
+      "written": "Nosebleed",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation10_3",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation11_0",
+      "raw": "colds",
+      "written": "Common Cold",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation12_0",
+      "raw": "migraines",
+      "written": "Migraine",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    }
+  ],
+  "dose_unit_items": {
+    "total": 0,
+    "outcomes": {}
+  },
+  "dev_selection_rawspan_sha256": "a2bb2d14c06353603ade909438a9ac8f60ab33ccef6cba2a56b10e8df68e96ad",
+  "raw_span_and_baselines": {
+    "raw_span_full": {
+      "config": {
+        "sim": 1.0,
+        "conf": 0.75,
+        "margin": 0.03,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": 0.9,
+        "raw_margin": 0.05
+      },
+      "counts": {
+        "gated": 530.0,
+        "ac": 10.0,
+        "correct": 6.0,
+        "wrong": 4.0,
+        "review": 201.0,
+        "ignored": 319.0,
+        "fixed_correctable": 6.0,
+        "reviewed_correctable": 38.0,
+        "correctable": 174.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.018867924528301886,
+        "wrong_ac_rate": 0.007547169811320755,
+        "wrong_ac_share": 0.4,
+        "precision": 0.6,
+        "review_rate": 0.37924528301886795,
+        "ignored_rate": 0.6018867924528302,
+        "recall_correctable": 0.034482758620689655,
+        "correctable_left_silent": 0.7471264367816092
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.0076045627376425855,
+          0.03156009192916046
+        ],
+        "wrong_ac_rate": [
+          0.0017886700322767525,
+          0.014876571709989685
+        ],
+        "wrong_ac_share": [
+          0.1,
+          0.7783333333333303
+        ],
+        "precision": [
+          0.22166666666666668,
+          0.9
+        ],
+        "review_rate": [
+          0.33699436763952895,
+          0.4241929981267135
+        ],
+        "ignored_rate": [
+          0.5555555555555556,
+          0.6467408649398705
+        ],
+        "recall_correctable": [
+          0.006577872377020983,
+          0.06767015194235589
+        ],
+        "correctable_left_silent": [
+          0.6740301465289456,
+          0.8161104472516216
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.12155225811982712,
+        0.7376219233930548
+      ]
+    },
+    "raw_span_only": {
+      "config": {
+        "sim": 0.0,
+        "conf": -1.0,
+        "margin": -1.0,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": 0.9,
+        "raw_margin": 0.2
+      },
+      "counts": {
+        "gated": 530.0,
+        "ac": 10.0,
+        "correct": 6.0,
+        "wrong": 4.0,
+        "review": 520.0,
+        "ignored": 0.0,
+        "fixed_correctable": 6.0,
+        "reviewed_correctable": 62.0,
+        "correctable": 174.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.018867924528301886,
+        "wrong_ac_rate": 0.007547169811320755,
+        "wrong_ac_share": 0.4,
+        "precision": 0.6,
+        "review_rate": 0.9811320754716981,
+        "ignored_rate": 0.0,
+        "recall_correctable": 0.034482758620689655,
+        "correctable_left_silent": 0.6091954022988506
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.00746199300893303,
+          0.03183772903630939
+        ],
+        "wrong_ac_rate": [
+          0.0017667844522968198,
+          0.015873716977957256
+        ],
+        "wrong_ac_share": [
+          0.1,
+          0.7777777777777778
+        ],
+        "precision": [
+          0.2222222222222222,
+          0.9
+        ],
+        "review_rate": [
+          0.9681622709636907,
+          0.992538006991067
+        ],
+        "ignored_rate": [
+          0.0,
+          0.0
+        ],
+        "recall_correctable": [
+          0.006577872377020983,
+          0.06767015194235589
+        ],
+        "correctable_left_silent": [
+          0.5301204819277108,
+          0.684955655075518
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.12155225811982712,
+        0.7376219233930548
+      ]
+    },
+    "confidence_only": {
+      "config": {
+        "sim": 0.0,
+        "conf": 0.71,
+        "margin": -1.0,
+        "review": 0.8,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "counts": {
+        "gated": 530.0,
+        "ac": 372.0,
+        "correct": 19.0,
+        "wrong": 353.0,
+        "review": 158.0,
+        "ignored": 0.0,
+        "fixed_correctable": 19.0,
+        "reviewed_correctable": 41.0,
+        "correctable": 174.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.7018867924528301,
+        "wrong_ac_rate": 0.6660377358490566,
+        "wrong_ac_share": 0.9489247311827957,
+        "precision": 0.051075268817204304,
+        "review_rate": 0.2981132075471698,
+        "ignored_rate": 0.0,
+        "recall_correctable": 0.10919540229885058,
+        "correctable_left_silent": 0.6551724137931034
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.6519107142857143,
+          0.7494954398352457
+        ],
+        "wrong_ac_rate": [
+          0.6129402700843304,
+          0.7189295463661393
+        ],
+        "wrong_ac_share": [
+          0.9237786186615272,
+          0.9714322628276116
+        ],
+        "precision": [
+          0.028567737172388336,
+          0.07622138133847277
+        ],
+        "review_rate": [
+          0.25050456016475436,
+          0.34808928571428566
+        ],
+        "ignored_rate": [
+          0.0,
+          0.0
+        ],
+        "recall_correctable": [
+          0.06521739130434782,
+          0.15469613259668508
+        ],
+        "correctable_left_silent": [
+          0.5780346820809248,
+          0.7278599912197262
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.9213865444149141,
+        0.9689728344630972
+      ]
+    },
+    "edit_distance": {
+      "config": {
+        "sim": 0.92,
+        "conf": -1.0,
+        "margin": 0.05,
+        "review": 2.0,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "counts": {
+        "gated": 530.0,
+        "ac": 3.0,
+        "correct": 1.0,
+        "wrong": 2.0,
+        "review": 0.0,
+        "ignored": 527.0,
+        "fixed_correctable": 1.0,
+        "reviewed_correctable": 0.0,
+        "correctable": 174.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.005660377358490566,
+        "wrong_ac_rate": 0.0037735849056603774,
+        "wrong_ac_share": 0.6666666666666666,
+        "precision": 0.3333333333333333,
+        "review_rate": 0.0,
+        "ignored_rate": 0.9943396226415094,
+        "recall_correctable": 0.005747126436781609,
+        "correctable_left_silent": 0.9942528735632183
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.0,
+          0.012915526784578189
+        ],
+        "wrong_ac_rate": [
+          0.0,
+          0.01020408163265306
+        ],
+        "wrong_ac_share": [
+          0.0,
+          1.0
+        ],
+        "precision": [
+          0.0,
+          1.0
+        ],
+        "review_rate": [
+          0.0,
+          0.0
+        ],
+        "ignored_rate": [
+          0.9870844732154218,
+          1.0
+        ],
+        "recall_correctable": [
+          0.0,
+          0.01852139406487231
+        ],
+        "correctable_left_silent": [
+          0.9814786059351277,
+          1.0
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.09429932405024627,
+        0.9915962413403874
+      ]
+    },
+    "llm_direct": {
+      "config": {
+        "sim": 0.0,
+        "conf": -1.0,
+        "margin": -1.0,
+        "review": 2.0,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "counts": {
+        "gated": 530.0,
+        "ac": 258.0,
+        "correct": 33.0,
+        "wrong": 225.0,
+        "review": 0.0,
+        "ignored": 272.0,
+        "fixed_correctable": 33.0,
+        "reviewed_correctable": 0.0,
+        "correctable": 174.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.4867924528301887,
+        "wrong_ac_rate": 0.42452830188679247,
+        "wrong_ac_share": 0.872093023255814,
+        "precision": 0.12790697674418605,
+        "review_rate": 0.0,
+        "ignored_rate": 0.5132075471698113,
+        "recall_correctable": 0.1896551724137931,
+        "correctable_left_silent": 0.8103448275862069
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.4313253856134882,
+          0.5413385826771654
+        ],
+        "wrong_ac_rate": [
+          0.3701832269733124,
+          0.47754226859283033
+        ],
+        "wrong_ac_share": [
+          0.8237880948942009,
+          0.916058394160584
+        ],
+        "precision": [
+          0.08394160583941605,
+          0.1762119051057991
+        ],
+        "review_rate": [
+          0.0,
+          0.0
+        ],
+        "ignored_rate": [
+          0.45866141732283466,
+          0.5686746143865118
+        ],
+        "recall_correctable": [
+          0.12819767441860463,
+          0.25280898876404495
+        ],
+        "correctable_left_silent": [
+          0.747191011235955,
+          0.8718023255813954
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.825083260014259,
+        0.910293728391161
+      ],
+      "identity_protected": {
+        "identity_protected": 429,
+        "llm_would_change": 67,
+        "of_which_acceptable": 0
+      }
+    },
+    "phonetic": {
+      "config": {
+        "sim": 0.5,
+        "conf": -1.0,
+        "margin": 0.3,
+        "review": 2.0,
+        "use_alias_replacement": true,
+        "margin_over_distinct_outputs": true,
+        "raw_sim": -1.0,
+        "raw_margin": -1.0
+      },
+      "counts": {
+        "gated": 530.0,
+        "ac": 16.0,
+        "correct": 6.0,
+        "wrong": 10.0,
+        "review": 514.0,
+        "ignored": 0.0,
+        "fixed_correctable": 6.0,
+        "reviewed_correctable": 62.0,
+        "correctable": 174.0
+      },
+      "rates": {
+        "auto_correct_rate": 0.03018867924528302,
+        "wrong_ac_rate": 0.018867924528301886,
+        "wrong_ac_share": 0.625,
+        "precision": 0.375,
+        "review_rate": 0.969811320754717,
+        "ignored_rate": 0.0,
+        "recall_correctable": 0.034482758620689655,
+        "correctable_left_silent": 0.6091954022988506
+      },
+      "ci95": {
+        "auto_correct_rate": [
+          0.01714204236827811,
+          0.04457454396126913
+        ],
+        "wrong_ac_rate": [
+          0.007873629008554678,
+          0.03130605285592497
+        ],
+        "wrong_ac_share": [
+          0.35703781512605043,
+          0.8666666666666667
+        ],
+        "precision": [
+          0.13333333333333333,
+          0.6429621848739491
+        ],
+        "review_rate": [
+          0.9554254560387309,
+          0.9828579576317219
+        ],
+        "ignored_rate": [
+          0.0,
+          0.0
+        ],
+        "recall_correctable": [
+          0.011363636363636364,
+          0.06371009796252831
+        ],
+        "correctable_left_silent": [
+          0.5301204819277108,
+          0.684955655075518
+        ]
+      },
+      "wrong_ac_share_clopper_pearson95": [
+        0.3543460943020783,
+        0.8480163249188779
+      ]
+    }
+  },
+  "wrong_auto_corrections_raw_span_full": [
+    {
+      "case_id": "primock_day1_consultation07_1",
+      "raw": "joint pains",
+      "written": "Joint Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day2_consultation06_2",
+      "raw": "panic attacks",
+      "written": "Panic Attack",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation06_0",
+      "raw": "abdominal pains",
+      "written": "Abdominal Pain",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    },
+    {
+      "case_id": "primock_day5_consultation10_0",
+      "raw": "nosebleeds",
+      "written": "Nosebleed",
+      "label_type": "(not a labeled item)",
+      "gold": null
+    }
+  ],
+  "dev_selection_phonetic_sha256": "6db5d9d95eb1dbfe2efffaa59ba7e7808b65021caf80c6328a26a39ca37266d8",
+  "medications_only": {
+    "legacy": {
+      "candidates": 34,
+      "ac": 11,
+      "wrong": 3,
+      "correctable": 45,
+      "fixed": 8
+    },
+    "chosen": {
+      "candidates": 34,
+      "ac": 5,
+      "wrong": 0,
+      "correctable": 45,
+      "fixed": 5
+    },
+    "raw_span_full": {
+      "candidates": 34,
+      "ac": 3,
+      "wrong": 0,
+      "correctable": 45,
+      "fixed": 3
+    },
+    "raw_span_only": {
+      "candidates": 34,
+      "ac": 3,
+      "wrong": 0,
+      "correctable": 45,
+      "fixed": 3
+    },
+    "confidence_only": {
+      "candidates": 34,
+      "ac": 12,
+      "wrong": 2,
+      "correctable": 45,
+      "fixed": 10
+    },
+    "edit_distance": {
+      "candidates": 34,
+      "ac": 0,
+      "wrong": 0,
+      "correctable": 45,
+      "fixed": 0
+    },
+    "llm_direct": {
+      "candidates": 34,
+      "ac": 28,
+      "wrong": 9,
+      "correctable": 45,
+      "fixed": 19
+    },
+    "phonetic": {
+      "candidates": 34,
+      "ac": 3,
+      "wrong": 0,
+      "correctable": 45,
+      "fixed": 3
+    }
+  }
+}

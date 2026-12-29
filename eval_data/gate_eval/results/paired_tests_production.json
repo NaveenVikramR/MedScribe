@@ -307,6 +307,195 @@
           }
         }
       }
+    },
+    "primock": {
+      "n_candidates": 530,
+      "n_cases": 125,
+      "comparisons": {
+        "chosen": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 49,
+            "only_raw_span_full": 0,
+            "only_comparator": 45,
+            "mcnemar_p": 5.684341886080802e-14,
+            "diff": -45,
+            "diff_boot95": [
+              -59.0,
+              -32.975000000000136
+            ]
+          },
+          "correct": {
+            "raw_span_full": 6,
+            "comparator": 14,
+            "only_raw_span_full": 1,
+            "only_comparator": 9,
+            "mcnemar_p": 0.021484375,
+            "diff": -8,
+            "diff_boot95": [
+              -14.0,
+              -2.0
+            ]
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.4,
+            "comparator": 0.7777777777777778,
+            "diff_boot95": [
+              -0.6666666666666666,
+              -0.04042854969133124
+            ],
+            "diff": -0.37777777777777777
+          }
+        },
+        "legacy": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 76,
+            "only_raw_span_full": 0,
+            "only_comparator": 72,
+            "mcnemar_p": 4.235164736271502e-22,
+            "diff": -72,
+            "diff_boot95": [
+              -92.025,
+              -54.0
+            ],
+            "mcnemar_p_holm": 1.2705494208814505e-21
+          },
+          "correct": {
+            "raw_span_full": 6,
+            "comparator": 17,
+            "only_raw_span_full": 1,
+            "only_comparator": 12,
+            "mcnemar_p": 0.00341796875,
+            "diff": -11,
+            "diff_boot95": [
+              -19.0,
+              -4.0
+            ],
+            "mcnemar_p_holm": 0.01025390625
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.4,
+            "comparator": 0.8172043010752689,
+            "diff_boot95": [
+              -0.7042484587564514,
+              -0.06493205868205872
+            ],
+            "diff": -0.41720430107526885
+          }
+        },
+        "llm_direct": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 225,
+            "only_raw_span_full": 0,
+            "only_comparator": 221,
+            "mcnemar_p": 5.934729841099874e-67,
+            "diff": -221,
+            "diff_boot95": [
+              -261.0,
+              -182.0
+            ],
+            "mcnemar_p_holm": 2.3738919364399497e-66
+          },
+          "correct": {
+            "raw_span_full": 6,
+            "comparator": 33,
+            "only_raw_span_full": 0,
+            "only_comparator": 27,
+            "mcnemar_p": 1.4901161193847656e-08,
+            "diff": -27,
+            "diff_boot95": [
+              -38.025,
+              -16.0
+            ],
+            "mcnemar_p_holm": 5.960464477539063e-08
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.4,
+            "comparator": 0.872093023255814,
+            "diff_boot95": [
+              -0.7630855506127245,
+              -0.10273398599037897
+            ],
+            "diff": -0.4720930232558139
+          }
+        },
+        "edit_distance": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 2,
+            "only_raw_span_full": 3,
+            "only_comparator": 1,
+            "mcnemar_p": 0.625,
+            "diff": 2,
+            "diff_boot95": [
+              -2.0,
+              6.0
+            ],
+            "mcnemar_p_holm": 0.625
+          },
+          "correct": {
+            "raw_span_full": 6,
+            "comparator": 1,
+            "only_raw_span_full": 5,
+            "only_comparator": 0,
+            "mcnemar_p": 0.0625,
+            "diff": 5,
+            "diff_boot95": [
+              1.0,
+              11.0
+            ],
+            "mcnemar_p_holm": 0.125
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.4,
+            "comparator": 0.6666666666666666,
+            "diff_boot95": [
+              -0.7860714285714285,
+              0.5
+            ],
+            "diff": -0.2666666666666666
+          }
+        },
+        "phonetic": {
+          "wrong": {
+            "raw_span_full": 4,
+            "comparator": 10,
+            "only_raw_span_full": 4,
+            "only_comparator": 10,
+            "mcnemar_p": 0.1795654296875,
+            "diff": -6,
+            "diff_boot95": [
+              -14.0,
+              1.0
+            ],
+            "mcnemar_p_holm": 0.359130859375
+          },
+          "correct": {
+            "raw_span_full": 6,
+            "comparator": 6,
+            "only_raw_span_full": 5,
+            "only_comparator": 5,
+            "mcnemar_p": 1.0,
+            "diff": 0,
+            "diff_boot95": [
+              -6.0,
+              7.0
+            ],
+            "mcnemar_p_holm": 1.0
+          },
+          "wrong_ac_share": {
+            "raw_span_full": 0.4,
+            "comparator": 0.625,
+            "diff_boot95": [
+              -0.6108660130718954,
+              0.22062908496732003
+            ],
+            "diff": -0.22499999999999998
+          }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check the transcript, not the guess: gating LLM auto-correction of medical terms</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  html { font-family: "Bitstream Charter", "Liberation Serif", serif; font-size: 10pt; line-height: 1.38; color: #191919; }
+  body { margin: 0; }
+  h1 { font-family: Inter, sans-serif; font-size: 17pt; line-height: 1.2; margin: 0 0 8pt; font-weight: 700; letter-spacing: -0.01em; }
+  .authors { font-size: 10.5pt; margin-bottom: 2pt; }
+  .meta { font-size: 8.5pt; color: #555; margin-bottom: 14pt; }
+  .abstract { border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; padding: 8pt 0; margin-bottom: 12pt; font-size: 9.4pt; }
+  .abstract b.lbl { font-family: Inter, sans-serif; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; }
+  h2 { font-family: Inter, sans-serif; font-size: 11.5pt; margin: 14pt 0 5pt; font-weight: 700; break-after: avoid; }
+  h3 { font-family: Inter, sans-serif; font-size: 10pt; margin: 10pt 0 3pt; font-weight: 600; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  ul { margin: 0 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
+  code { font-family: "JetBrains Mono", monospace; font-size: 8.3pt; background: #f3f3f3; padding: 0 2px; border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 4pt 0 3pt; break-inside: avoid; font-variant-numeric: tabular-nums; }
+  th, td { padding: 2.4pt 5pt; text-align: right; border-bottom: 1px solid #e3e3e3; }
+  th { font-family: Inter, sans-serif; font-weight: 600; font-size: 7.8pt; border-bottom: 1.2px solid #191919; vertical-align: bottom; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.hl td { font-weight: bold; background: #f4f8fd; }
+  table.l td, table.l th { text-align: left; }
+  .cap { font-size: 8.4pt; color: #333; margin: 0 0 10pt; text-align: left; }
+  .cap b { font-family: Inter, sans-serif; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; } figure img { width: 100%; }
+  .box { border-left: 3px solid #257de0; padding: 3pt 0 3pt 9pt; margin: 6pt 0 8pt; background: #f7f9fc; }
+  .refs p { text-align: left; font-size: 8.6pt; padding-left: 14pt; text-indent: -14pt; margin-bottom: 3pt; }
+  .small { font-size: 8.6pt; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Check the transcript, not the guess: a raw-span gate for safer LLM auto-correction of medical terms in transcripts</h1>
+<div class="authors">Naveen Vikram R</div>
+<div class="meta">Preprint draft, December 2026. Code, data, frozen configurations and every result file: github.com/NaveenVikramR/MedScribe (MIT licence). All numbers are copied from generated result files and checked by script.</div>
+
+<div class="abstract">
+<b class="lbl">Abstract.</b>
+Clinical scribe systems often pass ASR or OCR output through an LLM that proposes corrected drug and condition names, and a retriever that confirms each proposal against a dictionary. The edit is applied automatically when similarity and model confidence clear thresholds. We show that this design has a structural blind spot: the gate scores the LLM's <i>guess</i>, and the retriever searches on that guess, so a confident wrong guess is confirmed at similarity 1.0 without the transcript ever being consulted. We propose a <b>raw-span gate</b> that additionally requires the characters actually present in the transcript to support the edit, with a margin over the nearest dictionary entry that would write something else. All thresholds were selected on a development split by a rule written down in advance, then evaluated once on a sealed test split under a run ledger.
+On the sealed synthetic TEST split (120 cases, 393 gated decisions; production stack: <code>gpt-oss-120b</code>, MiniLM, pgvector), the raw-span gate made 4 wrong auto-corrections out of 102, against 19 out of 137 for confidence-tuned thresholds (exact McNemar p = 0.0007). The cost is recall: 98 vs 118 correct edits (p = 0.0169). The pre-registered 3% target was not met: the exact 95% upper bound is 9.7%.
+On real ASR/OCR errors (100 cases), the gate made 2 wrong out of 38, against 12 out of 71. On 125 cases of real recorded doctor–patient speech (PriMock57), confidence-tuned thresholds made 49 wrong edits out of 63, mostly rewriting correct words into more specific diagnoses (<i>pain</i> → Chest Pain). The raw-span gate made 4 wrong out of 10 (p &lt; 0.0001), all plural → singular, but fixed only 6 of 174 correctable terms.
+Letting the LLM correct directly, or gating on its self-reported confidence, is unsafe on every set. A plain edit-distance corrector is safest per edit but fixes the least. We conclude that transcript-grounded gating is necessary but not sufficient, and that on natural conversation the dominant risk is harm to correct text, not missed corrections.
+</div>
+
+<h2>1. Introduction</h2>
+<p>Ambient and dictation scribes turn speech, and sometimes scanned medication lists, into clinical notes. Recognition errors on drug names are common and consequential: Whisper hears “Atorvastatin” as <i>a torvostat and</i>, “Lisinopril” as <i>list in April</i>. A popular remedy is retrieval-augmented correction: an LLM extracts suspicious medical spans and proposes the intended term, a retriever over a terminology confirms the proposal, and the system auto-corrects when the scores are high enough, sending the rest to human review.</p>
+<p>The safety of such a system rests on its gate. An auto-correction that writes the wrong drug is worse than no correction, because it removes the very error signal a reviewer would have seen. This paper asks a narrow, practical question: <b>which gate keeps wrong auto-corrections rare, and what does it cost in corrections not made?</b></p>
+<p>Our contributions are:</p>
+<ul>
+<li><b>A failure analysis</b> of the common similarity + confidence + margin gate. Because the retriever is queried with the LLM's proposal, retrieval similarity measures agreement between the proposal and the dictionary, not between the transcript and the dictionary. A confident wrong guess (<i>torvostat</i> → rosuvastatin) is confirmed at similarity 1.000 (§6.6).</li>
+<li><b>A raw-span gate</b> that grounds each edit in the transcript's own characters, with an abbreviation path, and routes rejections to review rather than silence (§3.2).</li>
+<li><b>A pre-registered evaluation</b>: a DEV/TEST split hash-locked before tuning, selection rules written before data existed, a single sealed TEST run enforced by a ledger, and baselines including LLM-direct correction, confidence-only gating, edit distance and phonetic retrieval (§4).</li>
+<li><b>Evidence beyond synthetic data</b>: errors produced by real ASR and OCR engines, and 2.1 hours of real recorded consultation speech from PriMock57 (§5.3–5.4). On natural conversation, the main hazard turns out to be <i>specificity drift</i>: correct words rewritten into more specific diagnoses.</li>
+</ul>
+<p>Figure 1 summarises the main result across the three evaluation sets.</p>
+
+<figure>
+<img src="fig_gates.png" alt="Correct and wrong auto-corrections per gate on three evaluation sets">
+</figure>
+<p class="cap"><b>Figure 1.</b> Correct (blue) and wrong (orange) auto-corrections per gate on the production backend, on the three evaluation sets. Labels give wrong / total. The raw-span gate has the fewest wrong edits among gates that make a useful number of corrections on every set; on PriMock57 every LLM-trusting gate is dominated by wrong edits.</p>
+
+<h2>2. Related work</h2>
+<p><b>Selective prediction.</b> Deciding when a model may act and when to abstain is studied as selective classification, where risk is traded against coverage (Geifman &amp; El-Yaniv, 2017). Our gates are selective correctors, and we report the same two quantities: the wrong share of auto-corrections (risk) and the auto-correct and review rates (coverage). Conformal risk control (Angelopoulos et al., 2024) gives distribution-free guarantees for such thresholds; we use a simpler bootstrap rule and report exact intervals, and leave conformal calibration to future work.</p>
+<p><b>Retrieval-augmented correction.</b> Retrieval augmentation (Lewis et al., 2020) is widely used to ground LLM outputs in a knowledge source. Our analysis concerns a specific weakness: when the retrieval query is the model's own output, retrieval confirms rather than checks it.</p>
+<p><b>ASR post-correction and phonetic matching.</b> Post-correction of ASR output with language models and phonetic similarity is long-standing. Double Metaphone (Philips, 2000) is a standard phonetic key; we use it as a baseline. For abbreviations we use the Schwartz &amp; Hearst (2003) matching rule.</p>
+<p><b>Clinical speech data.</b> PriMock57 (Papadopoulos Korfiatis et al., 2022) provides 57 mock primary-care consultations with separate doctor and patient audio and manual transcripts, under CC BY 4.0. We use Whisper (Radford et al., 2023) through faster-whisper for transcription.</p>
+
+<h2>3. Method</h2>
+<h3>3.1 Pipeline and the baseline gate</h3>
+<p>A transcript is passed to an LLM extractor, which returns candidate spans with a proposed term and a self-reported confidence. Each proposal is embedded (MiniLM) and matched against a terminology in pgvector: 6996 drug and condition records plus 335 aliases. Identity-protected candidates, whose span already equals a dictionary term, are never edited. For the remaining <i>gated decisions</i>, the baseline gate auto-corrects when retrieval similarity ≥ <i>s</i>, LLM confidence ≥ <i>c</i> and the margin over the runner-up ≥ <i>m</i>; candidates between a review threshold and the auto-correct thresholds go to review; the rest are ignored. All gates except the legacy row use two logic fixes to the original engine: never write a combination product's name when a single ingredient matched, and compute the margin only against entries that would write different text.</p>
+
+<h3>3.2 The raw-span gate</h3>
+<p>The raw-span gate adds a test that uses only the transcript's characters. For the raw span <i>r</i> and the text <i>w</i> to be written, it requires:</p>
+<ul>
+<li><b>raw similarity</b>: the normalised character similarity sim(<i>r</i>, <i>w</i>) ≥ τ<sub>raw</sub>;</li>
+<li><b>raw margin</b>: sim(<i>r</i>, <i>w</i>) − max sim(<i>r</i>, <i>w′</i>) ≥ μ<sub>raw</sub>, over dictionary entries <i>w′</i> that would write something other than <i>w</i>;</li>
+<li>for short forms, a Schwartz &amp; Hearst abbreviation match in place of the similarity test.</li>
+</ul>
+<p>A candidate that fails goes to review; it is never silently dropped. In the full variant (<code>raw_span_full</code>) the raw-span test is combined with re-selected similarity, confidence and margin thresholds; <code>raw_span_only</code> uses the raw-span test alone. The frozen configuration is similarity 1.00, confidence 0.75, margin 0.03, τ<sub>raw</sub> = 0.90, μ<sub>raw</sub> = 0.05.</p>
+
+<h3>3.3 Baselines</h3>
+<ul>
+<li><b>No gate</b>: apply every retrieved match.</li>
+<li><b>LLM corrects directly</b>: apply the LLM's proposal whenever it differs from the span.</li>
+<li><b>LLM confidence only</b>: apply when self-reported confidence clears a DEV-selected threshold.</li>
+<li><b>Legacy thresholds</b> (0.90 / 0.70 / 0.05) and <b>retuned thresholds</b> (0.92 / 0.85 / 0.00, selected on DEV).</li>
+<li><b>Edit-distance corrector</b>: no LLM; nearest dictionary term by normalised edit distance over the raw span, with similarity and margin thresholds (0.92, 0.05).</li>
+<li><b>Phonetic baseline</b>: no LLM; Double Metaphone keys of the raw span matched to dictionary keys by normalised edit distance (0.50, margin 0.30).</li>
+</ul>
+
+<h2>4. Evaluation protocol</h2>
+<h3>4.1 Data</h3>
+<ul>
+<li><b>Synthetic corpus.</b> 240 cases generated from templates written for this project (medication-history dialogue, dictation, scanned medication lists), with phonetic and observed ASR errors, OCR confusions, word splits, look-alike drug substitutions, abbreviations, and dose/unit errors. The corpus was split once into 120 DEV and 120 TEST cases, hash-locked before tuning. A separate 1000-case confirmation set was pre-registered for the offline backend.</li>
+<li><b>Real ASR/OCR noise.</b> 100 new cases whose clean scripts were spoken by espeak-ng and transcribed by faster-whisper <code>small.en</code> (82 cases), or rendered as degraded images and read by Tesseract 5 (18 cases). Labels come from automatically aligning engine output to the clean script, so no noise model written for this project is involved: 525 items, 152 correctable.</li>
+<li><b>PriMock57.</b> All utterances whose manual transcript contains a dictionary term (≥ 4 characters, whole word) were transcribed with faster-whisper <code>small.en</code> (beam 5, temperature 0): 1041 utterances, about 2.1 hours. Utterances were grouped per consultation, in time order, into 125 cases of at most 1200 characters, with 1281 aligned items: 1096 already correct, 174 correctable, 11 look-alike substitutions. Transcripts and labels were committed before any system ran.</li>
+</ul>
+
+<h3>4.2 Scoring</h3>
+<p>The unit is a gated decision. An auto-correction is <b>correct</b> only if its span is exactly the labelled span and the written text is one of that item's accepted outputs; every other auto-correction is <b>wrong</b>, including edits of spans that are not labelled items. The primary risk measure is the <b>wrong-AC share</b> (wrong / all auto-corrections), reported with exact Clopper–Pearson 95% intervals. We also report the review rate, recall on correctable items, and the share of correctable items left silent (neither fixed nor flagged).</p>
+
+<h3>4.3 Pre-registration and the run ledger</h3>
+<p>Thresholds were selected on DEV with a rule written before the corpus existed: <i>maximise the DEV auto-correct rate subject to the upper 95% bootstrap bound of the wrong-AC share ≤ 3%; ties go to stricter thresholds; if no point qualifies, take the lowest upper bound</i>. One amendment was made before TEST: configurations with zero auto-corrections are excluded. The raw-span plan, the real-noise addendum and the phonetic/PriMock57 plan were each committed before their selection or scoring. A ledger records every sealed run with hashes of the frozen selections, and refuses a second run. Post-hoc analyses are labelled as such.</p>
+
+<h3>4.4 Statistics</h3>
+<p>Case-level bootstrap intervals use 2000 resamples (seed 0). Because all gates judge the same candidates, gate comparisons are paired: an exact McNemar test on discordant candidates, plus a case-level paired bootstrap of the difference. The primary comparison is raw_span_full vs retuned thresholds; secondary comparisons are Holm-adjusted within each endpoint and split. The paired tests on TEST and real noise were added post hoc; on PriMock57 they were pre-registered.</p>
+
+<h2>5. Results</h2>
+
+
+<h3>5.1 Sealed TEST split (pre-registered, run once)</h3>
+<table>
+<tr><th>gate (frozen on DEV)</th><th>auto-corr.</th><th>wrong</th><th>wrong-AC share [exact 95%]</th><th>review rate</th><th>recall</th><th>correctable left silent</th></tr>
+<tr><td>no gate</td><td>393</td><td>184</td><td>46.8% [41.8, 51.9]</td><td>0.0%</td><td>90.3%</td><td>n/a</td></tr>
+<tr><td>LLM confidence only (0.71)</td><td>299</td><td>132</td><td>44.1% [38.4, 50.0]</td><td>23.9%</td><td>68.9%</td><td>2.0%</td></tr>
+<tr><td>LLM corrects directly</td><td>304</td><td>98</td><td>32.2% [27.0, 37.8]</td><td>0.0%</td><td>88.8%</td><td>11.2%</td></tr>
+<tr><td>legacy thresholds</td><td>225</td><td>44</td><td>19.6% [14.6, 25.3]</td><td>14.2%</td><td>77.6%</td><td>8.2%</td></tr>
+<tr><td>retuned thresholds</td><td>137</td><td>19</td><td>13.9% [8.6, 20.8]</td><td>36.6%</td><td>45.9%</td><td>7.7%</td></tr>
+<tr><td>raw_span_only</td><td>101</td><td>9</td><td>8.9% [4.2, 16.2]</td><td>74.3%</td><td>32.7%</td><td>1.0%</td></tr>
+<tr class="hl"><td>raw_span_full</td><td>102</td><td>4</td><td>3.9% [1.1, 9.7]</td><td>45.5%</td><td>35.7%</td><td>7.7%</td></tr>
+<tr><td>edit-distance corrector</td><td>46</td><td>0</td><td>0.0% [0.0, 7.7]</td><td>0.0%</td><td>23.5%</td><td>76.5%</td></tr>
+</table>
+<p class="cap"><b>Table 1.</b> Production backend on the sealed TEST split: 120 cases, 704 labelled items, 393 gated decisions.</p>
+<p>The raw-span gate removed 15 of the 19 wrong edits made by the retuned thresholds. These included every brand → generic rewrite of a correctly spoken brand (<i>Xanax</i> → Alprazolam, <i>Zoloft</i> → Sertraline Hcl), a wrong-drug edit (<i>Predniso1one</i> → Prednisone) and 9 of 13 edits of deliberately ambiguous blends. The candidates it rejects go to review: the share of correctable terms left silent is 7.7% for both.</p>
+<p><b>The 3% target is not met.</b> All 4 remaining errors are one span, <i>quetapine</i> → Quetiapine, which the corpus labels an ambiguous blend of Quetiapine and Olanzapine, so any edit is scored as wrong. By characters it is one deletion from Quetiapine. Whether that label is right is the subject of a pending independent label review. The frozen labels remain primary. DEV was optimistic: the same configuration made 0 wrong out of 105 there.</p>
+
+<h3>5.2 Paired tests</h3>
+<table>
+<tr><th>raw_span_full vs</th><th>wrong edits</th><th>McNemar p (Holm)</th><th>correct edits</th><th>McNemar p (Holm)</th></tr>
+<tr><td>retuned thresholds (primary)</td><td>4 vs 19</td><td>0.0007</td><td>98 vs 118</td><td>0.0169</td></tr>
+<tr><td>legacy thresholds</td><td>4 vs 44</td><td>&lt; 0.0001</td><td>98 vs 181</td><td>&lt; 0.0001</td></tr>
+<tr><td>LLM corrects directly</td><td>4 vs 98</td><td>&lt; 0.0001</td><td>98 vs 206</td><td>&lt; 0.0001</td></tr>
+<tr><td>edit-distance corrector</td><td>4 vs 0</td><td>0.1250</td><td>98 vs 46</td><td>&lt; 0.0001</td></tr>
+</table>
+<p class="cap"><b>Table 2.</b> Paired comparisons on the 393 TEST candidates (post hoc). Primary difference in wrong edits: −15, paired bootstrap 95% [−25, −6]; in wrong-AC share: −9.9 points [−16.5, −3.7].</p>
+<p>The raw-span gate trades a significant number of correct edits for a significant cut in wrong ones. It is not distinguishable from the edit-distance corrector on wrong edits, while making 52 more correct ones.</p>
+
+<h3>5.3 Errors from real ASR and OCR engines</h3>
+<table>
+<tr><th>production gate</th><th>auto-corr.</th><th>wrong</th><th>wrong-AC share [exact 95%]</th><th>review rate</th><th>recall</th><th>correctable left silent</th></tr>
+<tr><td>LLM confidence only</td><td>159</td><td>87</td><td>54.7% [46.6, 62.6]</td><td>41.1%</td><td>34.2%</td><td>21.1%</td></tr>
+<tr><td>LLM corrects directly</td><td>164</td><td>78</td><td>47.6% [39.7, 55.5]</td><td>0.0%</td><td>45.4%</td><td>54.6%</td></tr>
+<tr><td>legacy thresholds</td><td>108</td><td>34</td><td>31.5% [22.9, 41.1]</td><td>15.2%</td><td>38.8%</td><td>50.7%</td></tr>
+<tr><td>retuned thresholds</td><td>71</td><td>12</td><td>16.9% [9.0, 27.7]</td><td>28.9%</td><td>27.0%</td><td>40.8%</td></tr>
+<tr class="hl"><td>raw_span_full</td><td>38</td><td>2</td><td>5.3% [0.6, 17.7]</td><td>41.1%</td><td>13.8%</td><td>38.2%</td></tr>
+<tr><td>edit-distance corrector</td><td>8</td><td>0</td><td>0.0% [0.0, 36.9]</td><td>0.0%</td><td>4.6%</td><td>95.4%</td></tr>
+</table>
+<p class="cap"><b>Table 3.</b> 100 cases with errors produced by Whisper and Tesseract (525 items, 152 correctable). Paired vs retuned thresholds: wrong 2 vs 12 (p = 0.0063), correct 36 vs 59 (p = 0.0001).</p>
+<p>Recall drops sharply for every system on real errors, which mangle words more heavily than the synthetic generator (<i>boolock setting</i> for Duloxetine). The ordering holds. The raw-span gate's two errors are instructive. In <i>italopram</i> → Citalopram, Whisper had dropped the first syllables of Escitalopram, and the remaining text really is closer to Citalopram. In <i>MG</i> → Myasthenia Gravis, the abbreviation path accepted the unit “mg”.</p>
+
+<h3>5.4 Real recorded consultations (PriMock57)</h3>
+<table>
+<tr><th>production gate</th><th>auto-corr.</th><th>wrong</th><th>wrong-AC share [exact 95%]</th><th>review rate</th><th>recall</th></tr>
+<tr><td>no gate</td><td>530</td><td>496</td><td>93.6% [91.2, 95.5]</td><td>0.0%</td><td>19.5%</td></tr>
+<tr><td>LLM confidence only</td><td>372</td><td>353</td><td>94.9% [92.1, 96.9]</td><td>29.8%</td><td>10.9%</td></tr>
+<tr><td>LLM corrects directly</td><td>258</td><td>225</td><td>87.2% [82.5, 91.0]</td><td>0.0%</td><td>19.0%</td></tr>
+<tr><td>legacy thresholds</td><td>93</td><td>76</td><td>81.7% [72.4, 89.0]</td><td>22.3%</td><td>9.8%</td></tr>
+<tr><td>retuned thresholds</td><td>63</td><td>49</td><td>77.8% [65.5, 87.3]</td><td>27.9%</td><td>8.0%</td></tr>
+<tr><td>phonetic baseline</td><td>16</td><td>10</td><td>62.5% [35.4, 84.8]</td><td>97.0%</td><td>3.4%</td></tr>
+<tr><td>edit-distance corrector</td><td>3</td><td>2</td><td>66.7% [9.4, 99.2]</td><td>0.0%</td><td>0.6%</td></tr>
+<tr class="hl"><td>raw_span_full</td><td>10</td><td>4</td><td>40.0% [12.2, 73.8]</td><td>37.9%</td><td>3.4%</td></tr>
+</table>
+<p class="cap"><b>Table 4.</b> 125 cases of real doctor–patient speech, 530 gated decisions (pre-registered, run once). Paired vs retuned thresholds (primary): wrong 4 vs 49, difference −45 [−59, −33], p &lt; 0.0001; correct 6 vs 14, p = 0.0215. vs phonetic: 4 vs 10 wrong, Holm p = 0.3591.</p>
+<p>Natural conversation inverts the problem. Most medical words in a consultation are already correct, so any gate that trusts the LLM does more harm than good. Of the retuned gate's 49 wrong edits, 21 rewrite a labelled, correct term into a more specific diagnosis the speaker never said: <i>pain</i> → Chest Pain or Abdominal Pain, <i>blood pressure</i> → Hypertension, <i>diabetes</i> → Type 2 Diabetes. Most of the other 28 rewrite unlabelled correct words (<i>pregnant</i> → Pregnancy, <i>swelling</i> → Edema). We call this <b>specificity drift</b>: the retriever returns a close concept, and the confidence gate accepts it.</p>
+<p>The raw-span gate blocks all specificity drift and made no wrong edit on any labelled item. Its 4 errors are plural → singular rewrites of unlabelled words (<i>joint pains</i>, <i>panic attacks</i>, <i>abdominal pains</i>, <i>nosebleeds</i>), which do not change meaning but count as wrong under strict scoring. It also fixes almost nothing: 6 of 174 correctable items, with 38 sent to review. 105 correctable items are never extracted by the LLM, so no gate could fix them. On medications only, the raw-span gate auto-corrected 3 of 34 candidates, all correct; LLM-direct made 28, 9 of them wrong.</p>
+
+<h3>5.5 Extractor variance and a second LLM</h3>
+<table>
+<tr><th>DEV extraction</th><th>candidates</th><th>retuned thresholds</th><th>raw_span_full</th><th>edit distance</th><th>LLM direct</th></tr>
+<tr><td>gpt-oss-120b, original</td><td>646</td><td>141 / 11</td><td>105 / 0</td><td>53 / 0</td><td>310 / 100</td></tr>
+<tr><td>gpt-oss-120b, fresh run 1</td><td>643</td><td>145 / 14</td><td>107 / 2</td><td>53 / 0</td><td>312 / 101</td></tr>
+<tr><td>gpt-oss-120b, fresh run 2</td><td>649</td><td>151 / 16</td><td>105 / 1</td><td>53 / 0</td><td>312 / 101</td></tr>
+<tr><td>qwen3.8-27b</td><td>620</td><td><b>251 / 34</b></td><td><b>117 / 4</b></td><td>52 / 0</td><td>308 / 97</td></tr>
+</table>
+<p class="cap"><b>Table 5.</b> Auto-corrections / wrong on DEV with configurations frozen on the original extraction (in-sample for thresholds; read the spread).</p>
+<p>Re-extraction with the same model moves the counts by a few edits. The confidence-tuned thresholds do not transfer to another LLM: qwen reports higher confidences, so wrong edits roughly triple (34). The raw-span gate is far less sensitive to the extractor, because its decisive test does not use the model's confidence. All 4 of its qwen errors are ambiguous blends.</p>
+
+<h3>5.6 Phonetic baseline</h3>
+<p>No phonetic configuration met the 3% bound on DEV; the rule's fallback froze key similarity 0.50 and margin 0.30. Post hoc on TEST it made 37 auto-corrections with 8 wrong (21.6% [9.8, 38.2]); the raw-span gate made 98 vs 29 correct edits (p &lt; 0.0001), with 4 vs 8 wrong (p = 0.3877). On real noise it made 29 with 9 wrong; the raw-span gate was better on both counts (p = 0.0391 wrong, p = 0.0365 correct). Many dictionary terms share or nearly share a phonetic key (<i>quetapine</i> maps nearer to “Gut Pain” than to Quetiapine), so sound-alike matching alone is not a safe corrector.</p>
+
+<h3>5.7 Offline backend</h3>
+<p>A fully offline variant (rule extractor, character-trigram retriever) was evaluated first. On TEST it made 34 auto-corrections with 0 wrong; on the pre-registered 1000-case confirmation set it made 303 with 0 wrong, an exact upper bound of 1.2%. It is safe mainly because it does little: 76.5% of correctable terms are neither fixed nor flagged; on real ASR errors it fixed 2 of 152; and on PriMock57 its retuned thresholds made 11 auto-corrections, 10 of them wrong. Its thresholds do not transfer to the production stack.</p>
+
+<h3>5.8 Case study: “a torvostat and”</h3>
+<p>Two legacy TTS recordings of “Atorvastatin” are transcribed by Whisper as <i>a torvostat and</i>. The legacy run corrected this to Atorvastatin and scored it a success. With today's extractor, <i>torvostat</i> is guessed as <b>rosuvastatin</b>; retrieval on that guess returns Rosuvastatin at similarity 1.000, and the legacy thresholds would write a different statin. The raw span is closer to Atorvastatin than to Rosuvastatin (raw margin −0.167 for the proposal), so both current configurations send it to review. The earlier success depended on which guess the LLM happened to make.</p>
+
+<h2>6. Discussion</h2>
+<div class="box"><b>Main lesson.</b> A gate that only scores the model's proposal cannot detect a confident wrong proposal. Every edit should be justified by evidence in the input itself.</div>
+<p><b>Grounding beats confidence.</b> On every set, gating on LLM confidence was among the worst options, worse even than accepting the LLM's proposal outright on TEST. Confidence-tuned thresholds also broke when the extractor changed. The raw-span test is model-agnostic and stayed stable.</p>
+<p><b>Harm to correct text dominates on real conversation.</b> Synthetic corpora with dense injected errors reward aggressive correction. In real consultations, correctable errors are sparse, and an LLM-trusting corrector mainly rewrites correct words. Specificity drift is especially concerning clinically: turning “pain” into “Chest Pain” adds a diagnosis the speaker never made. Evaluations of clinical correction should therefore report wrong edits on correct text, not only recall on errors.</p>
+<p><b>Safety has a price in recall.</b> The raw-span gate fixes a third of correctable TEST terms and very few in real speech, and it sends many candidates to review. In deployment it is best seen as a filter that keeps automatic edits conservative and routes the rest to a human, not as a corrector that removes review work. Much of the remaining recall loss on real speech happens before the gate, at extraction.</p>
+<p><b>Simple baselines are strong on safety.</b> A plain edit-distance corrector made almost no wrong edits anywhere but fixed little and has no review path. Any proposed LLM corrector should be compared with it.</p>
+
+<h2>7. Limitations</h2>
+<ul>
+<li>The main TEST split is synthetic and template-based, and the noise models and labels were written by the same author. One label erratum (<i>seizures</i>) was found and disclosed; it changes the retuned gate's TEST count from 19 to 17 wrong, and the raw-span gate's not at all.</li>
+<li>The pre-registered 3% risk target was not met on TEST. The result rests largely on the ambiguous-blend label of a single span.</li>
+<li>Real-noise and PriMock57 labels come from automatic alignment and were not checked by hand. Alignment sometimes pairs a term with the wrong words, so recall on those sets is underestimated.</li>
+<li>The independent human label review (100 items) is pending. An automated stand-in reviewer (a different LLM) disagreed with 9 of 100 labels, none a confirmed error outside the ambiguous blends.</li>
+<li>PriMock57 consists of UK primary-care mock consultations; real ASR uses one model (Whisper small.en); each sealed run is a single run.</li>
+<li>Dose and unit errors (8 vs 80, mg vs mcg) are out of scope: the gate judges term identity only, and none was caught by any configuration.</li>
+<li>Strict scoring counts meaning-preserving normalisations (plural → singular) as wrong.</li>
+</ul>
+
+<h2>8. Reproducibility</h2>
+<p>All code, the synthetic corpus, frozen selections, cached LLM signals, the run ledger and every result file are in the repository. A single command (<code>python scripts/rebuild_all.py</code>) regenerates all tables offline from cached signals and checks that 20 result files reproduce exactly (counts identical, floats within 10<sup>−9</sup>). A script fails the build if any percentage in the results document does not appear in a generated file. Steps that need the network, a database or audio models (signal collection, TTS/ASR/OCR, PriMock57 transcription) have committed outputs.</p>
+
+<div class="refs">
+<h2>References</h2>
+<p>Angelopoulos, A. N., Bates, S., Fisch, A., Lei, L., &amp; Schuster, T. (2024). Conformal risk control. <i>ICLR</i>.</p>
+<p>Clopper, C. J., &amp; Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. <i>Biometrika</i>, 26(4), 404–413.</p>
+<p>Geifman, Y., &amp; El-Yaniv, R. (2017). Selective classification for deep neural networks. <i>NeurIPS</i>.</p>
+<p>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <i>Scandinavian Journal of Statistics</i>, 6(2), 65–70.</p>
+<p>Lewis, P., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <i>NeurIPS</i>.</p>
+<p>McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. <i>Psychometrika</i>, 12(2), 153–157.</p>
+<p>Papadopoulos Korfiatis, A., Moramarco, F., Sarac, R., &amp; Savkov, A. (2022). PriMock57: A dataset of primary care mock consultations. <i>ACL (Short Papers)</i>.</p>
+<p>Philips, L. (2000). The double metaphone search algorithm. <i>C/C++ Users Journal</i>, 18(6).</p>
+<p>Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C., &amp; Sutskever, I. (2023). Robust speech recognition via large-scale weak supervision. <i>ICML</i>.</p>
+<p>Schwartz, A. S., &amp; Hearst, M. A. (2003). A simple algorithm for identifying abbreviation definitions in biomedical text. <i>Pacific Symposium on Biocomputing</i>.</p>
+<p>Wang, W., Wei, F., Dong, L., Bao, H., Yang, N., &amp; Zhou, M. (2020). MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers. <i>NeurIPS</i>.</p>
+</div>
+
+</body>
+</html>

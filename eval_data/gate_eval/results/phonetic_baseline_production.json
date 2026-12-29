@@ -1,0 +1,231 @@
+{
+  "note": "POST-HOC: phonetic baseline added after the sealed runs; frozen DEV selection; cached signals.",
+  "config": {
+    "sim": 0.5,
+    "conf": -1.0,
+    "margin": 0.3,
+    "review": 2.0,
+    "use_alias_replacement": true,
+    "margin_over_distinct_outputs": true,
+    "raw_sim": -1.0,
+    "raw_margin": -1.0
+  },
+  "splits": {
+    "test": {
+      "summary": {
+        "config": {
+          "sim": 0.5,
+          "conf": -1.0,
+          "margin": 0.3,
+          "review": 2.0,
+          "use_alias_replacement": true,
+          "margin_over_distinct_outputs": true,
+          "raw_sim": -1.0,
+          "raw_margin": -1.0
+        },
+        "counts": {
+          "gated": 393.0,
+          "ac": 37.0,
+          "correct": 29.0,
+          "wrong": 8.0,
+          "review": 356.0,
+          "ignored": 0.0,
+          "fixed_correctable": 29.0,
+          "reviewed_correctable": 165.0,
+          "correctable": 196.0
+        },
+        "rates": {
+          "auto_correct_rate": 0.09414758269720101,
+          "wrong_ac_rate": 0.020356234096692113,
+          "wrong_ac_share": 0.21621621621621623,
+          "precision": 0.7837837837837838,
+          "review_rate": 0.905852417302799,
+          "ignored_rate": 0.0,
+          "recall_correctable": 0.14795918367346939,
+          "correctable_left_silent": 0.010204081632653073
+        },
+        "ci95": {
+          "auto_correct_rate": [
+            0.06510416666666667,
+            0.12594507003036914
+          ],
+          "wrong_ac_rate": [
+            0.007632621509324572,
+            0.03544528689841289
+          ],
+          "wrong_ac_share": [
+            0.08329081632653061,
+            0.3684210526315789
+          ],
+          "precision": [
+            0.631578947368421,
+            0.9167091836734691
+          ],
+          "review_rate": [
+            0.8740549299696309,
+            0.9348958333333334
+          ],
+          "ignored_rate": [
+            0.0,
+            0.0
+          ],
+          "recall_correctable": [
+            0.09742718446601942,
+            0.20918968372689387
+          ],
+          "correctable_left_silent": [
+            0.0,
+            0.025513474620617434
+          ]
+        },
+        "wrong_ac_share_clopper_pearson95": [
+          0.09826563583544884,
+          0.3821364917715496
+        ]
+      },
+      "raw_span_full_vs_phonetic": {
+        "wrong": {
+          "raw_span_full": 4,
+          "comparator": 8,
+          "only_raw_span_full": 4,
+          "only_comparator": 8,
+          "mcnemar_p": 0.3876953125,
+          "diff": -4,
+          "diff_boot95": [
+            -11.0,
+            3.0
+          ]
+        },
+        "correct": {
+          "raw_span_full": 98,
+          "comparator": 29,
+          "only_raw_span_full": 87,
+          "only_comparator": 18,
+          "mcnemar_p": 4.946255984389222e-12,
+          "diff": 69,
+          "diff_boot95": [
+            48.0,
+            89.0
+          ]
+        },
+        "wrong_ac_share": {
+          "raw_span_full": 0.0392156862745098,
+          "comparator": 0.21621621621621623,
+          "diff_boot95": [
+            -0.33302630832313584,
+            -0.030125306959590883
+          ],
+          "diff": -0.17700052994170642
+        }
+      }
+    },
+    "realnoise": {
+      "summary": {
+        "config": {
+          "sim": 0.5,
+          "conf": -1.0,
+          "margin": 0.3,
+          "review": 2.0,
+          "use_alias_replacement": true,
+          "margin_over_distinct_outputs": true,
+          "raw_sim": -1.0,
+          "raw_margin": -1.0
+        },
+        "counts": {
+          "gated": 270.0,
+          "ac": 29.0,
+          "correct": 20.0,
+          "wrong": 9.0,
+          "review": 241.0,
+          "ignored": 0.0,
+          "fixed_correctable": 20.0,
+          "reviewed_correctable": 117.0,
+          "correctable": 152.0
+        },
+        "rates": {
+          "auto_correct_rate": 0.10740740740740741,
+          "wrong_ac_rate": 0.03333333333333333,
+          "wrong_ac_share": 0.3103448275862069,
+          "precision": 0.6896551724137931,
+          "review_rate": 0.8925925925925926,
+          "ignored_rate": 0.0,
+          "recall_correctable": 0.13157894736842105,
+          "correctable_left_silent": 0.09868421052631582
+        },
+        "ci95": {
+          "auto_correct_rate": [
+            0.07298780658332633,
+            0.14444444444444443
+          ],
+          "wrong_ac_rate": [
+            0.014758790970262644,
+            0.05495010504201678
+          ],
+          "wrong_ac_share": [
+            0.15625,
+            0.4827586206896552
+          ],
+          "precision": [
+            0.5172413793103449,
+            0.84375
+          ],
+          "review_rate": [
+            0.8555555555555555,
+            0.9270121934166736
+          ],
+          "ignored_rate": [
+            0.0,
+            0.0
+          ],
+          "recall_correctable": [
+            0.08124080882352941,
+            0.18750946969696963
+          ],
+          "correctable_left_silent": [
+            0.050306603773584896,
+            0.14880952380952384
+          ]
+        },
+        "wrong_ac_share_clopper_pearson95": [
+          0.15284593960861953,
+          0.5083233538099898
+        ]
+      },
+      "raw_span_full_vs_phonetic": {
+        "wrong": {
+          "raw_span_full": 2,
+          "comparator": 9,
+          "only_raw_span_full": 1,
+          "only_comparator": 8,
+          "mcnemar_p": 0.0390625,
+          "diff": -7,
+          "diff_boot95": [
+            -13.0,
+            -2.0
+          ]
+        },
+        "correct": {
+          "raw_span_full": 36,
+          "comparator": 20,
+          "only_raw_span_full": 34,
+          "only_comparator": 18,
+          "mcnemar_p": 0.03648340000835981,
+          "diff": 16,
+          "diff_boot95": [
+            2.0,
+            31.0
+          ]
+        },
+        "wrong_ac_share": {
+          "raw_span_full": 0.05263157894736842,
+          "comparator": 0.3103448275862069,
+          "diff_boot95": [
+            -0.43478260869565216,
+            -0.09171325146627578
+          ],
+          "diff": -0.2577132486388385
+        }
+      }
+    }
+  }
+}

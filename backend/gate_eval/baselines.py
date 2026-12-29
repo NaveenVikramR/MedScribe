@@ -82,6 +82,60 @@ def edit_distance_corrector() -> EditDistanceCorrector:
     return EditDistanceCorrector()
 
 
+def phonetic_keys(text: str) -> set[str]:
+    """Double Metaphone (Philips 2000) keys of a term: each word's primary (and,
+    where it differs, alternate) code, concatenated without spaces so that an
+    ASR word split ("omepra zole") keys like the whole word."""
+    from metaphone import doublemetaphone
+    words = [w for w in "".join(c if c.isalnum() else " " for c in text.lower()).split() if w]
+    if not words:
+        return set()
+    codes = [doublemetaphone(w) for w in words]
+    prim = "".join(p for p, _ in codes)
+    alt = "".join(a or p for p, a in codes)
+    return {k for k in (prim, alt) if k}
+
+
+class PhoneticCorrector:
+    """Nearest dictionary surface by sound: normalised Levenshtein similarity
+    between Double Metaphone keys. Same output rule as EditDistanceCorrector.
+    Surfaces whose keys coincide but that write different text make the margin
+    0 (the corrector cannot tell them apart by sound)."""
+
+    def __init__(self):
+        lex = get_lexicon()
+        by_key: dict[str, list[str]] = {}
+        for s in lex.surfaces:
+            written = s.text if s.kind == "ingredient" else s.canonical
+            for k in phonetic_keys(s.text):
+                lst = by_key.setdefault(k, [])
+                if norm(written) not in {norm(x) for x in lst}:
+                    lst.append(written)  # first surface wins: canonical names are listed first
+        self.keys = list(by_key)
+        self.written = [by_key[k] for k in self.keys]
+
+    def propose(self, raw: str) -> tuple[str | None, float, float]:
+        best_w, best_s, rival_s = None, 0.0, 0.0
+        cands: list[tuple[float, list[str]]] = []
+        for q in phonetic_keys(raw):
+            for _, s, i in extract(q, self.keys, scorer=Levenshtein.normalized_similarity, limit=50):
+                cands.append((float(s), self.written[i]))
+        if not cands:
+            return None, 0.0, 0.0
+        cands.sort(key=lambda x: -x[0])
+        best_s, ws = cands[0]
+        best_w = ws[0]
+        if len(ws) > 1:
+            return best_w, best_s, 0.0
+        rival_s = next((s for s, w in cands[1:] if any(norm(x) != norm(best_w) for x in w)), 0.0)
+        return best_w, best_s, best_s - rival_s
+
+
+@lru_cache(maxsize=1)
+def phonetic_corrector() -> PhoneticCorrector:
+    return PhoneticCorrector()
+
+
 def _gated(cases, signals):
     for ci, case in enumerate(cases):
         for rec in signals[case["case_id"]]:
@@ -90,10 +144,11 @@ def _gated(cases, signals):
             yield ci, case, rec
 
 
-def edit_distance_features(cases: list[dict], signals: dict) -> Features:
+def edit_distance_features(cases: list[dict], signals: dict, corrector=None) -> Features:
     """Features whose `sim`/`margin` are the edit-distance corrector's, so the
-    vectorised scorer and bootstrap can be reused (conf is unused: set to 1)."""
-    ed = edit_distance_corrector()
+    vectorised scorer and bootstrap can be reused (conf is unused: set to 1).
+    Pass corrector=phonetic_corrector() for the phonetic baseline."""
+    ed = corrector or edit_distance_corrector()
     rows = []
     correctable = np.array([sum(it["label_type"] == "correctable" for it in c["items"]) for c in cases], float)
     for ci, case, rec in _gated(cases, signals):

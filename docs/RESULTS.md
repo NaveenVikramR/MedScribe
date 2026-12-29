@@ -63,6 +63,14 @@ DEV beforehand (§10).
     raw-span gate makes 0–2 wrong edits.
   * *Second LLM* (§12): with another LLM, the retuned thresholds' wrong edits
     roughly triple (34). The raw-span gate goes to 4.
+  * *Real recorded consultations* (PriMock57, §17): on 125 cases of real
+    doctor–patient speech, the retuned thresholds make 49 wrong edits out
+    of 63, mostly turning correct words into more specific diagnoses
+    (`pain` → Chest Pain). The raw-span gate makes 4 wrong out of 10, all
+    plural → singular (paired p < 0.0001). But it fixes only 6 of 174
+    correctable items.
+  * *Phonetic baseline* (§16, post-hoc on TEST): Double Metaphone matching
+    makes 8 wrong out of 37 and fixes far fewer terms than the raw-span gate.
 * **Out of scope:** dose and unit errors. None is caught, by any
   configuration (§14).
 * **Limits:** the cases are synthetic and template-based (§7). The human
@@ -800,3 +808,114 @@ every disagreement checked in `model_review_adjudication.md`.
   blend (`gold`), so a reviewer of that sheet, human or not, cannot see that
   a blend has two sources. The targeted blend sheet is where that question
   is decided.
+
+## 16. Phonetic-retrieval baseline (DEV selection pre-registered; TEST and real noise POST-HOC)
+
+**Plan:** `docs/PHONETIC_PRIMOCK_PLAN.md` (Part A), committed before any
+selection or scoring.
+* No LLM: each extracted raw span is encoded with Double Metaphone
+  (`metaphone` 0.6) and matched against the dictionary's keys by
+  normalised edit distance. It auto-corrects when key similarity and margin
+  pass their thresholds.
+* Thresholds were chosen on DEV with the §10 rule
+  (`dev_selection_production_phonetic.md`). **No configuration met the 3%
+  bound**, so the rule's fallback (lowest upper bound) froze 0.50 / 0.30.
+  On DEV this gives 35 auto-corrections with 3 wrong.
+* Disclosure: 14 example spans were tried by hand before the plan was
+  written (e.g. `quetapine` → "Gut Pain"). The design was not changed after
+  that.
+
+**Results** (`phonetic_baseline_production.md`, `scripts/gate_eval/phonetic_baseline.py`):
+
+| split | auto-corrected | wrong | wrong-AC share (exact 95%) | recall (correctable) | raw_span_full vs phonetic, wrong edits | raw_span_full vs phonetic, correct edits |
+|---|---|---|---|---|---|---|
+| TEST (sealed) | 37 | 8 | 21.6% [9.8%, 38.2%] | 14.8% | 4 vs 8, p = 0.3877 | 98 vs 29, p < 0.0001 |
+| real ASR/OCR noise (§11) | 29 | 9 | 31.0% [15.3%, 50.8%] | 13.2% | 2 vs 9, p = 0.0391 | 36 vs 20, p = 0.0365 |
+
+* **Sound-alike matching alone is not a safe corrector.** Many dictionary
+  terms share or nearly share a key, so a near-key match often picks the
+  wrong word.
+* On TEST, the raw-span gate fixes more than three times as many terms
+  with fewer wrong edits; the difference in wrong edits is not significant
+  there. On real noise it is better on both counts.
+* On PriMock57 (§17) the phonetic baseline is a pre-registered variant.
+
+## 17. Real recorded consultations: PriMock57 (pre-registered)
+
+**Data:** PriMock57 (Korfiatis et al., 2022; CC BY 4.0): 57 mock primary-care
+consultations, doctor and patient recorded on separate channels, with
+manual transcripts. Plan: `docs/PHONETIC_PRIMOCK_PLAN.md` (Part B),
+committed before transcription. Build: `scripts/gate_eval/primock.py`.
+* Only utterances whose manual transcript contains a dictionary term
+  (≥4 characters, whole word) were transcribed: 1041 utterances, about 2.1
+  hours, faster-whisper `small.en` (beam 5, temperature 0). Output:
+  `eval_data/gate_eval/primock_outputs.json`.
+* Labels come from aligning the Whisper output to the manual transcript,
+  with the same code as §11. No noise model written for this repo is
+  involved, and the speech is real.
+* 125 cases (per consultation, time-ordered, at most 1200 characters) with
+  1281 items: 1096 already correct, 174 correctable, 11 lookalike
+  substitutions. Medications: 37 / 45 / 1. Labels and transcripts were
+  committed before any system ran.
+* Real misrecognitions include `fusimoid` and `frozen mind` (Furosemide),
+  `implant on` (Implanon), `kendemoisin` (Clindamycin) and `lysinopril`.
+* Caveat: alignment sometimes pairs a term with the wrong words (`Okay` for
+  thyroid, `Do` for Metformin). Such items are labelled correctable but are
+  not real misrecognitions, so recall below is an underestimate. Labels
+  were not changed after inspection.
+
+**Run:** once per backend, every configuration frozen and ledgered
+(`final_primock_production.md`, `final_primock_local.md`).
+
+| production backend | auto-corrected | wrong | wrong-AC share (exact 95%) | review rate | recall (correctable) |
+|---|---|---|---|---|---|
+| no gate | 530 | 496 | 93.6% [91.2%, 95.5%] | 0.0% | 19.5% |
+| LLM confidence only | 372 | 353 | 94.9% [92.1%, 96.9%] | 29.8% | 10.9% |
+| LLM corrects directly | 258 | 225 | 87.2% [82.5%, 91.0%] | 0.0% | 19.0% |
+| legacy thresholds | 93 | 76 | 81.7% [72.4%, 89.0%] | 22.3% | 9.8% |
+| retuned thresholds (chosen) | 63 | 49 | 77.8% [65.5%, 87.3%] | 27.9% | 8.0% |
+| phonetic baseline (§16) | 16 | 10 | 62.5% [35.4%, 84.8%] | 97.0% | 3.4% |
+| edit-distance corrector | 3 | 2 | 66.7% [9.4%, 99.2%] | 0.0% | 0.6% |
+| **raw-span gate** | **10** | **4** | 40.0% [12.2%, 73.8%] | 37.9% | 3.4% |
+
+Paired tests (`paired_tests_production.md`; primary pre-registered,
+secondaries Holm-adjusted):
+* **raw-span gate vs retuned thresholds (primary):** wrong edits 4 vs 49
+  (difference −45 [−59, −33], exact McNemar p < 0.0001); correct edits 6 vs
+  14 (p = 0.0215).
+* vs legacy, LLM-direct: far fewer wrong edits (both Holm p < 0.0001).
+* vs edit distance (4 vs 2, p = 0.6250) and phonetic (4 vs 10, Holm
+  p = 0.3591): no significant difference.
+
+What this shows:
+* **On real conversation, an unguarded LLM corrector is mostly harmful.**
+  Most terms in a consultation are already correct, so every system that
+  trusts the LLM rewrites correct words: LLM-direct makes 225 wrong edits,
+  and the retuned thresholds 49.
+* **The main failure is "specificity drift", not misspellings.** Of the
+  retuned gate's 49 wrong edits, 21 rewrite a labelled, correct term into a
+  more specific diagnosis the speaker never said: `pain` → Chest Pain or
+  Abdominal Pain, `blood pressure` → Hypertension, `diabetes` → Type 2
+  Diabetes. One more is `ringing in the air` → Tinnitus (a correctable
+  item written as a different term). The other 27 rewrite unlabelled correct
+  words (`pregnant` → Pregnancy, `swelling` → Edema, `headaches` →
+  Headache). The retriever
+  returns a close concept, and the confidence gate accepts it.
+* **The raw-span gate blocks all of the specificity drift.** It made no
+  wrong edit on any labelled item. Its 4 wrong edits are all plural →
+  singular rewrites of unlabelled correct words (`joint pains`,
+  `panic attacks`, `abdominal pains`, `nosebleeds`). They do not change the
+  meaning, but the evaluation counts them as wrong.
+* **It also fixes almost nothing.** 6 of 174 correctable items (3.4%)
+  auto-corrected, 38 sent to review. 105 correctable items are never
+  extracted by the LLM at all, so no gate could fix them.
+* **Medications only:** the raw-span gate auto-corrected 3 of 34
+  medication candidates, all correct; LLM-direct made 28, 9 of them wrong;
+  the retuned thresholds 5, all correct.
+* **Offline backend:** the retuned thresholds made 11 auto-corrections, 10
+  of them wrong (all plural → singular on unlabelled words); the legacy
+  thresholds made none.
+
+**Limits:** mock consultations by clinicians and actors in UK primary care,
+one ASR model, automatic labels, one run. The 3% target is not met here
+and was not set for this set; the plan treats it as a harm measurement.

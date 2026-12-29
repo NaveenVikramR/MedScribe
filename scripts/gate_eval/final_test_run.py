@@ -18,6 +18,8 @@ import datetime
 import hashlib
 import json
 import subprocess
+
+import numpy as np
 import sys
 from collections import Counter, defaultdict
 from dataclasses import asdict
@@ -57,6 +59,20 @@ def _lexicon_fingerprint() -> dict:
     return dict(dictionary_sha256=sha(DICTIONARY_PATH), surfaces=len(lex.surfaces), manual_aliases=False)
 
 
+def medication_rows(cases, signals, variants: dict) -> dict:
+    """Counts restricted to gated candidates linked to a medication item (PriMock57 plan)."""
+    from backend.gate_eval.scoring import actions, link_item
+    med = np.array([bool((it := link_item(c, r)) and it.get("category") == "medication")
+                    for c in cases for r in signals[c["case_id"]] if not r["identity"]])
+    n_corr = sum(1 for c in cases for it in c["items"] if it.get("category") == "medication" and it["label_type"] == "correctable")
+    out = {}
+    for name, (feat, cfg) in variants.items():
+        m = actions(feat, cfg)["corrected"] & med
+        out[name] = dict(candidates=int(med.sum()), ac=int(m.sum()), wrong=int((m & ~feat.ac_ok).sum()),
+                         correctable=n_corr, fixed=int((m & feat.on_correctable).sum()))
+    return out
+
+
 def breakdown_table(rows) -> str:
     by = defaultdict(Counter)
     for _, it, o, _ in rows:
@@ -80,7 +96,7 @@ def main() -> None:
     ap.add_argument("--replay", action="store_true",
                     help="recompute the outputs of a run already in the ledger from its cached signals: "
                          "no extraction, no ledger entry; timestamp and git hash are kept from the original output")
-    ap.add_argument("--split", default="test", choices=["test", "confirm", "realnoise"],
+    ap.add_argument("--split", default="test", choices=["test", "confirm", "realnoise", "primock"],
                     help="confirm = the pre-registered confirmation set (docs/CONFIRMATION_PLAN.md)")
     args = ap.parse_args()
 
@@ -93,7 +109,7 @@ def main() -> None:
         sys.exit(f"label validation failed ({len(errors)} errors); refusing to run")
 
     split = "dev" if args.dry_run_on_dev else args.split
-    sealed = split in ("test", "confirm", "realnoise")
+    sealed = split in ("test", "confirm", "realnoise", "primock")
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"runs": []}
     if sealed:
         prior = [r for r in ledger["runs"] if r["backend"] == args.backend and r.get("split", "test") == split]
@@ -149,6 +165,22 @@ def main() -> None:
             else:
                 raw_res[name] = summarize(feats[name], GateConfig(**v["config"]), w)
         raw_items = item_outcomes(cases, signals, GateConfig(**raw_sel["raw_span_full"]["config"]))
+    # Phonetic baseline (docs/PHONETIC_PRIMOCK_PLAN.md): added after TEST and real noise were run, so it is a
+    # frozen variant only on splits run after it (primock); for the older splits see phonetic_baseline.py.
+    ph_path = RES / f"dev_selection_{args.backend}_phonetic.json"
+    med_rows = None
+    if raw_res is not None and split == "primock" and ph_path.exists():
+        from backend.gate_eval.baselines import phonetic_corrector
+        ph_cfg = GateConfig(**json.loads(ph_path.read_text())["variants"]["phonetic"]["config"])
+        f_ph = edit_distance_features(cases, signals, corrector=phonetic_corrector())
+        raw_res["phonetic"] = summarize(f_ph, ph_cfg, w)
+        feats.update(phonetic=f_ph)
+        med_rows = medication_rows(cases, signals, dict(
+            legacy=(f_legacy, LEGACY), chosen=(f, chosen),
+            **{n: (feats[n] if n != "llm_direct" else llm_direct_features(cases, signals),
+                   GateConfig(0.0, -1.0, -1.0, review=2.0) if n == "llm_direct" else
+                   (ph_cfg if n == "phonetic" else GateConfig(**raw_sel[n]["config"])))
+               for n in [*raw_sel, "phonetic"]}))
     items_chosen, spur_chosen = item_outcomes(cases, signals, chosen)
     items_legacy, spur_legacy = item_outcomes(cases, signals, LEGACY)
 
@@ -175,10 +207,13 @@ def main() -> None:
     if raw_res is not None:
         result.update(dev_selection_rawspan_sha256=sha(raw_path), raw_span_and_baselines=raw_res,
                       wrong_auto_corrections_raw_span_full=wrong_list(*raw_items))
+    if med_rows is not None:
+        result.update(dev_selection_phonetic_sha256=sha(ph_path), medications_only=med_rows)
     tag = f"{split}_{args.backend}" + ("_dryrun" if args.dry_run_on_dev else "")
     if args.replay:
         orig = json.loads((RES / f"final_{tag}.json").read_text())
-        for k in ("timestamp", "git_head", "dev_selection_sha256", "dev_ablations_sha256", "dev_selection_rawspan_sha256"):
+        for k in ("timestamp", "git_head", "dev_selection_sha256", "dev_ablations_sha256", "dev_selection_rawspan_sha256",
+                  "dev_selection_phonetic_sha256"):
             if k in orig:
                 result[k] = orig[k]
     (RES / f"final_{tag}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
@@ -214,6 +249,11 @@ def main() -> None:
               "| case | span | written | label type | gold |\n|---|---|---|---|---|\n" +
               "".join(f"| {x['case_id']} | {x['raw']} | {x['written']} | {x['label_type']} | {x['gold']} |\n"
                       for x in result["wrong_auto_corrections_raw_span_full"])]),
+          *([] if med_rows is None else [
+              "\n## Medications only (candidates linked to a medication item)\n",
+              "| variant | candidates | auto-corrected | wrong | correctable items | fixed |\n|---|---|---|---|---|---|\n" +
+              "".join(f"| {n} | {r['candidates']} | {r['ac']} | {r['wrong']} | {r['correctable']} | {r['fixed']} |\n"
+                      for n, r in med_rows.items())]),
           "\n## Every wrong auto-correction, chosen thresholds\n",
           "| case | span | written | label type | gold |\n|---|---|---|---|---|\n" +
           "".join(f"| {x['case_id']} | {x['raw']} | {x['written']} | {x['label_type']} | {x['gold']} |\n"
@@ -229,6 +269,8 @@ def main() -> None:
                                    split_sha256=result["split_sha256"], chosen=asdict(chosen),
                                    dev_selection_sha256=result["dev_selection_sha256"],
                                    dev_selection_rawspan_sha256=result.get("dev_selection_rawspan_sha256"),
+                                   **({"dev_selection_phonetic_sha256": result["dev_selection_phonetic_sha256"]}
+                                      if "dev_selection_phonetic_sha256" in result else {}),
                                    forced_rerun_reason=args.force_rerun))
         LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
     print("\n".join(md))
